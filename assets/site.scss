@@ -12,3 +12,19 @@ $footer-bg: #ffffff !default;
 h1, h2, h3 { color: #00539b; }
 a:hover { color: #009fe3; }
 .nav-footer { border-top: 3px solid #00539b; }
+
+// Let footer text use the full line instead of three equal columns
+.nav-footer {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 2em;
+  row-gap: 0.5em;
+}
+.nav-footer-left, .nav-footer-right {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-height: 0 !important;
+}
+.nav-footer-center {
+  display: none !important;
+}

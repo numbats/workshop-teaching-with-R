@@ -51,7 +51,7 @@ Each day has about 5 hours of teaching time.
 
 | Day | Topic | Description | Source |
 |------:|:-------|:-------|:-------|
-| 0  | [Installations and setup](setup.html) | Create a GitHub account, and install R, RStudio or Positron, Git, GitHub Desktop, the R packages, and TinyTeX. Takes about 40 minutes, ideally completed before the workshop. | |
+| 0  | [Installations and setup](setup.html) | Create a GitHub account, and install R, RStudio or Positron, Git, GitHub Desktop, the R packages, and TinyTeX. Takes about 40 minutes. Please complete these prior to joining day 1. | |
 | 1  | [Wild to tame data 1](day1.html) | *Introductory.* Reading data from files, APIs and databases; reshaping to tidy form; wrangling, joining, factors, missing values, dates and times. | [R code](day1.R), [quarto](day1.qmd) |
 | 2  | [R programming fundamentals](day2.html) | *Introductory.* Core data structures (vectors, lists, data frames, tibbles, factors, tsibbles), control flow, and writing functions. | [R code](day2.R), [quarto](day2.qmd) |
 | 3  | [Seeing the data 1](day3.html) | *Introductory.* The grammar of graphics with `ggplot2`: plotting quantitative and categorical variables, time series, maps, and polishing plots. | [R code](day3.R), [quarto](day3.qmd) |

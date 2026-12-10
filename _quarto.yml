@@ -52,7 +52,7 @@ website:
         href: "https://github.com/numbats/workshop-teaching-with-R"
   page-footer:
     left: "Monash University · National University of Samoa · the Pacific Community (SPC)"
-    right: "© Dianne Cook 2027, [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/)"
+    right: "© 2027 Dianne Cook, Mitchell O'Hara-Wild, Jack Jewson and [ORA Hub](https://numbats.github.io/ORAhub/), [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/)"
 
 format:
   html:
