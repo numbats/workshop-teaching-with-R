@@ -1,0 +1,102 @@
+---
+title: "Workshop: R for Teaching"
+author: "Professor Dianne Cook, Monash University, in partnership with National University of Samoa, and Pacific Community"
+branding: true
+format: memo-typst
+---
+
+## Format
+
+- 10 teaching days 
+- approx 5 hours per day 
+- instruction + exercises + assessment
+
+## Philosophy
+
+This workshop isn't about memorising commands — it's about building the kind of understanding you can hand to someone else. You'll leave not just knowing how to use R, but knowing how to teach it: to anticipate where students get stuck, to explain why a line of code works, and to build materials that outlast this week.
+
+## Learning objectives
+
+1. Apply core R data-wrangling techniques (importing, tidying, and cleaning data from files, APIs, and databases) to real-world datasets, and design guided exercises that walk novice students through the same workflow.
+2. Construct effective visualisations using the grammar of graphics, and critique sample plots (their own and others') to identify design flaws and misconceptions students commonly bring to a classroom.
+3. Apply and interpret foundational statistical and modeling techniques in R (summaries, linear models, simulation-based inference, introductory ML/time-series), and explain these methods and their assumptions in language accessible to non-expert learners.
+4. Implement reproducible workflows (Quarto, version control, environment management) in their own projects, and evaluate which practices are appropriate to teach given a class's skill level and institutional constraints.
+5. Create interactive teaching materials and auto-graded assessments (e.g. `learnr` tutorials, `gradethis` exercises, course websites), and adapt them for deployment to their own students or colleagues.
+
+## Day 0 — Installations & Setup Instructions - ideally completed before workshop
+
+- Latest R (currently 4.6.1 "Happy Hop", 2026-06-24)
+- Latest Positron IDE (currently at version 2026.07.1-5)
+- R package list (`tidyverse`, `quarto`, `rmarkdown`, `renv`, etc.)
+- Resource list on "R basics": Positron panes, running code, getting help (`?`, `help()`), installing/loading packages
+- Instructions on `renv`, so participants' environments are reproducible from day one
+
+## Day 1 — Wild to Tame Data 1 *(introductory)*
+
+- Reading various file formats; using APIs, including databases
+- Reshaping data into tidy form (`pivot_*`)
+- Wrangling data (`mutate_*`, `summarise_*`)
+- Joining relational data (`join_*`) 
+- Managing categorical variables (`forcats`)
+- Handling missing values ('naniar`)
+- Dates and times (`lubridate`, `mixtime`)
+
+## Day 2 — R Programming Fundamentals *(introductory)*
+- Core data structures: vectors, lists, data frames, tibbles, factors, tsibble
+- Control flow: `if`/`else`, loops
+- Writing functions
+
+## Day 3 — Seeing the Data 1 *(introductory)*
+- Grammar of graphics (`ggplot2`)
+- Plotting quantitative variables: histograms, box plots, violin plots, jittered dotplots, density plots, letter-value plots (`ggbeeswarm`, `lvplot`)
+- Plotting categorical variables: bar charts, pie charts, mosaic plots
+- Time series (`tsibble`)
+- Making maps (`sf`)
+- Polishing plots 
+
+## Day 4 — Reproducible, Sustainable Practice *(introductory)*
+- Writing reproducible reports (`quarto`)
+- Making slides that contain the code (`quarto`)
+- Writing academic articles reproducibly (`quarto`, and academic templates)
+- Project organisation/file structure conventions
+- Basic version control (git init/commit — light touch here, expanded Day 9)
+
+## Day 5–6 — Statistical Thinking
+- Computing summaries
+- Fitting linear models
+- Model diagnostics
+- Simulation, permutation, bootstrapping
+- Fitting machine learning models
+- Time series models
+
+
+## Day 7 — Wild to Tame Data 2 + R programming *(advanced)*
+- Extracting data via APIs, accessing databases, web scraping
+- Text wrangling
+- Iteration: `purrr`/`apply` family vs. loops
+- Basic debugging (reading error messages, `traceback()`, breakpoints)
+- Working with strings and regular expressions
+
+## Day 8 — Seeing the Data 2 *(advanced)*
+- Adding interactivity to plots
+- Including uncertainty in plots
+- Creating effective plots
+- Plotting longitudinal and repeated-measures data
+- Accessibility in plots (colorblind-safe palettes, alt text)
+
+## Day 9 — Reproducible, Sustainable Practice *(advanced)* + R for Teaching 
+- Using version control (git/GitHub properly, incl. collaboration workflow)
+- Making class websites (with `quarto`)
+- **R in the classroom specifically**, since this is the stated focus of the workshop:
+  - Building interactive tutorials with `learnr`
+  - Auto-graded exercises (`gradethis`, `checkr`, or similar)
+  - In-document quizzes (`webexercises`)
+  - Generating/randomizing problem sets and exam variants
+  - Connecting to an LMS (e.g., Canvas API) for grade upload
+  - Building simple Shiny apps as teaching demos
+
+## Day 10 — Putting It All Together
+- Participants build a small teaching artifact (lesson, tutorial, or assessment) using the day's toolkit
+- Presentations
+- Final assessment
+

@@ -1,0 +1,85 @@
+---
+title: "R for Teaching: a ten-day workshop"
+toc: false
+---
+
+[![](assets/logo-hub.png){width=260px fig-alt="EBS Open Reproducible Analytics Hub logo"}](https://numbats.github.io/ORAhub/){.float-end .ms-3}
+
+**Delivered** by researchers from Econometrics and Business Statistics and Monash University, **hosted by** the [National University of Samoa](https://nus.edu.ws), with **support** from and **collaboration** with the [Pacific Community (SPC)](https://www.spc.int).
+
+## Instructors
+
+[**Dianne Cook**](https://www.dicook.org) is a Professor of Statistics at Monash University, and a global leader in data visualisation. She has authored or co-authored more than 30 R packages, including `naniar` for missing values, `tsibble` for tidy time series, `nullabor` for graphical inference, `brolgar` for exploring longitudinal data, `GGally` for extending `ggplot2`, `tourr` for visualising high-dimensional data, and `learningtower`, which packages the OECD PISA data for teaching. She is a Fellow of the American Statistical Association, an elected member of the International Statistical Institute, a past editor of the Journal of Computational and Graphical Statistics and the R Journal, and a past Board Member of the R Foundation.
+
+[**Mitchell O'Hara-Wild**](https://mitchelloharawild.com) is a data scientist and developer of statistical software, a PhD candidate at Monash University, and the owner of Nectric, a data science consulting company. He develops and maintains the tidy time series tools `tsibble`, `fable`, `fabletools` and `feasts`, and is an author of `forecast`. He also created `distributional` for vectorised probability distributions, `mixtime` for mixed temporal vectors, `ggtime` for time series graphics, `moodlequiz` for writing Moodle quizzes in R Markdown, and `vitae` for writing a CV in R Markdown.
+
+[**Jack Jewson**](https://scholar.google.com/citations?user=XBlL5AQAAAAJ&hl=en) is a Senior Lecturer in the Department of Econometrics and Business Statistics at Monash University, where he teaches Introduction to Machine Learning and Advanced Statistical Learning. Both units are taught in R using `tidymodels`, with `keras` and `tensorflow` for deep learning in Advanced Statistical Learning, and he runs a Kaggle-style prediction competition in his classes. His research is in Bayesian decision theory, robustness, and model misspecification, and he is an author of `svmodt`, which builds recursive decision trees from linear support vector machines.
+
+## About the workshop
+
+This workshop isn't about memorising commands. It's about building the kind of understanding you can hand to someone else. You'll leave not just knowing how to use R, but knowing how to teach it: to anticipate where students get stuck, to explain why a line of code works, and to build materials that outlast the workshop.
+
+The workshop runs for **10 teaching days, about 5 hours per day**, and combines short lectures with longer hands-on practice and a short assessment each day. Whether you decide to follow along or not, you will be able to reproduce all the slides and examples later.
+
+## Before you arrive
+
+Please complete the [**Day 0 setup instructions**](setup.html) before the first day. It takes about 40 minutes.
+
+## Learning objectives
+
+By the end of the workshop you will be able to:
+
+1. Apply core R data-wrangling techniques (importing, tidying, and cleaning data from files, APIs, and databases) to real-world datasets, and design guided exercises that walk novice students through the same workflow.
+2. Construct effective visualisations using the grammar of graphics, and critique sample plots to identify design flaws and misconceptions students commonly bring to a classroom.
+3. Apply and interpret foundational statistical and modelling techniques in R (summaries, linear models, simulation-based inference, introductory machine learning and time series), and explain these methods and their assumptions in language accessible to non-expert learners.
+4. Implement reproducible workflows (Quarto, version control, environment management) in your own projects, and evaluate which practices are appropriate to teach given a class's skill level and institutional constraints.
+5. Create interactive teaching materials and auto-graded assessments (e.g. `learnr` tutorials, `gradethis` exercises, course websites), and adapt them for your own students or colleagues.
+
+## Daily schedule
+
+Each day has about 5 hours of teaching time.
+
+| Time | Activity |
+|:------|:-------|
+| 9:00 - 10:30 | Session 1: instruction and worked examples |
+| 10:30 - 11:00 | *Morning tea* |
+| 11:00 - 12:30 | Session 2: instruction and guided exercises |
+| 12:30 - 13:30 | *Lunch* |
+| 13:30 - 15:30 | Session 3: hands-on exercises, *teaching it* discussion, and daily assessment |
+
+## Outline
+
+| Day | Topic | Description | Source |
+|------:|:-------|:-------|:-------|
+| 0  | [Installations and setup](setup.html) | Create a GitHub account, and install R, RStudio or Positron, Git, GitHub Desktop, the R packages, and TinyTeX. Takes about 40 minutes, ideally completed before the workshop. | |
+| 1  | [Wild to tame data 1](day1.html) | *Introductory.* Reading data from files, APIs and databases; reshaping to tidy form; wrangling, joining, factors, missing values, dates and times. | [R code](day1.R), [quarto](day1.qmd) |
+| 2  | [R programming fundamentals](day2.html) | *Introductory.* Core data structures (vectors, lists, data frames, tibbles, factors, tsibbles), control flow, and writing functions. | [R code](day2.R), [quarto](day2.qmd) |
+| 3  | [Seeing the data 1](day3.html) | *Introductory.* The grammar of graphics with `ggplot2`: plotting quantitative and categorical variables, time series, maps, and polishing plots. | [R code](day3.R), [quarto](day3.qmd) |
+| 4  | [Reproducible, sustainable practice 1](day4.html) | *Introductory.* Reproducible reports, slides and academic articles with Quarto; project organisation; managing package versions with `renv`; first steps with version control. | [R code](day4.R), [quarto](day4.qmd) |
+| 5  | [Statistical thinking](day5.html) | *Intermediate.* Computing summaries; simulation, permutation and bootstrapping; fitting linear models, model diagnostics, and time series models. | [R code](day5.R), [quarto](day5.qmd) |
+| 6  | [Predictive modelling](day6.html) | *Intermediate.* Machine learning with `tidymodels`: training and test sets, cross-validation, trees, random forests and boosting; neural networks with `keras` and `tensorflow`; and running a Kaggle-style prediction competition in class. | [R code](day6.R), [quarto](day6.qmd) |
+| 7  | [Wild to tame data 2 and R programming](day7.html) | *Advanced.* APIs, databases and web scraping; text, strings and regular expressions; iteration with `purrr`; basic debugging. | [R code](day7.R), [quarto](day7.qmd) |
+| 8  | [Seeing the data 2](day8.html) | *Advanced.* Interactive plots, showing uncertainty, longitudinal data, creating effective plots, and accessibility. | [R code](day8.R), [quarto](day8.qmd) |
+| 9  | [Reproducible, sustainable practice 2 and R for teaching](day9.html) | *Advanced.* Collaborating with git and GitHub, class websites, `learnr` tutorials, auto-graded exercises, quizzes, randomised problem sets, LMS connections, and Shiny teaching demos. | [R code](day9.R), [quarto](day9.qmd) |
+| 10 | [Putting it all together](day10.html) | Build a small teaching artifact (lesson, tutorial, or assessment), present it, and complete the final assessment. | [R code](day10.R), [quarto](day10.qmd) |
+
+And setup code files: [libraries.R](libraries.R), [chunk_options_and_themes.R](chunk_options_and_themes.R). 
+
+## Data
+
+Data sets used in the workshop are in the [data](https://github.com/numbats/workshop-teaching-with-R/tree/main/data) folder. These include Pacific climate change indicators from the [SPC Pacific Data Hub](https://stats.pacificdata.org).
+
+## To produce reproducible documents
+
+Install quarto by following the instructions [here](https://quarto.org/docs/get-started/).
+
+## Resources
+
+The end of each slide set has references and links to more information.
+
+## Acknowledgements
+
+This workshop is delivered at the National University of Samoa, and is financially supported by the Pacific Community (SPC). It is part of the [EBS Open Reproducible Analytics Hub](https://numbats.github.io/ORAhub/).
+
+<br>
+

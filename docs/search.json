@@ -1,0 +1,1353 @@
+[
+  {
+    "objectID": "day9.html#got-a-question-or-a-comment",
+    "href": "day9.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day9.html#today",
+    "href": "day9.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nUsing version control (git/GitHub, including collaboration workflow)\nMaking class websites (quarto)\n\nSession 2 11:00 - 12:30\n\nBuilding interactive tutorials with learnr\nAuto-graded exercises (gradethis, checkr, or similar)\nIn-document quizzes (webexercises)\nGenerating and randomising problem sets and exam variants\nConnecting to an LMS (e.g. Canvas API) for grade upload\nBuilding simple Shiny apps as teaching demos\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day9.html#session-1",
+    "href": "day9.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day9.html#using-version-control-gitgithub-including-collaboration-workflow",
+    "href": "day9.html#using-version-control-gitgithub-including-collaboration-workflow",
+    "title": "R for Teaching",
+    "section": "Using version control (git/GitHub, including collaboration workflow)",
+    "text": "Using version control (git/GitHub, including collaboration workflow)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#making-class-websites-quarto",
+    "href": "day9.html#making-class-websites-quarto",
+    "title": "R for Teaching",
+    "section": "Making class websites (quarto)",
+    "text": "Making class websites (quarto)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#session-2",
+    "href": "day9.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day9.html#building-interactive-tutorials-with-learnr",
+    "href": "day9.html#building-interactive-tutorials-with-learnr",
+    "title": "R for Teaching",
+    "section": "Building interactive tutorials with learnr",
+    "text": "Building interactive tutorials with learnr\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#auto-graded-exercises-gradethis-checkr-or-similar",
+    "href": "day9.html#auto-graded-exercises-gradethis-checkr-or-similar",
+    "title": "R for Teaching",
+    "section": "Auto-graded exercises (gradethis, checkr, or similar)",
+    "text": "Auto-graded exercises (gradethis, checkr, or similar)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#in-document-quizzes-webexercises",
+    "href": "day9.html#in-document-quizzes-webexercises",
+    "title": "R for Teaching",
+    "section": "In-document quizzes (webexercises)",
+    "text": "In-document quizzes (webexercises)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#generating-and-randomising-problem-sets-and-exam-variants",
+    "href": "day9.html#generating-and-randomising-problem-sets-and-exam-variants",
+    "title": "R for Teaching",
+    "section": "Generating and randomising problem sets and exam variants",
+    "text": "Generating and randomising problem sets and exam variants\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#connecting-to-an-lms-e.g.-canvas-api-for-grade-upload",
+    "href": "day9.html#connecting-to-an-lms-e.g.-canvas-api-for-grade-upload",
+    "title": "R for Teaching",
+    "section": "Connecting to an LMS (e.g. Canvas API) for grade upload",
+    "text": "Connecting to an LMS (e.g. Canvas API) for grade upload\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#building-simple-shiny-apps-as-teaching-demos",
+    "href": "day9.html#building-simple-shiny-apps-as-teaching-demos",
+    "title": "R for Teaching",
+    "section": "Building simple Shiny apps as teaching demos",
+    "text": "Building simple Shiny apps as teaching demos\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day9.html#session-3-exercises",
+    "href": "day9.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day9.html#exercises",
+    "href": "day9.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day9.html#teaching-it",
+    "href": "day9.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day9.html#teaching-it-discussion",
+    "href": "day9.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day9.html#assessment",
+    "href": "day9.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day9.html#daily-assessment",
+    "href": "day9.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day9.html#resources",
+    "href": "day9.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day7.html#got-a-question-or-a-comment",
+    "href": "day7.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day7.html#today",
+    "href": "day7.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nExtracting data via APIs, accessing databases, web scraping\nText wrangling\nWorking with strings and regular expressions\n\nSession 2 11:00 - 12:30\n\nIteration: purrr/apply family vs. loops\nBasic debugging (reading error messages, traceback(), breakpoints)\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day7.html#session-1",
+    "href": "day7.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day7.html#extracting-data-via-apis-accessing-databases-web-scraping",
+    "href": "day7.html#extracting-data-via-apis-accessing-databases-web-scraping",
+    "title": "R for Teaching",
+    "section": "Extracting data via APIs, accessing databases, web scraping",
+    "text": "Extracting data via APIs, accessing databases, web scraping\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day7.html#text-wrangling",
+    "href": "day7.html#text-wrangling",
+    "title": "R for Teaching",
+    "section": "Text wrangling",
+    "text": "Text wrangling\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day7.html#working-with-strings-and-regular-expressions",
+    "href": "day7.html#working-with-strings-and-regular-expressions",
+    "title": "R for Teaching",
+    "section": "Working with strings and regular expressions",
+    "text": "Working with strings and regular expressions\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day7.html#session-2",
+    "href": "day7.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day7.html#iteration-purrrapply-family-vs.-loops",
+    "href": "day7.html#iteration-purrrapply-family-vs.-loops",
+    "title": "R for Teaching",
+    "section": "Iteration: purrr/apply family vs. loops",
+    "text": "Iteration: purrr/apply family vs. loops\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day7.html#basic-debugging-reading-error-messages-traceback-breakpoints",
+    "href": "day7.html#basic-debugging-reading-error-messages-traceback-breakpoints",
+    "title": "R for Teaching",
+    "section": "Basic debugging (reading error messages, traceback(), breakpoints)",
+    "text": "Basic debugging (reading error messages, traceback(), breakpoints)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day7.html#session-3-exercises",
+    "href": "day7.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day7.html#exercises",
+    "href": "day7.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day7.html#teaching-it",
+    "href": "day7.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day7.html#teaching-it-discussion",
+    "href": "day7.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day7.html#assessment",
+    "href": "day7.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day7.html#daily-assessment",
+    "href": "day7.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day7.html#resources",
+    "href": "day7.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day5.html#got-a-question-or-a-comment",
+    "href": "day5.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day5.html#today",
+    "href": "day5.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nComputing summaries\nSimulation, permutation, bootstrapping\n\nSession 2 11:00 - 12:30\n\nFitting linear models\nModel diagnostics\nTime series models\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day5.html#session-1",
+    "href": "day5.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day5.html#computing-summaries",
+    "href": "day5.html#computing-summaries",
+    "title": "R for Teaching",
+    "section": "Computing summaries",
+    "text": "Computing summaries\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day5.html#simulation-permutation-bootstrapping",
+    "href": "day5.html#simulation-permutation-bootstrapping",
+    "title": "R for Teaching",
+    "section": "Simulation, permutation, bootstrapping",
+    "text": "Simulation, permutation, bootstrapping\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day5.html#session-2",
+    "href": "day5.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day5.html#fitting-linear-models",
+    "href": "day5.html#fitting-linear-models",
+    "title": "R for Teaching",
+    "section": "Fitting linear models",
+    "text": "Fitting linear models\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day5.html#model-diagnostics",
+    "href": "day5.html#model-diagnostics",
+    "title": "R for Teaching",
+    "section": "Model diagnostics",
+    "text": "Model diagnostics\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day5.html#time-series-models",
+    "href": "day5.html#time-series-models",
+    "title": "R for Teaching",
+    "section": "Time series models",
+    "text": "Time series models\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day5.html#session-3-exercises",
+    "href": "day5.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day5.html#exercises",
+    "href": "day5.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day5.html#teaching-it",
+    "href": "day5.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day5.html#teaching-it-discussion",
+    "href": "day5.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day5.html#assessment",
+    "href": "day5.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day5.html#daily-assessment",
+    "href": "day5.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day5.html#resources",
+    "href": "day5.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day3.html#got-a-question-or-a-comment",
+    "href": "day3.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day3.html#today",
+    "href": "day3.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nGrammar of graphics (ggplot2)\nPlotting quantitative variables: histograms, box plots, violin plots, jittered dotplots, density plots, letter-value plots (ggbeeswarm, lvplot)\nPlotting categorical variables: bar charts, pie charts, mosaic plots\n\nSession 2 11:00 - 12:30\n\nTime series (tsibble)\nMaking maps (sf)\nPolishing plots\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day3.html#session-1",
+    "href": "day3.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day3.html#grammar-of-graphics-ggplot2",
+    "href": "day3.html#grammar-of-graphics-ggplot2",
+    "title": "R for Teaching",
+    "section": "Grammar of graphics (ggplot2)",
+    "text": "Grammar of graphics (ggplot2)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day3.html#plotting-quantitative-variables-histograms-box-plots-violin-plots-jittered-dotplots-density-plots-letter-value-plots-ggbeeswarm-lvplot",
+    "href": "day3.html#plotting-quantitative-variables-histograms-box-plots-violin-plots-jittered-dotplots-density-plots-letter-value-plots-ggbeeswarm-lvplot",
+    "title": "R for Teaching",
+    "section": "Plotting quantitative variables: histograms, box plots, violin plots, jittered dotplots, density plots, letter-value plots (ggbeeswarm, lvplot)",
+    "text": "Plotting quantitative variables: histograms, box plots, violin plots, jittered dotplots, density plots, letter-value plots (ggbeeswarm, lvplot)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day3.html#plotting-categorical-variables-bar-charts-pie-charts-mosaic-plots",
+    "href": "day3.html#plotting-categorical-variables-bar-charts-pie-charts-mosaic-plots",
+    "title": "R for Teaching",
+    "section": "Plotting categorical variables: bar charts, pie charts, mosaic plots",
+    "text": "Plotting categorical variables: bar charts, pie charts, mosaic plots\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day3.html#session-2",
+    "href": "day3.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day3.html#time-series-tsibble",
+    "href": "day3.html#time-series-tsibble",
+    "title": "R for Teaching",
+    "section": "Time series (tsibble)",
+    "text": "Time series (tsibble)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day3.html#making-maps-sf",
+    "href": "day3.html#making-maps-sf",
+    "title": "R for Teaching",
+    "section": "Making maps (sf)",
+    "text": "Making maps (sf)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day3.html#polishing-plots",
+    "href": "day3.html#polishing-plots",
+    "title": "R for Teaching",
+    "section": "Polishing plots",
+    "text": "Polishing plots\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day3.html#session-3-exercises",
+    "href": "day3.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day3.html#exercises",
+    "href": "day3.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day3.html#teaching-it",
+    "href": "day3.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day3.html#teaching-it-discussion",
+    "href": "day3.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day3.html#assessment",
+    "href": "day3.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day3.html#daily-assessment",
+    "href": "day3.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day3.html#resources",
+    "href": "day3.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day10.html#got-a-question-or-a-comment",
+    "href": "day10.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day10.html#today",
+    "href": "day10.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nBuild a small teaching artifact (lesson, tutorial, or assessment)\n\nSession 2 11:00 - 12:30\n\nPresentations\nFinal assessment\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day10.html#session-1",
+    "href": "day10.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day10.html#build-a-small-teaching-artifact-lesson-tutorial-or-assessment",
+    "href": "day10.html#build-a-small-teaching-artifact-lesson-tutorial-or-assessment",
+    "title": "R for Teaching",
+    "section": "Build a small teaching artifact (lesson, tutorial, or assessment)",
+    "text": "Build a small teaching artifact (lesson, tutorial, or assessment)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day10.html#session-2",
+    "href": "day10.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day10.html#presentations",
+    "href": "day10.html#presentations",
+    "title": "R for Teaching",
+    "section": "Presentations",
+    "text": "Presentations\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day10.html#final-assessment",
+    "href": "day10.html#final-assessment",
+    "title": "R for Teaching",
+    "section": "Final assessment",
+    "text": "Final assessment\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day10.html#session-3-exercises",
+    "href": "day10.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day10.html#exercises",
+    "href": "day10.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day10.html#teaching-it",
+    "href": "day10.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day10.html#teaching-it-discussion",
+    "href": "day10.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day10.html#assessment",
+    "href": "day10.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day10.html#daily-assessment",
+    "href": "day10.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day10.html#resources",
+    "href": "day10.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "Workshop: R for Teaching",
+    "section": "",
+    "text": "Welcome, and thank you for joining us.  🫶\nTo make the most of our time together, we ask you to set up your laptop before the workshop. It takes about 40 minutes and you only do it once. Nothing here is hard: it is mostly downloading, clicking “Next”, and signing in."
+  },
+  {
+    "objectID": "setup.html#step-1-create-a-github-account-5-minutes",
+    "href": "setup.html#step-1-create-a-github-account-5-minutes",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 1: Create a GitHub account (5 minutes)",
+    "text": "Step 1: Create a GitHub account (5 minutes)\nGitHub is the website where we will store and share our projects.\n\nGo to github.com/signup\nEnter your email, choose a password and a username\nCheck your inbox and verify your email address\n\n\n\n\n\n\n\nNoteChoosing a username\n\n\n\nPick something you will be happy to put on a CV or paper for years, such as firstname-lastname. Already have an account? Brilliant, you can skip ahead 🏃🏾‍♀️‍➡️ and just make sure you can sign in.\n\n\nGitHub may ask you to set up two-factor authentication. Follow the prompts (the Github app for you phone, an authenticator app or a passkey all work) and save your recovery codes somewhere safe."
+  },
+  {
+    "objectID": "setup.html#step-2-install-r-5-10-minutes",
+    "href": "setup.html#step-2-install-r-5-10-minutes",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 2: Install R (5-10 minutes)",
+    "text": "Step 2: Install R (5-10 minutes)\nR is the programming language we will use.\n\nGo to cran.r-project.org\nClick the link for your system (Windows or macOS)\nWindows: choose base, then “Download R for Windows”. macOS: pick the installer that matches your Mac (Apple silicon for M1 and newer, Intel otherwise)\nOpen the downloaded file and accept the default options\n\n\n\n\n\n\n\n\nTipNot sure which Mac you have?\n\n\n\nClick the Apple menu, then About This Mac. If it says “Chip: Apple M…” choose Apple silicon. If it says “Processor: Intel”, choose Intel.\n\n\nIf you already have R, please make sure it is a recent version (the one listed at the top of the CRAN page, or close to it)."
+  },
+  {
+    "objectID": "setup.html#step-3-install-rstudio-or-positron-5-minutes",
+    "href": "setup.html#step-3-install-rstudio-or-positron-5-minutes",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 3: Install RStudio or Positron (5 minutes)",
+    "text": "Step 3: Install RStudio or Positron (5 minutes)\nThis is the program where you will write and run your R code. Install R first, then one of these:\n\nRStudio Desktop (choose this if you are unsure)\nPositron (a newer option, which we will use for demonstration)\n\nOpen it once to check it starts. You should see a window with a console where you can type R code."
+  },
+  {
+    "objectID": "setup.html#step-4-install-git-5-minutes-optional-but-recommended",
+    "href": "setup.html#step-4-install-git-5-minutes-optional-but-recommended",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 4: Install Git (5 minutes) (Optional but recommended)",
+    "text": "Step 4: Install Git (5 minutes) (Optional but recommended)\nGit is the tool that keeps the history of your files. GitHub Desktop has its own copy inside it, but R and RStudio need Git installed separately.\nIf you install GitHub Desktop (step 5) it comes with a version of Git, so you can skip this step. However, it will mean that all Git use will need to be through GitHub Desktop. This is almost always adequate.\n\n\nWindowsmacOS\n\n\n\nDownload from git-scm.com/downloads\nRun the installer and click Next through the questions. The defaults are fine\n\n\n\n\nOpen the Terminal app (press Cmd + Space and type “Terminal”)\nType git --version and press Enter\nIf Git is missing, your Mac will offer to install the “command line developer tools”. Click Install and wait for it to finish"
+  },
+  {
+    "objectID": "setup.html#step-5-install-github-desktop-and-shake-hands-with-github-5-10-minutes",
+    "href": "setup.html#step-5-install-github-desktop-and-shake-hands-with-github-5-10-minutes",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 5: Install GitHub Desktop and shake hands with GitHub (5-10 minutes)",
+    "text": "Step 5: Install GitHub Desktop and shake hands with GitHub (5-10 minutes)\nGitHub Desktop is a friendly app for saving and sharing your work. This step also introduces your laptop to your GitHub account, and you only need to do it once.\n\n\n\n\n\nYour laptop\nGitHubDesktop\nRStudio\nname + email on every commit\n\nThe handshake\nsign in + authorise\n\nGitHubyour account\n\nInstall it\n\nDownload GitHub Desktop and run the installer\n\nSign in (the handshake)\n\nOpen GitHub Desktop and click Sign in to GitHub.com\nYour web browser opens. Sign in to GitHub and click Authorize\nYour browser sends you back to GitHub Desktop, which now shows your username\n\n\nTell Git who you are\n\nOpen the settings: on Windows, GitHub Desktop &gt; File &gt; Options. On macOS, GitHub Desktop &gt; Settings\nGo to the Git tab and enter your name and your email. Use the same email as your GitHub account\n\n\n\n\n\n\n\nNoteAbout email privacy\n\n\n\nYour email is attached to the changes you save. If you would rather keep it private, the Git tab lets you choose your GitHub “noreply” address instead. Either is fine for the workshop."
+  },
+  {
+    "objectID": "setup.html#step-6-install-the-r-packages-5-10-minutes",
+    "href": "setup.html#step-6-install-the-r-packages-5-10-minutes",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 6: Install the R packages (5-10 minutes)",
+    "text": "Step 6: Install the R packages (5-10 minutes)\nPackages are add-ons that give R extra abilities. Open RStudio (or Positron), click in the Console, paste the code below and press Enter.\npkgs &lt;- c(\"usethis\", \"here\", \n          \"ggplot2\", \"readr\", \"tibble\",\n          \"quarto\", \"rmarkdown\", \"knitr\", \n          \"fs\")\n\ninstall.packages(pkgs)\nLots of text will scroll past, which is normal. A few tips:\n\nIt can take several minutes. Wait for the &gt; prompt to come back\nIf asked “Do you want to install from sources?”, type No and press Enter\nIf asked to restart R, say Yes"
+  },
+  {
+    "objectID": "setup.html#step-7-install-tinytex-for-pdf-articles-5-10-minutes",
+    "href": "setup.html#step-7-install-tinytex-for-pdf-articles-5-10-minutes",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 7: Install TinyTeX for PDF articles (5-10 minutes)",
+    "text": "Step 7: Install TinyTeX for PDF articles (5-10 minutes)\nJournal articles are usually turned into a PDF, and for that Quarto needs a behind-the-scenes tool called LaTeX. TinyTeX is a small, friendly version of it. You only install it once and never need to open it yourself.\n\n\n\n\n\n\nNoteAlready have LaTeX?\n\n\n\nIf you already use MacTeX, MiKTeX or TeX Live, you can skip this step, just check that the test below works.\n\n\nIn the RStudio (or Positron) Console, paste:\ninstall.packages(\"tinytex\")\ntinytex::install_tinytex()\nIt downloads a few hundred megabytes, so give it a few minutes and wait for the &gt; prompt to come back. If you are asked to restart R, say Yes.\nQuick test. Create a new Quarto document (File &gt; New File &gt; Quarto Document), replace everything in it with the text below, save it, and click Render:\n\n---\ntitle: \"Test\"\nformat: pdf\n---\n\nHello, PDF!\n\nA PDF with “Hello, PDF!” means you are ready. The first render can take a few minutes while LaTeX fetches a few extras, so please be patient. After that it is much faster.\n\n\n\n\n\n\nWarningTinyTeX did not work? Try this instead\n\n\n\nYou only need one LaTeX installation. If TinyTeX failed, use the option for your computer below. Then restart RStudio (or Positron) and run the test document from the step above.\n\nWindowsmacOS\n\n\nInstall MiKTeX.\n\nDownload the installer from miktex.org/download and run it\nChoose Install for: only me if you do not have administrator rights\nWhen asked about missing packages, set Install missing packages on-the-fly to Yes. If you skipped this, open MiKTeX Console, go to Settings &gt; General, and set it there\nRestart RStudio and render the test document. The first render can take several minutes while MiKTeX downloads extras\n\n\n\nInstall MacTeX.\n\nDownload from tug.org/mactex. It is a large download (several GB), so start it on a good connection\nOpen the downloaded .pkg file and click through the installer with the default options\nRestart RStudio and render the test document\n\n\n\n\nIf both TinyTeX and your new install are present and you see odd errors, you can remove TinyTeX by running tinytex::uninstall_tinytex() in the Console, then restart.\nStill stuck? Skip PDF for now. The workshop will work with HTML output, and we can help you in the first 15 minutes."
+  },
+  {
+    "objectID": "setup.html#step-8-final-check-2-minutes",
+    "href": "setup.html#step-8-final-check-2-minutes",
+    "title": "Workshop: R for Teaching",
+    "section": "Step 8: Final check (2 minutes)",
+    "text": "Step 8: Final check (2 minutes)\nPaste this into the Console. It tells you whether everything is ready.\n# 1. Are all the packages installed? We want to see: character(0)\nsetdiff(pkgs, rownames(installed.packages()))\n\n# 2. Does Git know who you are? We want to see your name and email\nusethis::git_sitrep()\n\n# 3. Is Quarto available? We want to see a file path\nquarto::quarto_path()\n\n\n\n\n\n\nImportantWhat a good result looks like\n\n\n\n\ncharacter(0) means every package is installed\nusethis::git_sitrep() lists your name and email\nA file path means Quarto was found. If you see NULL, install it from quarto.org/docs/get-started\n\n\n\nIf all three look right, you are ready. 🎉 Take a screenshot if you like, and see you at the workshop!"
+  },
+  {
+    "objectID": "setup.html#optional-connect-r-to-github-as-well",
+    "href": "setup.html#optional-connect-r-to-github-as-well",
+    "title": "Workshop: R for Teaching",
+    "section": "Optional: connect R to GitHub as well",
+    "text": "Optional: connect R to GitHub as well\nWe will mostly use GitHub Desktop, so this is not required. If you would like to push to GitHub directly from R, you can also create a personal access token (a password-like code for R):\nusethis::create_github_token()   # opens GitHub in your browser, click \"Generate token\"\ngitcreds::gitcreds_set()         # paste the token when asked"
+  },
+  {
+    "objectID": "setup.html#troubleshooting",
+    "href": "setup.html#troubleshooting",
+    "title": "Workshop: R for Teaching",
+    "section": "Troubleshooting",
+    "text": "Troubleshooting\n\n\n\n\n\n\n\nProblem\nTry this\n\n\n\n\nI cannot install software on my work laptop\nAsk your IT team for help, or tell us and we will find a workaround\n\n\nAn R package fails to install\nCopy the red error message and send it to us\n\n\nGitHub Desktop will not sign me in\nCheck you verified your email, then try the sign-in again\n\n\nI do not know which version of anything I have\nThat is fine. Tell us what you have and we will check"
+  },
+  {
+    "objectID": "setup.html#workshop-details",
+    "href": "setup.html#workshop-details",
+    "title": "Workshop: R for Teaching",
+    "section": "Workshop details",
+    "text": "Workshop details\nMaterials for the workshop are at https://numbat.space/R-for-teaching. (Link not live yet!)\nWe are looking forward to meeting you. See you soon! 👋🏾"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "",
+    "text": "Delivered by researchers from Econometrics and Business Statistics and Monash University, hosted by the National University of Samoa, with support from and collaboration with the Pacific Community (SPC)."
+  },
+  {
+    "objectID": "index.html#instructors",
+    "href": "index.html#instructors",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Instructors",
+    "text": "Instructors\nDianne Cook is a Professor of Statistics at Monash University, and a global leader in data visualisation. She has authored or co-authored more than 30 R packages, including naniar for missing values, tsibble for tidy time series, nullabor for graphical inference, brolgar for exploring longitudinal data, GGally for extending ggplot2, tourr for visualising high-dimensional data, and learningtower, which packages the OECD PISA data for teaching. She is a Fellow of the American Statistical Association, an elected member of the International Statistical Institute, a past editor of the Journal of Computational and Graphical Statistics and the R Journal, and a past Board Member of the R Foundation.\nMitchell O’Hara-Wild is a data scientist and developer of statistical software, a PhD candidate at Monash University, and the owner of Nectric, a data science consulting company. He develops and maintains the tidy time series tools tsibble, fable, fabletools and feasts, and is an author of forecast. He also created distributional for vectorised probability distributions, mixtime for mixed temporal vectors, ggtime for time series graphics, moodlequiz for writing Moodle quizzes in R Markdown, and vitae for writing a CV in R Markdown.\nJack Jewson is a Senior Lecturer in the Department of Econometrics and Business Statistics at Monash University, where he teaches Introduction to Machine Learning and Advanced Statistical Learning. Both units are taught in R using tidymodels, with keras and tensorflow for deep learning in Advanced Statistical Learning, and he runs a Kaggle-style prediction competition in his classes. His research is in Bayesian decision theory, robustness, and model misspecification, and he is an author of svmodt, which builds recursive decision trees from linear support vector machines."
+  },
+  {
+    "objectID": "index.html#about-the-workshop",
+    "href": "index.html#about-the-workshop",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "About the workshop",
+    "text": "About the workshop\nThis workshop isn’t about memorising commands. It’s about building the kind of understanding you can hand to someone else. You’ll leave not just knowing how to use R, but knowing how to teach it: to anticipate where students get stuck, to explain why a line of code works, and to build materials that outlast the workshop.\nThe workshop runs for 10 teaching days, about 5 hours per day, and combines short lectures with longer hands-on practice and a short assessment each day. Whether you decide to follow along or not, you will be able to reproduce all the slides and examples later."
+  },
+  {
+    "objectID": "index.html#before-you-arrive",
+    "href": "index.html#before-you-arrive",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Before you arrive",
+    "text": "Before you arrive\nPlease complete the Day 0 setup instructions before the first day. It takes about 40 minutes."
+  },
+  {
+    "objectID": "index.html#learning-objectives",
+    "href": "index.html#learning-objectives",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Learning objectives",
+    "text": "Learning objectives\nBy the end of the workshop you will be able to:\n\nApply core R data-wrangling techniques (importing, tidying, and cleaning data from files, APIs, and databases) to real-world datasets, and design guided exercises that walk novice students through the same workflow.\nConstruct effective visualisations using the grammar of graphics, and critique sample plots to identify design flaws and misconceptions students commonly bring to a classroom.\nApply and interpret foundational statistical and modelling techniques in R (summaries, linear models, simulation-based inference, introductory machine learning and time series), and explain these methods and their assumptions in language accessible to non-expert learners.\nImplement reproducible workflows (Quarto, version control, environment management) in your own projects, and evaluate which practices are appropriate to teach given a class’s skill level and institutional constraints.\nCreate interactive teaching materials and auto-graded assessments (e.g. learnr tutorials, gradethis exercises, course websites), and adapt them for your own students or colleagues."
+  },
+  {
+    "objectID": "index.html#daily-schedule",
+    "href": "index.html#daily-schedule",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Daily schedule",
+    "text": "Daily schedule\nEach day has about 5 hours of teaching time.\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 10:30\nSession 1: instruction and worked examples\n\n\n10:30 - 11:00\nMorning tea\n\n\n11:00 - 12:30\nSession 2: instruction and guided exercises\n\n\n12:30 - 13:30\nLunch\n\n\n13:30 - 15:30\nSession 3: hands-on exercises, teaching it discussion, and daily assessment"
+  },
+  {
+    "objectID": "index.html#outline",
+    "href": "index.html#outline",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Outline",
+    "text": "Outline\n\n\n\nDay\nTopic\nDescription\nSource\n\n\n\n\n0\nInstallations and setup\nCreate a GitHub account, and install R, RStudio or Positron, Git, GitHub Desktop, the R packages, and TinyTeX. Takes about 40 minutes, ideally completed before the workshop.\n\n\n\n1\nWild to tame data 1\nIntroductory. Reading data from files, APIs and databases; reshaping to tidy form; wrangling, joining, factors, missing values, dates and times.\nR code, quarto\n\n\n2\nR programming fundamentals\nIntroductory. Core data structures (vectors, lists, data frames, tibbles, factors, tsibbles), control flow, and writing functions.\nR code, quarto\n\n\n3\nSeeing the data 1\nIntroductory. The grammar of graphics with ggplot2: plotting quantitative and categorical variables, time series, maps, and polishing plots.\nR code, quarto\n\n\n4\nReproducible, sustainable practice 1\nIntroductory. Reproducible reports, slides and academic articles with Quarto; project organisation; managing package versions with renv; first steps with version control.\nR code, quarto\n\n\n5\nStatistical thinking\nIntermediate. Computing summaries; simulation, permutation and bootstrapping; fitting linear models, model diagnostics, and time series models.\nR code, quarto\n\n\n6\nPredictive modelling\nIntermediate. Machine learning with tidymodels: training and test sets, cross-validation, trees, random forests and boosting; neural networks with keras and tensorflow; and running a Kaggle-style prediction competition in class.\nR code, quarto\n\n\n7\nWild to tame data 2 and R programming\nAdvanced. APIs, databases and web scraping; text, strings and regular expressions; iteration with purrr; basic debugging.\nR code, quarto\n\n\n8\nSeeing the data 2\nAdvanced. Interactive plots, showing uncertainty, longitudinal data, creating effective plots, and accessibility.\nR code, quarto\n\n\n9\nReproducible, sustainable practice 2 and R for teaching\nAdvanced. Collaborating with git and GitHub, class websites, learnr tutorials, auto-graded exercises, quizzes, randomised problem sets, LMS connections, and Shiny teaching demos.\nR code, quarto\n\n\n10\nPutting it all together\nBuild a small teaching artifact (lesson, tutorial, or assessment), present it, and complete the final assessment.\nR code, quarto\n\n\n\nAnd setup code files: libraries.R, chunk_options_and_themes.R."
+  },
+  {
+    "objectID": "index.html#data",
+    "href": "index.html#data",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Data",
+    "text": "Data\nData sets used in the workshop are in the data folder. These include Pacific climate change indicators from the SPC Pacific Data Hub."
+  },
+  {
+    "objectID": "index.html#to-produce-reproducible-documents",
+    "href": "index.html#to-produce-reproducible-documents",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "To produce reproducible documents",
+    "text": "To produce reproducible documents\nInstall quarto by following the instructions here."
+  },
+  {
+    "objectID": "index.html#resources",
+    "href": "index.html#resources",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Resources",
+    "text": "Resources\nThe end of each slide set has references and links to more information."
+  },
+  {
+    "objectID": "index.html#acknowledgements",
+    "href": "index.html#acknowledgements",
+    "title": "R for Teaching: a ten-day workshop",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nThis workshop is delivered at the National University of Samoa, and is financially supported by the Pacific Community (SPC). It is part of the EBS Open Reproducible Analytics Hub."
+  },
+  {
+    "objectID": "day1.html#about-the-instructors-di-cook",
+    "href": "day1.html#about-the-instructors-di-cook",
+    "title": "R for Teaching",
+    "section": "About the instructors: Di Cook",
+    "text": "About the instructors: Di Cook\n\n\nDianne Cook  Professor  Monash University \n\n🌐 https://dicook.org/\n🦣 @visnut@aus.social\n @visnut.bsky.social\n\n\nI have a PhD in Statistics from Rutgers University, NJ, and a Bachelor of Science (Pure Mathematics, Statistics and Biochemistry) from University of New England\nI am a Fellow of the American Statistical Association, elected member of the the R Foundation and International Statistical Institute, Past-Editor of the Journal of Computational and Graphical Statistics, and the R Journal.\nMy research is in data visualisation, statistical graphics and computing, with application to sports, ecology and bioinformatics. I like to develop new methodology and software.\nR packages I have authored include naniar, tsibble, nullabor, brolgar, GGally, tourr and learningtower."
+  },
+  {
+    "objectID": "day1.html#about-the-instructors-mitch-and-jack",
+    "href": "day1.html#about-the-instructors-mitch-and-jack",
+    "title": "R for Teaching",
+    "section": "About the instructors: Mitch and Jack",
+    "text": "About the instructors: Mitch and Jack\n\n\nMitchell O’Hara-Wild\n\nData scientist and developer of statistical software\nPhD candidate, Monash University, and owner of the consulting company Nectric\nDevelops tsibble, fable, fabletools, feasts, distributional, mixtime, ggtime, moodlequiz and vitae\n\n🌐 https://mitchelloharawild.com\n\nJack Jewson\n\nSenior Lecturer, Department of Econometrics and Business Statistics, Monash University\nTeaches Introduction to Machine Learning (R, tidymodels), and Advanced Statistical Learning (adding keras and tensorflow)\nRuns a Kaggle-style prediction competition in his classes\nResearch in Bayesian decision theory, robustness, and model misspecification\nAuthor of svmodt: decision trees built from linear support vector machines"
+  },
+  {
+    "objectID": "day1.html#about-this-workshop",
+    "href": "day1.html#about-this-workshop",
+    "title": "R for Teaching",
+    "section": "About this workshop",
+    "text": "About this workshop\n\nDelivered at the National University of Samoa\nFinancially supported by the Pacific Community (SPC)\n10 days, about 5 hours per day: instruction + exercises + assessment\n\nThis workshop isn’t about memorising commands. It’s about building the kind of understanding you can hand to someone else."
+  },
+  {
+    "objectID": "day1.html#got-a-question-or-a-comment",
+    "href": "day1.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day1.html#today",
+    "href": "day1.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nReading various file formats\nUsing APIs, including databases\nReshaping data into tidy form (pivot_*)\n\nSession 2 11:00 - 12:30\n\nWrangling data (mutate, summarise)\nJoining relational data (*_join)\nManaging categorical variables (forcats)\nHandling missing values (naniar)\nDates and times (lubridate, mixtime)\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day1.html#session-1",
+    "href": "day1.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day1.html#reading-various-file-formats",
+    "href": "day1.html#reading-various-file-formats",
+    "title": "R for Teaching",
+    "section": "Reading various file formats",
+    "text": "Reading various file formats\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#using-apis-including-databases",
+    "href": "day1.html#using-apis-including-databases",
+    "title": "R for Teaching",
+    "section": "Using APIs, including databases",
+    "text": "Using APIs, including databases\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#reshaping-data-into-tidy-form-pivot_",
+    "href": "day1.html#reshaping-data-into-tidy-form-pivot_",
+    "title": "R for Teaching",
+    "section": "Reshaping data into tidy form (pivot_*)",
+    "text": "Reshaping data into tidy form (pivot_*)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#session-2",
+    "href": "day1.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day1.html#wrangling-data-mutate-summarise",
+    "href": "day1.html#wrangling-data-mutate-summarise",
+    "title": "R for Teaching",
+    "section": "Wrangling data (mutate, summarise)",
+    "text": "Wrangling data (mutate, summarise)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#joining-relational-data-_join",
+    "href": "day1.html#joining-relational-data-_join",
+    "title": "R for Teaching",
+    "section": "Joining relational data (*_join)",
+    "text": "Joining relational data (*_join)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#managing-categorical-variables-forcats",
+    "href": "day1.html#managing-categorical-variables-forcats",
+    "title": "R for Teaching",
+    "section": "Managing categorical variables (forcats)",
+    "text": "Managing categorical variables (forcats)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#handling-missing-values-naniar",
+    "href": "day1.html#handling-missing-values-naniar",
+    "title": "R for Teaching",
+    "section": "Handling missing values (naniar)",
+    "text": "Handling missing values (naniar)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#dates-and-times-lubridate-mixtime",
+    "href": "day1.html#dates-and-times-lubridate-mixtime",
+    "title": "R for Teaching",
+    "section": "Dates and times (lubridate, mixtime)",
+    "text": "Dates and times (lubridate, mixtime)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day1.html#session-3-exercises",
+    "href": "day1.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day1.html#exercises",
+    "href": "day1.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day1.html#teaching-it",
+    "href": "day1.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day1.html#teaching-it-discussion",
+    "href": "day1.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day1.html#assessment",
+    "href": "day1.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day1.html#daily-assessment",
+    "href": "day1.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day1.html#resources",
+    "href": "day1.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day2.html#got-a-question-or-a-comment",
+    "href": "day2.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day2.html#today",
+    "href": "day2.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nCore data structures: vectors, lists, data frames, tibbles\nFactors and tsibbles\n\nSession 2 11:00 - 12:30\n\nControl flow: if/else, loops\nWriting functions\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day2.html#session-1",
+    "href": "day2.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day2.html#core-data-structures-vectors-lists-data-frames-tibbles",
+    "href": "day2.html#core-data-structures-vectors-lists-data-frames-tibbles",
+    "title": "R for Teaching",
+    "section": "Core data structures: vectors, lists, data frames, tibbles",
+    "text": "Core data structures: vectors, lists, data frames, tibbles\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day2.html#factors-and-tsibbles",
+    "href": "day2.html#factors-and-tsibbles",
+    "title": "R for Teaching",
+    "section": "Factors and tsibbles",
+    "text": "Factors and tsibbles\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day2.html#session-2",
+    "href": "day2.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day2.html#control-flow-ifelse-loops",
+    "href": "day2.html#control-flow-ifelse-loops",
+    "title": "R for Teaching",
+    "section": "Control flow: if/else, loops",
+    "text": "Control flow: if/else, loops\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day2.html#writing-functions",
+    "href": "day2.html#writing-functions",
+    "title": "R for Teaching",
+    "section": "Writing functions",
+    "text": "Writing functions\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day2.html#session-3-exercises",
+    "href": "day2.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day2.html#exercises",
+    "href": "day2.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day2.html#teaching-it",
+    "href": "day2.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day2.html#teaching-it-discussion",
+    "href": "day2.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day2.html#assessment",
+    "href": "day2.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day2.html#daily-assessment",
+    "href": "day2.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day2.html#resources",
+    "href": "day2.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day4.html#got-a-question-or-a-comment",
+    "href": "day4.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day4.html#today",
+    "href": "day4.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nWriting reproducible reports (quarto)\nMaking slides that contain the code (quarto)\nWriting academic articles reproducibly (quarto, and academic templates)\n\nSession 2 11:00 - 12:30\n\nProject organisation and file structure conventions\nManaging package versions (renv)\nBasic version control (git init/commit)\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day4.html#session-1",
+    "href": "day4.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day4.html#writing-reproducible-reports-quarto",
+    "href": "day4.html#writing-reproducible-reports-quarto",
+    "title": "R for Teaching",
+    "section": "Writing reproducible reports (quarto)",
+    "text": "Writing reproducible reports (quarto)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day4.html#making-slides-that-contain-the-code-quarto",
+    "href": "day4.html#making-slides-that-contain-the-code-quarto",
+    "title": "R for Teaching",
+    "section": "Making slides that contain the code (quarto)",
+    "text": "Making slides that contain the code (quarto)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day4.html#writing-academic-articles-reproducibly-quarto-and-academic-templates",
+    "href": "day4.html#writing-academic-articles-reproducibly-quarto-and-academic-templates",
+    "title": "R for Teaching",
+    "section": "Writing academic articles reproducibly (quarto, and academic templates)",
+    "text": "Writing academic articles reproducibly (quarto, and academic templates)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day4.html#session-2",
+    "href": "day4.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day4.html#project-organisation-and-file-structure-conventions",
+    "href": "day4.html#project-organisation-and-file-structure-conventions",
+    "title": "R for Teaching",
+    "section": "Project organisation and file structure conventions",
+    "text": "Project organisation and file structure conventions\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day4.html#managing-package-versions-renv",
+    "href": "day4.html#managing-package-versions-renv",
+    "title": "R for Teaching",
+    "section": "Managing package versions (renv)",
+    "text": "Managing package versions (renv)\n\nContent to come. Demonstrate renv::init(), renv::snapshot() and renv::restore() on one project.\n\nTeaching it: when is renv worth teaching? Long-lived, shared or published projects benefit most. For beginners, the extra concepts (project library, lockfile, restore) can cost more than they gain."
+  },
+  {
+    "objectID": "day4.html#basic-version-control-git-initcommit",
+    "href": "day4.html#basic-version-control-git-initcommit",
+    "title": "R for Teaching",
+    "section": "Basic version control (git init/commit)",
+    "text": "Basic version control (git init/commit)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day4.html#session-3-exercises",
+    "href": "day4.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day4.html#exercises",
+    "href": "day4.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day4.html#teaching-it",
+    "href": "day4.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day4.html#teaching-it-discussion",
+    "href": "day4.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day4.html#assessment",
+    "href": "day4.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day4.html#daily-assessment",
+    "href": "day4.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day4.html#resources",
+    "href": "day4.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day6.html#got-a-question-or-a-comment",
+    "href": "day6.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day6.html#today",
+    "href": "day6.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nThe predictive modelling workflow (tidymodels)\nTraining and test sets, cross-validation, and measuring accuracy\nClassification and regression trees\nRandom forests and boosted trees\n\nSession 2 11:00 - 12:30\n\nNeural networks (keras, tensorflow)\nInterpreting and comparing machine learning models\nRunning a Kaggle-style prediction competition in class\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day6.html#session-1",
+    "href": "day6.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day6.html#the-predictive-modelling-workflow-tidymodels",
+    "href": "day6.html#the-predictive-modelling-workflow-tidymodels",
+    "title": "R for Teaching",
+    "section": "The predictive modelling workflow (tidymodels)",
+    "text": "The predictive modelling workflow (tidymodels)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day6.html#training-and-test-sets-cross-validation-and-measuring-accuracy",
+    "href": "day6.html#training-and-test-sets-cross-validation-and-measuring-accuracy",
+    "title": "R for Teaching",
+    "section": "Training and test sets, cross-validation, and measuring accuracy",
+    "text": "Training and test sets, cross-validation, and measuring accuracy\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day6.html#classification-and-regression-trees",
+    "href": "day6.html#classification-and-regression-trees",
+    "title": "R for Teaching",
+    "section": "Classification and regression trees",
+    "text": "Classification and regression trees\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day6.html#random-forests-and-boosted-trees",
+    "href": "day6.html#random-forests-and-boosted-trees",
+    "title": "R for Teaching",
+    "section": "Random forests and boosted trees",
+    "text": "Random forests and boosted trees\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day6.html#session-2",
+    "href": "day6.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day6.html#neural-networks-keras-tensorflow",
+    "href": "day6.html#neural-networks-keras-tensorflow",
+    "title": "R for Teaching",
+    "section": "Neural networks (keras, tensorflow)",
+    "text": "Neural networks (keras, tensorflow)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day6.html#interpreting-and-comparing-machine-learning-models",
+    "href": "day6.html#interpreting-and-comparing-machine-learning-models",
+    "title": "R for Teaching",
+    "section": "Interpreting and comparing machine learning models",
+    "text": "Interpreting and comparing machine learning models\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day6.html#running-a-kaggle-style-prediction-competition-in-class",
+    "href": "day6.html#running-a-kaggle-style-prediction-competition-in-class",
+    "title": "R for Teaching",
+    "section": "Running a Kaggle-style prediction competition in class",
+    "text": "Running a Kaggle-style prediction competition in class\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day6.html#session-3-exercises",
+    "href": "day6.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day6.html#exercises",
+    "href": "day6.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day6.html#teaching-it",
+    "href": "day6.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day6.html#teaching-it-discussion",
+    "href": "day6.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day6.html#assessment",
+    "href": "day6.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day6.html#daily-assessment",
+    "href": "day6.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day6.html#resources",
+    "href": "day6.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day8.html#got-a-question-or-a-comment",
+    "href": "day8.html#got-a-question-or-a-comment",
+    "title": "R for Teaching",
+    "section": "Got a question, or a comment?",
+    "text": "Got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nI hope you have many questions! 🙋🏻👣"
+  },
+  {
+    "objectID": "day8.html#today",
+    "href": "day8.html#today",
+    "title": "R for Teaching",
+    "section": "Today",
+    "text": "Today\n\n\nSession 1 9:00 - 10:30\n\nAdding interactivity to plots\nIncluding uncertainty in plots\nCreating effective plots\n\nSession 2 11:00 - 12:30\n\nPlotting longitudinal and repeated-measures data\nAccessibility in plots (colourblind-safe palettes, alt text)\n\nSession 3 13:30 - 15:30\n\nHands-on exercises\nTeaching it: discussion\nDaily assessment\n\n\nEverything that you see in these slides can be reproduced using the code embedded in the slides.\nAll materials are at https://numbats.github.io/workshop-teaching-with-R/"
+  },
+  {
+    "objectID": "day8.html#session-1",
+    "href": "day8.html#session-1",
+    "title": "R for Teaching",
+    "section": "Session 1",
+    "text": "Session 1"
+  },
+  {
+    "objectID": "day8.html#adding-interactivity-to-plots",
+    "href": "day8.html#adding-interactivity-to-plots",
+    "title": "R for Teaching",
+    "section": "Adding interactivity to plots",
+    "text": "Adding interactivity to plots\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day8.html#including-uncertainty-in-plots",
+    "href": "day8.html#including-uncertainty-in-plots",
+    "title": "R for Teaching",
+    "section": "Including uncertainty in plots",
+    "text": "Including uncertainty in plots\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day8.html#creating-effective-plots",
+    "href": "day8.html#creating-effective-plots",
+    "title": "R for Teaching",
+    "section": "Creating effective plots",
+    "text": "Creating effective plots\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day8.html#session-2",
+    "href": "day8.html#session-2",
+    "title": "R for Teaching",
+    "section": "Session 2",
+    "text": "Session 2"
+  },
+  {
+    "objectID": "day8.html#plotting-longitudinal-and-repeated-measures-data",
+    "href": "day8.html#plotting-longitudinal-and-repeated-measures-data",
+    "title": "R for Teaching",
+    "section": "Plotting longitudinal and repeated-measures data",
+    "text": "Plotting longitudinal and repeated-measures data\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day8.html#accessibility-in-plots-colourblind-safe-palettes-alt-text",
+    "href": "day8.html#accessibility-in-plots-colourblind-safe-palettes-alt-text",
+    "title": "R for Teaching",
+    "section": "Accessibility in plots (colourblind-safe palettes, alt text)",
+    "text": "Accessibility in plots (colourblind-safe palettes, alt text)\n\nContent to come.\n\n\n# example code"
+  },
+  {
+    "objectID": "day8.html#session-3-exercises",
+    "href": "day8.html#session-3-exercises",
+    "title": "R for Teaching",
+    "section": "Session 3: Exercises",
+    "text": "Session 3: Exercises"
+  },
+  {
+    "objectID": "day8.html#exercises",
+    "href": "day8.html#exercises",
+    "title": "R for Teaching",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercises to come."
+  },
+  {
+    "objectID": "day8.html#teaching-it",
+    "href": "day8.html#teaching-it",
+    "title": "R for Teaching",
+    "section": "Teaching it",
+    "text": "Teaching it\nWhere do students get stuck? How would you explain it?"
+  },
+  {
+    "objectID": "day8.html#teaching-it-discussion",
+    "href": "day8.html#teaching-it-discussion",
+    "title": "R for Teaching",
+    "section": "Teaching it: discussion",
+    "text": "Teaching it: discussion\n\nWhat misconceptions might students bring to today’s topics?\nWhich error messages will they see most often, and how would you explain them?\nHow would you adapt today’s examples for your own class?"
+  },
+  {
+    "objectID": "day8.html#assessment",
+    "href": "day8.html#assessment",
+    "title": "R for Teaching",
+    "section": "Assessment",
+    "text": "Assessment"
+  },
+  {
+    "objectID": "day8.html#daily-assessment",
+    "href": "day8.html#daily-assessment",
+    "title": "R for Teaching",
+    "section": "Daily assessment",
+    "text": "Daily assessment\n\nAssessment to come."
+  },
+  {
+    "objectID": "day8.html#resources",
+    "href": "day8.html#resources",
+    "title": "R for Teaching",
+    "section": "Resources",
+    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  }
+]

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>R for Teaching: a ten-day workshop – R for Teaching</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/monash-shield.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-885c3f33ac9204dde271e6221c8b14b1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/monash-shield.png" alt="" class="navbar-logo light-content">
+    <img src="./assets/monash-shield.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">R for Teaching</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./setup.html"> 
+<span class="menu-text">Setup (Day 0)</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-slides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Slides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-slides">    
+        <li>
+    <a class="dropdown-item" href="./day1.html">
+ <span class="dropdown-text">Day 1: Wild to tame data 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day2.html">
+ <span class="dropdown-text">Day 2: R programming fundamentals</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day3.html">
+ <span class="dropdown-text">Day 3: Seeing the data 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day4.html">
+ <span class="dropdown-text">Day 4: Reproducible, sustainable practice 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day5.html">
+ <span class="dropdown-text">Day 5: Statistical thinking</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day6.html">
+ <span class="dropdown-text">Day 6: Predictive modelling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day7.html">
+ <span class="dropdown-text">Day 7: Wild to tame data 2 and R programming</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day8.html">
+ <span class="dropdown-text">Day 8: Seeing the data 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day9.html">
+ <span class="dropdown-text">Day 9: Reproducible practice 2 and R for teaching</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./day10.html">
+ <span class="dropdown-text">Day 10: Putting it all together</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/numbats/workshop-teaching-with-R"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">R for Teaching: a ten-day workshop</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://numbats.github.io/ORAhub/" class="float-end ms-3"><img src="assets/logo-hub.png" class="img-fluid" alt="EBS Open Reproducible Analytics Hub logo" width="260"></a></p>
+<p><strong>Delivered</strong> by researchers from Econometrics and Business Statistics and Monash University, <strong>hosted by</strong> the <a href="https://nus.edu.ws">National University of Samoa</a>, with <strong>support</strong> from and <strong>collaboration</strong> with the <a href="https://www.spc.int">Pacific Community (SPC)</a>.</p>
+<section id="instructors" class="level2">
+<h2 class="anchored" data-anchor-id="instructors">Instructors</h2>
+<p><a href="https://www.dicook.org"><strong>Dianne Cook</strong></a> is a Professor of Statistics at Monash University, and a global leader in data visualisation. She has authored or co-authored more than 30 R packages, including <code>naniar</code> for missing values, <code>tsibble</code> for tidy time series, <code>nullabor</code> for graphical inference, <code>brolgar</code> for exploring longitudinal data, <code>GGally</code> for extending <code>ggplot2</code>, <code>tourr</code> for visualising high-dimensional data, and <code>learningtower</code>, which packages the OECD PISA data for teaching. She is a Fellow of the American Statistical Association, an elected member of the International Statistical Institute, a past editor of the Journal of Computational and Graphical Statistics and the R Journal, and a past Board Member of the R Foundation.</p>
+<p><a href="https://mitchelloharawild.com"><strong>Mitchell O’Hara-Wild</strong></a> is a data scientist and developer of statistical software, a PhD candidate at Monash University, and the owner of Nectric, a data science consulting company. He develops and maintains the tidy time series tools <code>tsibble</code>, <code>fable</code>, <code>fabletools</code> and <code>feasts</code>, and is an author of <code>forecast</code>. He also created <code>distributional</code> for vectorised probability distributions, <code>mixtime</code> for mixed temporal vectors, <code>ggtime</code> for time series graphics, <code>moodlequiz</code> for writing Moodle quizzes in R Markdown, and <code>vitae</code> for writing a CV in R Markdown.</p>
+<p><a href="https://scholar.google.com/citations?user=XBlL5AQAAAAJ&amp;hl=en"><strong>Jack Jewson</strong></a> is a Senior Lecturer in the Department of Econometrics and Business Statistics at Monash University, where he teaches Introduction to Machine Learning and Advanced Statistical Learning. Both units are taught in R using <code>tidymodels</code>, with <code>keras</code> and <code>tensorflow</code> for deep learning in Advanced Statistical Learning, and he runs a Kaggle-style prediction competition in his classes. His research is in Bayesian decision theory, robustness, and model misspecification, and he is an author of <code>svmodt</code>, which builds recursive decision trees from linear support vector machines.</p>
+</section>
+<section id="about-the-workshop" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-workshop">About the workshop</h2>
+<p>This workshop isn’t about memorising commands. It’s about building the kind of understanding you can hand to someone else. You’ll leave not just knowing how to use R, but knowing how to teach it: to anticipate where students get stuck, to explain why a line of code works, and to build materials that outlast the workshop.</p>
+<p>The workshop runs for <strong>10 teaching days, about 5 hours per day</strong>, and combines short lectures with longer hands-on practice and a short assessment each day. Whether you decide to follow along or not, you will be able to reproduce all the slides and examples later.</p>
+</section>
+<section id="before-you-arrive" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-arrive">Before you arrive</h2>
+<p>Please complete the <a href="setup.html"><strong>Day 0 setup instructions</strong></a> before the first day. It takes about 40 minutes.</p>
+</section>
+<section id="learning-objectives" class="level2">
+<h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<p>By the end of the workshop you will be able to:</p>
+<ol type="1">
+<li>Apply core R data-wrangling techniques (importing, tidying, and cleaning data from files, APIs, and databases) to real-world datasets, and design guided exercises that walk novice students through the same workflow.</li>
+<li>Construct effective visualisations using the grammar of graphics, and critique sample plots to identify design flaws and misconceptions students commonly bring to a classroom.</li>
+<li>Apply and interpret foundational statistical and modelling techniques in R (summaries, linear models, simulation-based inference, introductory machine learning and time series), and explain these methods and their assumptions in language accessible to non-expert learners.</li>
+<li>Implement reproducible workflows (Quarto, version control, environment management) in your own projects, and evaluate which practices are appropriate to teach given a class’s skill level and institutional constraints.</li>
+<li>Create interactive teaching materials and auto-graded assessments (e.g.&nbsp;<code>learnr</code> tutorials, <code>gradethis</code> exercises, course websites), and adapt them for your own students or colleagues.</li>
+</ol>
+</section>
+<section id="daily-schedule" class="level2">
+<h2 class="anchored" data-anchor-id="daily-schedule">Daily schedule</h2>
+<p>Each day has about 5 hours of teaching time.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Time</th>
+<th style="text-align: left;">Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">9:00 - 10:30</td>
+<td style="text-align: left;">Session 1: instruction and worked examples</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10:30 - 11:00</td>
+<td style="text-align: left;"><em>Morning tea</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">11:00 - 12:30</td>
+<td style="text-align: left;">Session 2: instruction and guided exercises</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12:30 - 13:30</td>
+<td style="text-align: left;"><em>Lunch</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">13:30 - 15:30</td>
+<td style="text-align: left;">Session 3: hands-on exercises, <em>teaching it</em> discussion, and daily assessment</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="outline" class="level2">
+<h2 class="anchored" data-anchor-id="outline">Outline</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Day</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: left;"><a href="setup.html">Installations and setup</a></td>
+<td style="text-align: left;">Create a GitHub account, and install R, RStudio or Positron, Git, GitHub Desktop, the R packages, and TinyTeX. Takes about 40 minutes, ideally completed before the workshop.</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"><a href="day1.html">Wild to tame data 1</a></td>
+<td style="text-align: left;"><em>Introductory.</em> Reading data from files, APIs and databases; reshaping to tidy form; wrangling, joining, factors, missing values, dates and times.</td>
+<td style="text-align: left;"><a href="day1.R">R code</a>, <a href="./day1.html">quarto</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"><a href="day2.html">R programming fundamentals</a></td>
+<td style="text-align: left;"><em>Introductory.</em> Core data structures (vectors, lists, data frames, tibbles, factors, tsibbles), control flow, and writing functions.</td>
+<td style="text-align: left;"><a href="day2.R">R code</a>, <a href="./day2.html">quarto</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><a href="day3.html">Seeing the data 1</a></td>
+<td style="text-align: left;"><em>Introductory.</em> The grammar of graphics with <code>ggplot2</code>: plotting quantitative and categorical variables, time series, maps, and polishing plots.</td>
+<td style="text-align: left;"><a href="day3.R">R code</a>, <a href="./day3.html">quarto</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><a href="day4.html">Reproducible, sustainable practice 1</a></td>
+<td style="text-align: left;"><em>Introductory.</em> Reproducible reports, slides and academic articles with Quarto; project organisation; managing package versions with <code>renv</code>; first steps with version control.</td>
+<td style="text-align: left;"><a href="day4.R">R code</a>, <a href="./day4.html">quarto</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;"><a href="day5.html">Statistical thinking</a></td>
+<td style="text-align: left;"><em>Intermediate.</em> Computing summaries; simulation, permutation and bootstrapping; fitting linear models, model diagnostics, and time series models.</td>
+<td style="text-align: left;"><a href="day5.R">R code</a>, <a href="./day5.html">quarto</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;"><a href="day6.html">Predictive modelling</a></td>
+<td style="text-align: left;"><em>Intermediate.</em> Machine learning with <code>tidymodels</code>: training and test sets, cross-validation, trees, random forests and boosting; neural networks with <code>keras</code> and <code>tensorflow</code>; and running a Kaggle-style prediction competition in class.</td>
+<td style="text-align: left;"><a href="day6.R">R code</a>, <a href="./day6.html">quarto</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;"><a href="day7.html">Wild to tame data 2 and R programming</a></td>
+<td style="text-align: left;"><em>Advanced.</em> APIs, databases and web scraping; text, strings and regular expressions; iteration with <code>purrr</code>; basic debugging.</td>
+<td style="text-align: left;"><a href="day7.R">R code</a>, <a href="./day7.html">quarto</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;"><a href="day8.html">Seeing the data 2</a></td>
+<td style="text-align: left;"><em>Advanced.</em> Interactive plots, showing uncertainty, longitudinal data, creating effective plots, and accessibility.</td>
+<td style="text-align: left;"><a href="day8.R">R code</a>, <a href="./day8.html">quarto</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: left;"><a href="day9.html">Reproducible, sustainable practice 2 and R for teaching</a></td>
+<td style="text-align: left;"><em>Advanced.</em> Collaborating with git and GitHub, class websites, <code>learnr</code> tutorials, auto-graded exercises, quizzes, randomised problem sets, LMS connections, and Shiny teaching demos.</td>
+<td style="text-align: left;"><a href="day9.R">R code</a>, <a href="./day9.html">quarto</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: left;"><a href="day10.html">Putting it all together</a></td>
+<td style="text-align: left;">Build a small teaching artifact (lesson, tutorial, or assessment), present it, and complete the final assessment.</td>
+<td style="text-align: left;"><a href="day10.R">R code</a>, <a href="./day10.html">quarto</a></td>
+</tr>
+</tbody>
+</table>
+<p>And setup code files: <a href="libraries.R">libraries.R</a>, <a href="chunk_options_and_themes.R">chunk_options_and_themes.R</a>.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>Data sets used in the workshop are in the <a href="https://github.com/numbats/workshop-teaching-with-R/tree/main/data">data</a> folder. These include Pacific climate change indicators from the <a href="https://stats.pacificdata.org">SPC Pacific Data Hub</a>.</p>
+</section>
+<section id="to-produce-reproducible-documents" class="level2">
+<h2 class="anchored" data-anchor-id="to-produce-reproducible-documents">To produce reproducible documents</h2>
+<p>Install quarto by following the instructions <a href="https://quarto.org/docs/get-started/">here</a>.</p>
+</section>
+<section id="resources" class="level2">
+<h2 class="anchored" data-anchor-id="resources">Resources</h2>
+<p>The end of each slide set has references and links to more information.</p>
+</section>
+<section id="acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>This workshop is delivered at the National University of Samoa, and is financially supported by the Pacific Community (SPC). It is part of the <a href="https://numbats.github.io/ORAhub/">EBS Open Reproducible Analytics Hub</a>.</p>
+<p><br></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/numbats\.github\.io\/workshop-teaching-with-R\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Monash University · National University of Samoa · the Pacific Community (SPC)</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>© Dianne Cook 2027, <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

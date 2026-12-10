@@ -1,0 +1,14 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Open Sans", Helvetica, Arial, sans-serif !default;
+$primary: #00539b !default;
+$link-color: #00539b !default;
+$navbar-bg: #00539b !default;
+$navbar-fg: #ffffff !default;
+$footer-bg: #ffffff !default;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
+
+h1, h2, h3 { color: #00539b; }
+a:hover { color: #009fe3; }
+.nav-footer { border-top: 3px solid #00539b; }

@@ -1,0 +1,199 @@
+---
+title: "R for Teaching"
+title-slide-attributes:
+  data-background-image: "images/bg.png"
+  data-background-size: 100%
+subtitle: "Day 9: Reproducible, sustainable practice 2 and R for teaching (advanced)"
+author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
+institute: "Monash University, National University of Samoa and Pacific Community (SPC)"
+footer: "[R for Teaching Workshop - Day 9](https://numbats.github.io/workshop-teaching-with-R/)"
+format:
+  revealjs:
+    multiplex: false
+    slide-number: c/t
+    slide-tone: false
+    theme: "assets/monash.scss"
+    logo: "assets/logo-hub.png"
+    width: 1600
+    height: 900
+    margin: 0.05
+    embed-resources: true
+---
+
+```{r, include = FALSE}
+# Load libraries
+source("libraries.R")
+
+# Set up chunk for all slides
+source("chunk_options_and_themes.R")
+```
+
+## Got a question, or a comment?
+
+<br><br>
+
+✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+
+<br><br>
+
+[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+
+## Today
+
+:::: columns
+::: column
+
+**Session 1** [9:00 - 10:30]{.smaller}
+
+- Using version control (git/GitHub, including collaboration workflow)
+- Making class websites (`quarto`)
+
+**Session 2** [11:00 - 12:30]{.smaller}
+
+- Building interactive tutorials with `learnr`
+- Auto-graded exercises (`gradethis`, `checkr`, or similar)
+- In-document quizzes (`webexercises`)
+- Generating and randomising problem sets and exam variants
+- Connecting to an LMS (e.g. Canvas API) for grade upload
+- Building simple Shiny apps as teaching demos
+
+**Session 3** [13:30 - 15:30]{.smaller}
+
+- Hands-on exercises
+- Teaching it: discussion
+- Daily assessment
+
+:::
+::: column
+
+**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
+
+All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
+
+:::
+::::
+
+## Session 1 {.transition-slide .center style="text-align: center;"}
+
+## Using version control (git/GitHub, including collaboration workflow)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Making class websites (`quarto`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Session 2 {.transition-slide .center style="text-align: center;"}
+
+## Building interactive tutorials with `learnr`
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Auto-graded exercises (`gradethis`, `checkr`, or similar)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## In-document quizzes (`webexercises`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Generating and randomising problem sets and exam variants
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Connecting to an LMS (e.g. Canvas API) for grade upload
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Building simple Shiny apps as teaching demos
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Session 3: Exercises {.exercise-slide .center style="text-align: center;"}
+
+## Exercises
+
+::: {.info}
+*Exercises to come.*
+:::
+
+## Teaching it {.teaching-slide .center style="text-align: center;"}
+
+Where do students get stuck? How would you explain it?
+
+## Teaching it: discussion
+
+- What misconceptions might students bring to today's topics?
+- Which error messages will they see most often, and how would you explain them?
+- How would you adapt today's examples for your own class?
+
+## Assessment {.information-slide .center style="text-align: center;"}
+
+## Daily assessment
+
+::: {.info}
+*Assessment to come.*
+:::
+
+## Resources
+
+::: {style="font-size: 70%;"}
+
+- [R for Data Science (2e)](https://r4ds.hadley.nz)
+- [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
+- [Quarto](https://quarto.org)
+
+:::
+
+::: bottom
+<span style="display:inline-block;"><a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a></span><span style="display:inline-block;"> This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.</span>
+:::
+

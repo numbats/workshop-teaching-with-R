@@ -1,0 +1,177 @@
+---
+title: "R for Teaching"
+title-slide-attributes:
+  data-background-image: "images/bg.png"
+  data-background-size: 100%
+subtitle: "Day 3: Seeing the data 1 (introductory)"
+author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
+institute: "Monash University, National University of Samoa and Pacific Community (SPC)"
+footer: "[R for Teaching Workshop - Day 3](https://numbats.github.io/workshop-teaching-with-R/)"
+format:
+  revealjs:
+    multiplex: false
+    slide-number: c/t
+    slide-tone: false
+    theme: "assets/monash.scss"
+    logo: "assets/logo-hub.png"
+    width: 1600
+    height: 900
+    margin: 0.05
+    embed-resources: true
+---
+
+```{r, include = FALSE}
+# Load libraries
+source("libraries.R")
+
+# Set up chunk for all slides
+source("chunk_options_and_themes.R")
+```
+
+## Got a question, or a comment?
+
+<br><br>
+
+✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+
+<br><br>
+
+[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+
+## Today
+
+:::: columns
+::: column
+
+**Session 1** [9:00 - 10:30]{.smaller}
+
+- Grammar of graphics (`ggplot2`)
+- Plotting quantitative variables: histograms, box plots, violin plots, jittered dotplots, density plots, letter-value plots (`ggbeeswarm`, `lvplot`)
+- Plotting categorical variables: bar charts, pie charts, mosaic plots
+
+**Session 2** [11:00 - 12:30]{.smaller}
+
+- Time series (`tsibble`)
+- Making maps (`sf`)
+- Polishing plots
+
+**Session 3** [13:30 - 15:30]{.smaller}
+
+- Hands-on exercises
+- Teaching it: discussion
+- Daily assessment
+
+:::
+::: column
+
+**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
+
+All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
+
+:::
+::::
+
+## Session 1 {.transition-slide .center style="text-align: center;"}
+
+## Grammar of graphics (`ggplot2`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Plotting quantitative variables: histograms, box plots, violin plots, jittered dotplots, density plots, letter-value plots (`ggbeeswarm`, `lvplot`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Plotting categorical variables: bar charts, pie charts, mosaic plots
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Session 2 {.transition-slide .center style="text-align: center;"}
+
+## Time series (`tsibble`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Making maps (`sf`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Polishing plots
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Session 3: Exercises {.exercise-slide .center style="text-align: center;"}
+
+## Exercises
+
+::: {.info}
+*Exercises to come.*
+:::
+
+## Teaching it {.teaching-slide .center style="text-align: center;"}
+
+Where do students get stuck? How would you explain it?
+
+## Teaching it: discussion
+
+- What misconceptions might students bring to today's topics?
+- Which error messages will they see most often, and how would you explain them?
+- How would you adapt today's examples for your own class?
+
+## Assessment {.information-slide .center style="text-align: center;"}
+
+## Daily assessment
+
+::: {.info}
+*Assessment to come.*
+:::
+
+## Resources
+
+::: {style="font-size: 70%;"}
+
+- [R for Data Science (2e)](https://r4ds.hadley.nz)
+- [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
+- [Quarto](https://quarto.org)
+
+:::
+
+::: bottom
+<span style="display:inline-block;"><a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a></span><span style="display:inline-block;"> This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.</span>
+:::
+

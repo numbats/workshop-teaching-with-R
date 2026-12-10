@@ -1,0 +1,263 @@
+---
+title: "R for Teaching"
+title-slide-attributes:
+  data-background-image: "images/bg.png"
+  data-background-size: 100%
+subtitle: "Day 1: Wild to tame data 1 (introductory)"
+author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
+institute: "Monash University, National University of Samoa and Pacific Community (SPC)"
+footer: "[R for Teaching Workshop - Day 1](https://numbats.github.io/workshop-teaching-with-R/)"
+format:
+  revealjs:
+    multiplex: false
+    slide-number: c/t
+    slide-tone: false
+    theme: "assets/monash.scss"
+    logo: "assets/logo-hub.png"
+    width: 1600
+    height: 900
+    margin: 0.05
+    embed-resources: true
+---
+
+```{r, include = FALSE}
+# Load libraries
+source("libraries.R")
+
+# Set up chunk for all slides
+source("chunk_options_and_themes.R")
+```
+
+## About the instructors: Di Cook
+
+:::: {.columns}
+::: {.column style="font-size: 110%; width: 35%;"}
+
+Dianne Cook <br>
+*Professor* <br>
+Monash University <br>
+
+<br>
+
+🌐 https://dicook.org/
+
+🦣 @visnut@aus.social
+
+<img src="images/bluesky-blue-round-circle-logo-24461.svg" width="35px"> @visnut.bsky.social
+
+:::
+
+::: {.column style="font-size: 90%; width: 65%;"}
+
+* I have a PhD in Statistics from Rutgers University, NJ, and a Bachelor of Science (Pure Mathematics, Statistics and Biochemistry) from University of New England
+* I am a Fellow of the American Statistical Association, elected member of the the R Foundation and International Statistical Institute, Past-Editor of the Journal of Computational and Graphical Statistics, and the R Journal.
+* My research is in data visualisation, statistical graphics and computing, with application to sports, ecology and bioinformatics. I like to develop new methodology and software.
+* R packages I have authored include `naniar`, `tsibble`, `nullabor`, `brolgar`, `GGally`, `tourr` and `learningtower`.
+
+:::
+::::
+
+## About the instructors: Mitch and Jack
+
+:::: {.columns}
+::: {.column width="50%"}
+
+**Mitchell O'Hara-Wild**
+
+- Data scientist and developer of statistical software
+- PhD candidate, Monash University, and owner of the consulting company Nectric
+- Develops `tsibble`, `fable`, `fabletools`, `feasts`, `distributional`, `mixtime`, `ggtime`, `moodlequiz` and `vitae`
+
+🌐 https://mitchelloharawild.com
+
+:::
+::: {.column width="50%"}
+
+**Jack Jewson**
+
+- Senior Lecturer, Department of Econometrics and Business Statistics, Monash University
+- Teaches Introduction to Machine Learning (R, `tidymodels`), and Advanced Statistical Learning (adding `keras` and `tensorflow`)
+- Runs a Kaggle-style prediction competition in his classes
+- Research in Bayesian decision theory, robustness, and model misspecification
+- Author of `svmodt`: decision trees built from linear support vector machines
+
+:::
+::::
+
+## About this workshop
+
+- Delivered at the **National University of Samoa**
+- Financially supported by the **Pacific Community (SPC)**
+- 10 days, about 5 hours per day: instruction + exercises + assessment
+
+[This workshop isn't about memorising commands. It's about building the kind of understanding you can hand to someone else.]{.monash-blue2}
+
+## Got a question, or a comment?
+
+<br><br>
+
+✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+
+<br><br>
+
+[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+
+## Today
+
+:::: columns
+::: column
+
+**Session 1** [9:00 - 10:30]{.smaller}
+
+- Reading various file formats
+- Using APIs, including databases
+- Reshaping data into tidy form (`pivot_*`)
+
+**Session 2** [11:00 - 12:30]{.smaller}
+
+- Wrangling data (`mutate`, `summarise`)
+- Joining relational data (`*_join`)
+- Managing categorical variables (`forcats`)
+- Handling missing values (`naniar`)
+- Dates and times (`lubridate`, `mixtime`)
+
+**Session 3** [13:30 - 15:30]{.smaller}
+
+- Hands-on exercises
+- Teaching it: discussion
+- Daily assessment
+
+:::
+::: column
+
+**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
+
+All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
+
+:::
+::::
+
+## Session 1 {.transition-slide .center style="text-align: center;"}
+
+## Reading various file formats
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Using APIs, including databases
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Reshaping data into tidy form (`pivot_*`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Session 2 {.transition-slide .center style="text-align: center;"}
+
+## Wrangling data (`mutate`, `summarise`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Joining relational data (`*_join`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Managing categorical variables (`forcats`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Handling missing values (`naniar`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Dates and times (`lubridate`, `mixtime`)
+
+::: {.info}
+*Content to come.*
+:::
+
+```{r}
+# example code
+```
+
+## Session 3: Exercises {.exercise-slide .center style="text-align: center;"}
+
+## Exercises
+
+::: {.info}
+*Exercises to come.*
+:::
+
+## Teaching it {.teaching-slide .center style="text-align: center;"}
+
+Where do students get stuck? How would you explain it?
+
+## Teaching it: discussion
+
+- What misconceptions might students bring to today's topics?
+- Which error messages will they see most often, and how would you explain them?
+- How would you adapt today's examples for your own class?
+
+## Assessment {.information-slide .center style="text-align: center;"}
+
+## Daily assessment
+
+::: {.info}
+*Assessment to come.*
+:::
+
+## Resources
+
+::: {style="font-size: 70%;"}
+
+- [R for Data Science (2e)](https://r4ds.hadley.nz)
+- [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
+- [Quarto](https://quarto.org)
+
+:::
+
+::: bottom
+<span style="display:inline-block;"><a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a></span><span style="display:inline-block;"> This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.</span>
+:::
+
