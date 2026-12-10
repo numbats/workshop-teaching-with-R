@@ -314,6 +314,6 @@ gitcreds::gitcreds_set()         # paste the token when asked
 
 ## Workshop details
 
-Materials for the workshop are at [https://numbat.space/R-for-teaching](https://numbat.space/R-for-teaching). (**Link not live yet!**)
+Materials for the workshop are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/). 
 
 We are looking forward to meeting you. See you soon! 👋🏾
