@@ -10,7 +10,7 @@ format:
 
 Welcome, and thank you for joining us. <span style="font-size: 1.8em;"> 🫶 </span>
 
-To make the most of our time together, we ask you to set up your laptop **before the workshop**. It takes about **40 minutes** and you only do it once. Nothing here is hard: it is mostly downloading, clicking "Next", and signing in.
+To make the most of our time together, we ask you to set up your laptop **before the workshop**. It takes about **45 minutes** and you only do it once. Nothing here is hard: it is mostly downloading, clicking "Next", and signing in.
 
 ::: {.callout-tip}
 ## Stuck? You are not alone
@@ -18,26 +18,30 @@ Software installs can be fiddly, and that is completely normal. If any step does
 :::
 
 ```{=html}
-<svg viewBox="0 0 800 150" role="img" aria-label="Seven steps: Account, R, RStudio, Git, GitHub Desktop, Packages, Check" style="width:100%;max-width:800px;color:inherit">
-<line x1="60" y1="50" x2="720" y2="50" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>
+<svg viewBox="0 0 800 150" role="img" aria-label="Nine steps: GitHub account, R, RStudio or Positron, Quarto, Git, GitHub Desktop, R packages, TinyTeX, Final check" style="width:100%;max-width:800px;color:inherit">
+<line x1="50" y1="50" x2="750" y2="50" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/>
 <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="currentColor">
-<g font-size="22" font-weight="700">
-<circle cx="60" cy="50" r="28" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="60" y="58">1</text>
-<circle cx="170" cy="50" r="28" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="170" y="58">2</text>
-<circle cx="280" cy="50" r="28" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="280" y="58">3</text>
-<circle cx="390" cy="50" r="28" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="390" y="58">4</text>
-<circle cx="500" cy="50" r="28" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="500" y="58">5</text>
-<circle cx="610" cy="50" r="28" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="610" y="58">6</text>
-<circle cx="720" cy="50" r="28" fill="#2f9e6a" fill-opacity=".3" stroke="#2f9e6a" stroke-width="3"/><text x="720" y="58">✓</text>
+<g font-size="20" font-weight="700">
+<circle cx="50" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="50" y="58">1</text>
+<circle cx="137.5" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="137.5" y="58">2</text>
+<circle cx="225" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="225" y="58">3</text>
+<circle cx="312.5" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="312.5" y="58">4</text>
+<circle cx="400" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="400" y="58">5</text>
+<circle cx="487.5" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="487.5" y="58">6</text>
+<circle cx="575" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="575" y="58">7</text>
+<circle cx="662.5" cy="50" r="26" fill="#e07a1f" fill-opacity=".25" stroke="#e07a1f" stroke-width="3"/><text x="662.5" y="58">8</text>
+<circle cx="750" cy="50" r="26" fill="#2f9e6a" fill-opacity=".3" stroke="#2f9e6a" stroke-width="3"/><text x="750" y="58">✓</text>
 </g>
-<g font-size="17">
-<text x="60" y="108">GitHub</text><text x="60" y="130">account</text>
-<text x="170" y="108">R</text>
-<text x="280" y="108">RStudio</text>
-<text x="390" y="108">Git</text>
-<text x="500" y="108">GitHub</text><text x="500" y="130">Desktop</text>
-<text x="610" y="108">R</text><text x="610" y="130">packages</text>
-<text x="720" y="108">Final</text><text x="720" y="130">check</text>
+<g font-size="14">
+<text x="50" y="106">GitHub</text><text x="50" y="126">account</text>
+<text x="137.5" y="106">R</text>
+<text x="225" y="106">RStudio or</text><text x="225" y="126">Positron</text>
+<text x="312.5" y="106">Quarto</text>
+<text x="400" y="106">Git</text>
+<text x="487.5" y="106">GitHub</text><text x="487.5" y="126">Desktop</text>
+<text x="575" y="106">R</text><text x="575" y="126">packages</text>
+<text x="662.5" y="106">TinyTeX</text>
+<text x="750" y="106">Final</text><text x="750" y="126">check</text>
 </g></g></svg>
 ```
 
@@ -89,11 +93,29 @@ Open it once to check it starts. You should see a window with a console where yo
 ![](https://positron.posit.co/assets/images/positron-logo_fullcolor-TM.png){alt="Positron icon" width="200px"}
 
 
-## Step 4: Install Git (5 minutes) (Optional but recommended)
+## Step 4: Install Quarto (5 minutes)
+
+Quarto turns documents that mix text and R code into reports, slides, articles and websites. We will use it throughout the workshop.
+
+RStudio and Positron each come with a copy of Quarto built in. Please install the latest version as well, so that everyone has the same version and Quarto also works from the terminal.
+
+1. Go to [quarto.org/docs/get-started](https://quarto.org/docs/get-started/)
+2. Click the download button for your system (**Windows** or **macOS**)
+3. Open the downloaded file and accept the default options
+4. If RStudio or Positron is open, close it and open it again
+
+**Quick check.** RStudio and Positron both have a **Terminal** tab next to the Console. Click it, type `quarto --version` and press Enter. A version number, such as `1.9.38`, means Quarto is installed.
+
+::: {.callout-note}
+## Cannot install software on your laptop?
+Skip this step. The copy of Quarto built into RStudio or Positron will work for most of the workshop.
+:::
+
+## Step 5: Install Git (5 minutes) (Optional but recommended)
 
 Git is the tool that keeps the history of your files. GitHub Desktop has its own copy inside it, but R and RStudio need Git installed separately.
 
-**If you install GitHub Desktop (step 5) it comes with a version of Git**, so you can skip this step. However, it will mean that all Git use will need to be through GitHub Desktop. *This is almost always adequate.*
+**If you install GitHub Desktop (step 6) it comes with a version of Git**, so you can skip this step. However, it will mean that all Git use will need to be through GitHub Desktop. *This is almost always adequate.*
 
 ![](images/Git-Logo-Black.svg){alt="git icon" width="130px"}
 
@@ -112,7 +134,7 @@ Git is the tool that keeps the history of your files. GitHub Desktop has its own
 
 :::
 
-## Step 5: Install GitHub Desktop and shake hands with GitHub (5-10 minutes)
+## Step 6: Install GitHub Desktop and shake hands with GitHub (5-10 minutes)
 
 GitHub Desktop is a friendly app for saving and sharing your work. This step also introduces your laptop to your GitHub account, and you only need to do it once.
 
@@ -157,7 +179,7 @@ GitHub Desktop is a friendly app for saving and sharing your work. This step als
 Your email is attached to the changes you save. If you would rather keep it private, the Git tab lets you choose your GitHub "noreply" address instead. Either is fine for the workshop.
 :::
 
-## Step 6: Install the R packages (5-10 minutes)
+## Step 7: Install the R packages (5-10 minutes)
 
 Packages are add-ons that give R extra abilities. Open RStudio (or Positron), click in the **Console**, paste the code below and press Enter.
 
@@ -185,7 +207,7 @@ Lots of text will scroll past, which is normal. A few tips:
 ![](https://github.com/rstudio/hex-stickers/raw/main/thumbs/knitr.png){alt="knitr hexsticker" width="80px"}
 ![](https://github.com/rstudio/hex-stickers/raw/main/thumbs/fs.png){alt="knitr hexsticker" width="80px"}
 
-## Step 7: Install TinyTeX for PDF articles (5-10 minutes)
+## Step 8: Install TinyTeX for PDF articles (5-10 minutes)
 
 Journal articles are usually turned into a PDF, and for that Quarto needs a behind-the-scenes tool called LaTeX. **TinyTeX** is a small, friendly version of it. You only install it once and never need to open it yourself.
 
@@ -248,7 +270,7 @@ If both TinyTeX and your new install are present and you see odd errors, you can
 Still stuck? Skip PDF for now. The workshop will work with HTML output, and we can help you in the first 15 minutes.
 :::
 
-## Step 8: Final check (2 minutes)
+## Step 9: Final check (2 minutes)
 
 Paste this into the Console. It tells you whether everything is ready.
 
@@ -267,7 +289,7 @@ quarto::quarto_path()
 ## What a good result looks like
 1. `character(0)` means every package is installed
 2. `usethis::git_sitrep()` lists your name and email
-3. A file path means Quarto was found. If you see `NULL`, install it from [quarto.org/docs/get-started](https://quarto.org/docs/get-started/)
+3. A file path means Quarto was found. If you see `NULL`, go back to [Step 4](#step-4-install-quarto-5-minutes)
 :::
 
 **If all three look right, you are ready.** 🎉 Take a screenshot if you like, and see you at the workshop!
