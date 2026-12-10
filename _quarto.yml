@@ -1,0 +1,62 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - setup.qmd
+    - "day*.qmd"
+  resources:
+    - "day*.R"
+    - "day*.qmd"
+    - libraries.R
+    - chunk_options_and_themes.R
+    - data/
+  pre-render: purl.R
+
+website:
+  title: "R for Teaching"
+  site-url: "https://numbats.github.io/workshop-teaching-with-R/"
+  repo-url: "https://github.com/numbats/workshop-teaching-with-R"
+  favicon: assets/monash-shield.png
+  navbar:
+    logo: assets/monash-shield.png
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Setup (Day 0)"
+        href: setup.qmd
+      - text: "Slides"
+        menu:
+          - text: "Day 1: Wild to tame data 1"
+            href: day1.qmd
+          - text: "Day 2: R programming fundamentals"
+            href: day2.qmd
+          - text: "Day 3: Seeing the data 1"
+            href: day3.qmd
+          - text: "Day 4: Reproducible, sustainable practice 1"
+            href: day4.qmd
+          - text: "Day 5: Statistical thinking"
+            href: day5.qmd
+          - text: "Day 6: Predictive modelling"
+            href: day6.qmd
+          - text: "Day 7: Wild to tame data 2 and R programming"
+            href: day7.qmd
+          - text: "Day 8: Seeing the data 2"
+            href: day8.qmd
+          - text: "Day 9: Reproducible practice 2 and R for teaching"
+            href: day9.qmd
+          - text: "Day 10: Putting it all together"
+            href: day10.qmd
+    right:
+      - icon: github
+        href: "https://github.com/numbats/workshop-teaching-with-R"
+  page-footer:
+    left: "Monash University · National University of Samoa · the Pacific Community (SPC)"
+    right: "© Dianne Cook 2027, [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/)"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - assets/site.scss
+    toc: true
