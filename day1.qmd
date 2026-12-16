@@ -9,6 +9,7 @@ institute: "Monash University, National University of Samoa and Pacific Communit
 footer: "[R for Teaching Workshop - Day 1](https://numbats.github.io/workshop-teaching-with-R/)"
 format:
   revealjs:
+    code-fold: true
     multiplex: false
     slide-number: c/t
     slide-tone: false
@@ -21,6 +22,7 @@ format:
 ---
 
 ```{r, include = FALSE}
+#| label: setup
 # Load libraries
 source("libraries.R")
 
@@ -34,14 +36,12 @@ source("chunk_options_and_themes.R")
 ::: {.column style="font-size: 110%; width: 35%;"}
 
 Dianne Cook <br>
-*Professor* <br>
+*Professor of Statistics* <br>
 Monash University <br>
 
 <br>
 
 🌐 https://dicook.org/
-
-🦣 @visnut@aus.social
 
 <img src="images/bluesky-blue-round-circle-logo-24461.svg" width="35px"> @visnut.bsky.social
 
@@ -49,10 +49,10 @@ Monash University <br>
 
 ::: {.column style="font-size: 90%; width: 65%;"}
 
-* I have a PhD in Statistics from Rutgers University, NJ, and a Bachelor of Science (Pure Mathematics, Statistics and Biochemistry) from University of New England
-* I am a Fellow of the American Statistical Association, elected member of the the R Foundation and International Statistical Institute, Past-Editor of the Journal of Computational and Graphical Statistics, and the R Journal.
-* My research is in data visualisation, statistical graphics and computing, with application to sports, ecology and bioinformatics. I like to develop new methodology and software.
-* R packages I have authored include `naniar`, `tsibble`, `nullabor`, `brolgar`, `GGally`, `tourr` and `learningtower`.
+* Professor of Statistics at Monash University. PhD in Statistics from Rutgers University, NJ, and a Bachelor of Science (Pure Mathematics, Statistics and Biochemistry) from the University of New England.
+* My research is in data visualisation, statistical graphics and computing, with applications to sports, ecology and bioinformatics.
+* Fellow of the American Statistical Association, an elected member of the International Statistical Institute, a past editor of the Journal of Computational and Graphical Statistics and the R Journal, and a past Board Member of the R Foundation.
+* I have authored or co-authored more than 30 R packages, including `naniar` (missing values), `tsibble` (tidy time series), `nullabor` (graphical inference), `brolgar` (longitudinal data), `GGally` (extending `ggplot2`), `tourr` (high-dimensional data) and `learningtower` (OECD PISA data for teaching).
 
 :::
 ::::
@@ -86,21 +86,53 @@ Monash University <br>
 
 ## About this workshop
 
-- Delivered at the **National University of Samoa**
-- Financially supported by the **Pacific Community (SPC)**
-- 10 days, about 5 hours per day: instruction + exercises + assessment
+By the end of the workshop you will be able to:
+
+::: {.small}
+
+| Item | Do it | Teach it |
+|:--|:------------|:------------|
+| 1 | Import, tidy and clean real data from files, APIs and databases | Design guided exercises that walk novices through the same workflow |
+| 2 | Build effective plots with the grammar of graphics | Critique plots to find design flaws and common student misconceptions |
+| 3 | Fit and interpret summaries, linear models, simulation, machine learning and time series | Explain methods and their assumptions in plain language |
+| 4 | Work reproducibly with Quarto, version control and package management | Decide which practices suit a class's skill level and setting |
+| 5 | Create interactive tutorials, auto-graded exercises and course websites | Adapt them for your own students and colleagues |
+
+:::
 
 [This workshop isn't about memorising commands. It's about building the kind of understanding you can hand to someone else.]{.monash-blue2}
 
-## Got a question, or a comment?
+## Why learn these tools for teaching?
 
-<br><br>
+:::: columns
+::: column
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+**Examples you can trust and update**
 
-<br><br>
+- Every number, table and plot comes from code, so it can be checked and re-run
+- New data next year? Run the code again: the slides, exercises and solutions all update
 
-[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+**Local data, made relevant**
+
+- The same code works on Samoan and Pacific data, from files, APIs and websites
+- Students learn with data about their own communities
+
+:::
+::: column
+
+**One source for all your materials**
+
+- Slides, notes, exercises, solutions and course websites, all written in Quarto
+- Randomised exam versions and auto-graded practice from the same code
+
+**Free, open and shared**
+
+- R, Quarto and Git are free: students can install them at home
+- Version control makes it easy to share and improve materials with colleagues
+- Widely used by statisticians, researchers and data analysts, with a large community and many free resources
+
+:::
+::::
 
 ## Today
 
@@ -116,19 +148,20 @@ Monash University <br>
 **Session 2** [11:00 - 12:30]{.smaller}
 
 - Wrangling data (`mutate`, `summarise`)
+- Making some plots (`ggplot2`)
 - Joining relational data (`*_join`)
 - Managing categorical variables (`forcats`)
 - Handling missing values (`naniar`)
 - Dates and times (`lubridate`, `mixtime`)
+
+:::
+::: column
 
 **Session 3** [13:30 - 15:30]{.smaller}
 
 - Hands-on exercises
 - Teaching it: discussion
 - Daily assessment
-
-:::
-::: column
 
 **Everything that you see in these slides can be reproduced using the code embedded in the slides.**
 
@@ -137,97 +170,1605 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 ::::
 
+
+## Need help, got a question, or a comment?
+
+<br><br>
+
+✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+
+<br><br>
+
+[We hope you have many questions!]{.monash-orange2}  🙋🏻👣
+
 ## Session 1 {.transition-slide .center style="text-align: center;"}
+
+## The workshop data sets
+
+Five data sets about Samoa and the Pacific, used throughout the workshop. 
+
+::: {.smaller}
+
+| Name | File | What it is | Size | Time |
+|:--|:----|:------|:--|:----|
+| **disease** | `dengue-zika-typhoid.csv` | Estimated dengue, typhoid and Zika deaths, incidence and prevalence per 100,000, for Samoa, Tonga, Fiji, Cook Islands and Australia, by sex and age group | 6,120 rows, 18 columns | 1990-2023, yearly |
+| **economy** | `SBS-employment-industry-n.csv`, `SBS-employment-industry-index.csv`, `SBS-exports.csv` | Samoa's employment and wage index by industry, and exports by commodity | 780, 780 and 92,385 rows | Employment 2018-2026, quarterly; exports 2002-2026, monthly and yearly |
+| **crop_yield** | `spc-climate-change.csv` | Crop yield (kg per hectare) for 15 Pacific countries | 900 rows, 26 columns | 1961-2024, yearly |
+| **inat** | `samoa-inat.csv` | iNaturalist observations of plants and animals in Samoa: 885 species, with locations | 3,622 rows, 50 columns | 1964-2026, mostly since 2016 |
+| **rugby** | `samoa-rugby.csv` | Manu Samoa's test record against 37 opponents (286 matches) | 37 rows, 9 columns | Up to December 2026 |
+
+:::
+
+All the files are in the [`data/`](https://github.com/numbats/workshop-teaching-with-R/tree/main/data) folder.
 
 ## Reading various file formats
 
-::: {.info}
-*Content to come.*
+Where each data set came from, and how we got it:
+
+::: {.small}
+
+| Data | Source | How |
+|:--|:--|:--|
+| **disease** | [IHME Global Burden of Disease results](https://vizhub.healthdata.org/gbd-results/) | Web interface, download |
+| **economy** | [Samoa Bureau of Statistics](https://data.sbs.gov.ws) | Web interface, download |
+| **crop_yield** | [Pacific Data Hub](https://stats.pacificdata.org) | Web interface or API |
+| **inat** | [GBIF](https://www.gbif.org) | API, with `galah` |
+| **rugby** | [Wikipedia](https://en.wikipedia.org/wiki/Samoa_national_rugby_union_team) | Web scraping, with `rvest` |
+
 :::
 
+All are **CSV** (comma-separated values) files: plain text, one row per line, read with `readr::read_csv()`.
+
+::: {.info}
+**Teaching tip:** when data come from a web interface, keep a note of the source, the selections made and the date. Each IHME download comes with a `citation.txt`; the rugby script writes `samoa-rugby-source.txt`.
+:::
+
+## Reading a CSV file
+
+`read_csv()` guesses the type of each column, and tells you what it guessed:
+
 ```{r}
-# example code
+#| label: reading-csv-file
+#| message: true
+disease <- read_csv("data/dengue-zika-typhoid.csv")
 ```
+
+Set the types yourself with `col_types`, when the guess isn't what you want:
+
+```{r}
+#| label: reading-csv-file-2
+disease <- read_csv("data/dengue-zika-typhoid.csv",
+                col_types = cols(year = col_integer(),
+                                 .default = col_guess()))
+class(disease$year)
+```
+
+## Reading only what you need
+
+`samoa-inat.csv` has 50 columns. `col_select` reads just the ones you name:
+
+```{r}
+#| label: reading-only-what-you
+inat <- read_csv("data/samoa-inat.csv",
+                 col_select = c(class, species, eventDate,
+                                decimalLatitude, decimalLongitude))
+inat
+```
+
+[`eventDate` was read as a date-time (`<dttm>`), not text. How did `read_csv()` know?]{.monash-orange2}
+
+## Several files, and compressed files
+
+:::: columns
+::: column
+
+**Several files** with the same columns can be read at once. `id` records which file each row came from:
+
+```{r}
+#| label: several-files-compressed-files
+economy_emp <- read_csv(
+  c("data/SBS-employment-industry-n.csv",
+    "data/SBS-employment-industry-index.csv"),
+  id = "file")
+economy_emp |> count(file, INDICATOR)
+```
+
+:::
+::: column
+
+**Compressed files** are read directly. The IHME download is a `.zip` holding the CSV and a citation:
+
+```{r}
+#| label: several-files-compressed-files-2
+#| message: true
+disease_zip <- read_csv(
+  "data/extra/IHME-GBD_2023_DATA-9d3cf922-1.zip")
+dim(disease_zip)
+```
+
+:::
+::::
+
+## Other text formats: TSV and fixed width
+
+:::: columns
+::: column
+
+**Tab-separated** values: `read_tsv()`
+
+```{r}
+#| label: other-text-formats-tsv
+rugby <- read_csv("data/samoa-rugby.csv")
+tsv_file <- tempfile(fileext = ".tsv")
+write_tsv(rugby, tsv_file)
+read_tsv(tsv_file) |> head(3)
+```
+
+[Why is the column `for` shown with backticks?]{.monash-orange2}
+
+:::
+::: column
+
+**Fixed width**: each column takes a set number of characters. `read_fwf()`
+
+```{r}
+#| label: other-text-formats-tsv-2
+fixed <- "Samoa        Apia      1962
+Tonga        Nuku'alofa1970
+Fiji         Suva      1970"
+read_fwf(I(fixed),
+         fwf_widths(c(13, 10, 4),
+                    c("country", "capital",
+                      "independence")))
+```
+
+:::
+::::
+
+## Excel files, and R's own format
+
+:::: columns
+::: column
+
+**Excel**: `readxl::read_excel()`. A workbook can have several sheets, so list them first:
+
+```{r}
+#| label: excel-files-rs-own
+xl <- readxl::readxl_example("datasets.xlsx")
+readxl::excel_sheets(xl)
+readxl::read_excel(xl, sheet = "chickwts", n_max = 3)
+```
+
+Other formats: `haven` (SPSS, Stata, SAS), `jsonlite` (JSON), `arrow` or `nanoparquet` (Parquet).
+
+:::
+::: column
+
+**R's own format** (`.rds`) keeps everything about an object, such as factor levels. A CSV file only keeps text:
+
+```{r}
+#| label: excel-files-rs-own-2
+rugby_f <- rugby |>
+  mutate(opponent = fct_reorder(opponent, win_pct))
+csv_file <- tempfile(fileext = ".csv")
+rds_file <- tempfile(fileext = ".rds")
+write_csv(rugby_f, csv_file)
+write_rds(rugby_f, rds_file)
+class(read_csv(csv_file)$opponent)
+class(read_rds(rds_file)$opponent)
+```
+
+:::
+::::
 
 ## Using APIs, including databases
 
-::: {.info}
-*Content to come.*
-:::
+An **API** (application programming interface) lets code ask a web service for data, instead of clicking through a web page.
+
+:::: columns
+::: column
+
+The [Pacific Data Hub](https://stats.pacificdata.org) builds the request for you: choose the data, then **Developer API** gives a URL that returns CSV.
 
 ```{r}
-# example code
+#| label: apis-including-databases
+#| eval: false
+# URL copied from the Developer API tab
+url <- paste0(
+  "https://stats-sdmx-disseminate.pacificdata.org",
+  "/rest/data/SPC,DF_CLIMATE_CHANGE,1.0/A..WS",
+  "?format=csvfilewithlabels")
+crop_yield_samoa <- read_csv(url)
+```
+
+:::
+::: column
+
+- The URL **is** the query: `A..WS` asks for annual data, all indicators, Samoa only
+- Running the code again gets the latest data
+- Save a copy in `data/`, so the slides still work when the internet doesn't
+
+:::
+::::
+
+## APIs through an R package: `galah`
+
+`galah` asks [GBIF](https://www.gbif.org) for occurrence records, using `dplyr`-style verbs. This is how `samoa-inat.csv` was made:
+
+```{r}
+#| label: apis-through-r-package
+#| eval: false
+library(galah)
+galah_config(atlas = "GBIF",
+             email = Sys.getenv("GBIF_EMAIL"),
+             username = Sys.getenv("GBIF_USER"),
+             password = Sys.getenv("GBIF_PWD"))
+
+inat <- galah_call() |>
+  filter(country == "WS",   # Samoa
+         datasetKey == "50c9509d-22c7-4a22-a47d-8c48425ef4a7") |>  # iNaturalist
+  collect()
+write_csv(inat, "data/samoa-inat.csv")
+```
+
+::: {.info}
+**Never put passwords in your code.** Store them in a `.Renviron` file (`usethis::edit_r_environ()`), read them with `Sys.getenv()`, and make sure the file is not committed to GitHub.
+:::
+
+## Scraping a web page: `rvest`
+
+When there is no API or download, the data can be read from the web page itself. This is how `samoa-rugby.csv` was made:
+
+```{r}
+#| label: scraping-web-page-rvest
+#| eval: false
+library(rvest)
+page <- read_html(
+  "https://en.wikipedia.org/wiki/Samoa_national_rugby_union_team")
+tables <- page |>
+  html_elements("table.wikitable") |>
+  html_table()
+raw <- tables[[2]]   # record against recent opponents
+```
+
+The full cleaning script is in `data/data-raw-scripts/samoa-rugby.R`.
+
+[Check a site's terms of use before scraping it. Wikipedia's content is licensed CC BY-SA, so it can be reused with attribution.]{.monash-orange2}
+
+## Databases: `DBI` and `duckdb`
+
+A database holds tables that can be queried with **SQL**, without reading everything into R. `duckdb` is a database that runs inside R:
+
+:::: columns
+::: column
+
+```{r}
+#| label: databases-dbi-duckdb
+con <- DBI::dbConnect(duckdb::duckdb())
+DBI::dbWriteTable(con, "inat",
+  read_csv("data/samoa-inat.csv"))
+
+DBI::dbGetQuery(con, "
+  SELECT class, COUNT(*) AS n
+  FROM inat
+  GROUP BY class
+  ORDER BY n DESC
+  LIMIT 5")
+```
+
+:::
+::: column
+
+The same query with `dplyr`, translated to SQL by `dbplyr`:
+
+```{r}
+#| label: databases-dbi-duckdb-2
+inat_db <- tbl(con, "inat")
+inat_db |>
+  count(class, sort = TRUE) |>
+  head(5) |>
+  collect()
+DBI::dbDisconnect(con)
+```
+
+:::
+::::
+
+[Fish (Teleostei) are the most observed class. Why might that be in Samoa?]{.monash-orange2}
+
+## Example data: Global Burden of Disease
+
+:::: columns
+::: {.column width="40%"}
+
+Estimates from the [Global Burden of Disease (GBD 2023)](https://vizhub.healthdata.org/gbd-results/) study for
+
+- **5 countries**: Samoa, Tonga, Fiji, Cook Islands, Australia
+- **3 diseases**: dengue, typhoid and paratyphoid, Zika virus
+- **3 measures**: deaths, incidence, prevalence (rate per 100,000)
+- **2 sexes**, **2 age groups** (<20, 20+)
+- **34 years**, 1990-2023
+
+::: {.smallest}
+Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. Seattle, United States: Institute for Health Metrics and Evaluation (IHME), 2024. Available from <https://vizhub.healthdata.org/gbd-results/>.
+:::
+
+:::
+::: {.column width="60%"}
+
+```{r}
+#| label: example-data-global-burden
+disease <- read_csv("data/dengue-zika-typhoid.csv")
+disease
+```
+
+:::
+::::
+
+## What's in the data?
+
+Before doing anything, do some **book-keeping**: what values does each variable take?
+
+:::: columns
+::: column
+
+```{r}
+#| label: whats-data
+disease |> count(location_name)
+disease |> count(measure_name, metric_name)
+```
+
+:::
+::: column
+
+```{r}
+#| label: whats-data-2
+disease |> count(cause_name)
+disease |> count(sex_name, age_name)
+```
+
+:::
+::::
+
+## Tidy data
+
+:::: columns
+::: column
+
+Three rules (Wickham, 2014):
+
+1. Each **variable** is a column
+2. Each **observation** is a row
+3. Each **value** is a cell
+
+<br>
+
+[Whether a data set is tidy depends on the question you want to answer.]{.monash-blue2}
+
+:::
+::: column
+
+Questions to ask about `disease`:
+
+- What is **one observation**? <br> [country × disease × measure × sex × age × year]{.smaller}
+- Which columns add nothing? <br> [the `_id` columns repeat the names; `population_group_name` and `metric_name` take only one value]{.smaller}
+- Are `val`, `lower` and `upper` three variables, or one value with its uncertainty?
+- Is `measure_name` a variable, or should deaths, incidence and prevalence each be a variable?
+
+:::
+::::
+
+## Tidying up the columns
+
+Keep the variables we need, and give them short names, using `select()`:
+
+```{r}
+#| label: tidying-up-columns
+disease_tidy <- disease |>
+  select(measure = measure_name, country = location_name,
+         sex = sex_name, age = age_name, disease = cause_name,
+         year, val, lower, upper)
+disease_tidy
 ```
 
 ## Reshaping data into tidy form (`pivot_*`)
 
-::: {.info}
-*Content to come.*
-:::
+:::: columns
+::: column
+
+A small piece of `disease_tidy`, in **long** form:
 
 ```{r}
-# example code
+#| label: reshaping-data-tidy-form
+disease_small <- disease_tidy |>
+  filter(country == "Samoa", disease == "Dengue",
+         sex == "Female", age == "<20 years",
+         year == 2023) |>
+  select(year, measure, val)
+disease_small
 ```
+
+`pivot_wider()`: values of one column become **new column names**
+
+:::
+::: column
+
+The same information in **wide** form:
+
+```{r}
+#| label: reshaping-data-tidy-form-2
+disease_small |>
+  pivot_wider(names_from = measure,
+              values_from = val)
+```
+
+`pivot_longer()`: several column names become **values of one column**
+
+:::
+::::
+
+## Long to wide: `pivot_wider()`
+
+Make deaths, incidence and prevalence **separate variables**, so they can be compared directly:
+
+```{r}
+#| label: long-wide-pivot-wider
+disease_wide <- disease_tidy |>
+  select(-lower, -upper) |>
+  pivot_wider(names_from = measure, values_from = val)
+disease_wide
+```
+
+::: {.info}
+**Teaching tip:** every column not named in `names_from` or `values_from` is used to identify a row. Try it without the `select()`: what goes wrong, and why?
+:::
+
+## Wide to long: `pivot_longer()`
+
+:::: columns
+::: column
+
+Back again: the three measures become values of `measure`
+
+```{r}
+#| label: wide-long-pivot-longer
+disease_wide |>
+  pivot_longer(
+    cols = c(Deaths, Prevalence, Incidence),
+    names_to = "measure",
+    values_to = "val")
+```
+
+:::
+::: column
+
+The estimate and its interval as one column
+
+```{r}
+#| label: wide-long-pivot-longer-2
+disease_tidy |>
+  pivot_longer(
+    cols = c(val, lower, upper),
+    names_to = "estimate",
+    values_to = "rate")
+```
+
+:::
+::::
+
+[Is the right-hand version tidy? What would you lose for plotting?]{.monash-orange2}
+
+## Wide for comparing: sexes side by side
+
+Putting males and females in separate columns lets us compute **the ratio** in each row:
+
+```{r}
+#| label: wide-comparing-sexes-side
+disease_sex <- disease_tidy |>
+  filter(measure == "Incidence") |>
+  select(-lower, -upper) |>
+  pivot_wider(names_from = sex, values_from = val) |>
+  mutate(ratio = Male / Female)
+disease_sex
+```
+
+[Check `disease_sex |> filter(disease == "Zika virus")`. Where do the `NaN` values come from?]{.monash-orange2}
+
+## Wide for reading: a table for people
+
+A wide table is easier for **people** to read, but harder to compute with:
+
+```{r}
+#| label: wide-reading-table-people
+disease_tidy |>
+  filter(country == "Samoa", disease == "Dengue",
+         measure == "Incidence", year >= 2016) |>
+  select(sex, age, year, val) |>
+  mutate(val = round(val)) |>
+  arrange(year) |>
+  pivot_wider(names_from = year, values_from = val)
+```
+
+[What happens to the column order without `arrange(year)`?]{.monash-orange2}
+
+[Dengue incidence per 100,000 in Samoa: which group has the highest rates?]{.monash-orange2}
 
 ## Session 2 {.transition-slide .center style="text-align: center;"}
 
 ## Wrangling data (`mutate`, `summarise`)
 
-::: {.info}
-*Content to come.*
-:::
+Make new variables, or change existing ones, with `mutate()`:
 
 ```{r}
-# example code
+#| label: wrangling-data
+disease_clean <- disease_tidy |>
+  mutate(
+    disease = case_when(
+      disease == "Typhoid and paratyphoid" ~ "Typhoid",
+      disease == "Zika virus" ~ "Zika",
+      .default = disease),
+    age = factor(age, levels = c("<20 years", "20+ years")),
+    width = upper - lower)
+disease_clean |> count(disease, age)
 ```
+
+[Why set the order of `age` with `factor()`, instead of leaving it as text? Hint: how text is sorted can differ between computers and languages.]{.monash-orange2}
+
+## Summaries: `group_by()` and `summarise()`
+
+Average dengue, typhoid and Zika incidence (per 100,000) over the last ten years:
+
+```{r}
+#| label: summaries-group-summarise
+disease_clean |>
+  filter(measure == "Incidence", year >= 2014) |>
+  group_by(country, disease) |>
+  summarise(mean_rate = mean(val), .groups = "drop") |>
+  pivot_wider(names_from = disease, values_from = mean_rate)
+```
+
+::: {.info}
+**Statistical thinking:** this is the average of the four sex × age group rates, not the country's rate. Why are they different?
+:::
+
+## Summaries: when was it worst?
+
+The highest dengue incidence for each country and age group:
+
+```{r}
+#| label: summaries-when-was-it
+disease_clean |>
+  filter(measure == "Incidence", disease == "Dengue") |>
+  group_by(country, age) |>
+  slice_max(val, n = 1) |>
+  select(country, age, sex, year, val, lower, upper)
+```
+
+## Summaries: counting
+
+In how many years, and when, is Zika incidence above zero?
+
+```{r}
+#| label: summaries-counting
+disease_clean |>
+  filter(disease == "Zika", measure == "Incidence", val > 0) |>
+  group_by(country) |>
+  summarise(n_years = n_distinct(year),
+            first = min(year), last = max(year))
+```
+
+[Where did Samoa go? These are **model estimates**: what does that mean for countries with few reported cases?]{.monash-orange2}
+
+## Making some plots: incidence over time
+
+Long form makes it easy to map variables to **colour** and **facets**:
+
+```{r}
+#| label: making-some-plots-incidence
+#| fig-width: 12
+#| fig-height: 5.5
+#| out-width: 85%
+#| fig-alt: "Line plots of dengue incidence per 100,000 on a log scale from 1990 to 2023, one column of panels per country and one row per sex, coloured by age group. Fiji, Samoa and Tonga have sharp epidemic peaks in different years; the lines for the two age groups and two sexes are very similar."
+disease_clean |>
+  filter(measure == "Incidence", disease == "Dengue") |>
+  ggplot(aes(x = year, y = val, colour = age)) +
+  geom_line() +
+  facet_grid(sex ~ country) +
+  scale_y_log10() +
+  labs(x = "Year", y = "Incidence per 100,000 (log scale)",
+       colour = NULL, title = "Dengue")
+```
+
+[When were the epidemics in each country? Do they happen at the same time?]{.monash-orange2}
+
+## Making some plots: showing uncertainty
+
+`lower` and `upper` give the **uncertainty interval** around each estimate:
+
+```{r}
+#| label: making-some-plots-showing
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: 85%
+#| fig-alt: "Typhoid incidence per 100,000 in Samoa from 1990 to 2023, as lines with shaded uncertainty bands, for females and males, in two panels by age group. Rates fall steadily over time, are higher for under 20s and slightly higher for males, and the bands are widest in the early years."
+disease_clean |>
+  filter(country == "Samoa", disease == "Typhoid",
+         measure == "Incidence") |>
+  ggplot(aes(x = year, y = val, ymin = lower, ymax = upper,
+             colour = sex, fill = sex)) +
+  geom_ribbon(alpha = 0.2, colour = NA) +
+  geom_line() +
+  facet_wrap(~age) +
+  labs(x = "Year", y = "Incidence per 100,000",
+       colour = NULL, fill = NULL, title = "Typhoid in Samoa")
+```
+
+## Making some plots: from the wide form
+
+Wide form makes it easy to put **two measures against each other**:
+
+```{r}
+#| label: making-some-plots-wide
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: 85%
+#| fig-alt: "Scatter plots of male against female incidence on log scales for dengue and typhoid, coloured by country, with a dashed line where they are equal. Dengue points lie just below the line (lower for males), typhoid points just above it (higher for males), with Australia's typhoid values more scattered."
+disease_clean |>
+  filter(measure == "Incidence", disease != "Zika") |>
+  select(-lower, -upper, -width) |>
+  pivot_wider(names_from = sex, values_from = val) |>
+  ggplot(aes(x = Female, y = Male, colour = country)) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed") +
+  geom_point(alpha = 0.6) +
+  facet_wrap(~disease, scales = "free") +
+  scale_x_log10(labels = scales::label_number(drop0trailing = TRUE)) +
+  scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) +
+  labs(x = "Female incidence per 100,000",
+       y = "Male incidence per 100,000", colour = NULL) +
+  theme(aspect.ratio = 1)
+```
+
+## Which form for which job?
+
+:::: columns
+::: column
+
+**Long form** is best for
+
+- `group_by()` and `summarise()`
+- mapping a variable to colour or facets in `ggplot()`
+- combining data sets
+
+:::
+::: column
+
+**Wide form** is best for
+
+- computing across columns (ratios, differences)
+- plotting one measure against another
+- tables for people to read
+
+:::
+::::
+
+<br>
+
+[Most analyses go back and forth between the two. `pivot_*()` is how you move between them.]{.monash-blue2}
 
 ## Joining relational data (`*_join`)
 
-::: {.info}
-*Content to come.*
-:::
+Three data sets from the [Samoa Bureau of Statistics](https://www.sbs.gov.ws), downloaded from the [Pacific Data Hub](https://stats.pacificdata.org):
+
+:::: columns
+::: column
 
 ```{r}
-# example code
+#| label: joining-relational-data
+economy_wages <- read_csv("data/SBS-employment-industry-index.csv") |>
+  select(freq = FREQ, industry = INDUSTRY,
+         period = TIME_PERIOD, wage_index = OBS_VALUE)
+economy_jobs <- read_csv("data/SBS-employment-industry-n.csv") |>
+  select(freq = FREQ, industry = INDUSTRY,
+         period = TIME_PERIOD, employed = OBS_VALUE)
+economy_exports <- read_csv("data/SBS-exports.csv") |>
+  filter(FREQ == "A", TRANSFORMATION == "N") |>
+  select(commodity = COMMODITY, year = TIME_PERIOD,
+         value = OBS_VALUE)
 ```
 
-## Managing categorical variables (`forcats`)
-
-::: {.info}
-*Content to come.*
 :::
+::: column
+
+- `economy_wages`: wage index (2013 = 100) by industry, quarterly from 2018 and annual from 2019
+- `economy_jobs`: number of people in employment by industry, same periods
+- `economy_exports`: annual exports by commodity (HS chapter), in thousands of tālā, 2002-2025
+
+<br>
+
+[Which variables could link these tables together?]{.monash-orange2}
+
+:::
+::::
+
+## Keys: what identifies a row?
+
+A **key** is the set of variables that identifies each row. Check it before you join:
+
+:::: columns
+::: column
 
 ```{r}
-# example code
+#| label: keys-what-identifies-row
+economy_wages |> count(freq, industry, period) |>
+  filter(n > 1)
+economy_jobs |> count(freq, industry, period) |>
+  filter(n > 1)
 ```
+
+:::
+::: column
+
+No duplicates, so `freq`, `industry` and `period` together are a key for both tables.
+
+<br>
+
+`industry` alone is **not** a key: each industry has 39 rows.
+
+```{r}
+#| label: keys-what-identifies-row-2
+economy_jobs |> count(industry) |> head(3)
+```
+
+:::
+::::
+
+## Joining on the key: `left_join()`
+
+```{r}
+#| label: joining-key-left-join
+economy_wages_jobs <- economy_wages |>
+  left_join(economy_jobs, by = join_by(freq, industry, period))
+economy_wages_jobs
+```
+
+Every row of `economy_wages` keeps its place, and `employed` is added from the matching row of `economy_jobs`.
+
+## What happens with the wrong key?
+
+```{r}
+#| label: what-happens-wrong-key
+#| warning: true
+wrong <- economy_wages |>
+  left_join(economy_jobs, by = join_by(industry))
+nrow(wrong)
+```
+
+::: {.info}
+**Teaching tip:** joining by `industry` alone matches each row to all 39 rows of the same industry, so 780 rows become 30,420. `dplyr` warns about a *many-to-many* relationship. Students often ignore this warning. Ask them: *how many rows did you expect?*
+:::
+
+## A lookup table: adding industry names
+
+The SBS codes are hard to read, so make a small table of names:
+
+:::: columns
+::: {.column width="45%"}
+
+```{r}
+#| label: lookup-table-adding-industry
+industry_names <- tribble(
+  ~industry, ~industry_name,
+  "_T",      "All industries",
+  "A01",     "Crop and animal production",
+  "A03",     "Fishing and aquaculture",
+  "C10",     "Manufacture of food products",
+  "D35",     "Electricity and gas supply",
+  "E36",     "Water supply",
+  "F",       "Construction",
+  "G",       "Wholesale and retail trade",
+  "H49TH53", "Transport and storage",
+  "I55",     "Accommodation",
+  "I56",     "Food and beverage services",
+  "J61",     "Telecommunications",
+  "K64TK66", "Financial and insurance services",
+  "O",       "Public administration",
+  "P",       "Education",
+  "Q",       "Health and social work")
+```
+
+:::
+::: {.column width="55%"}
+
+Which codes are **missing** from the lookup table? `anti_join()` keeps the rows of `economy_jobs` with no match:
+
+```{r}
+#| label: lookup-table-adding-industry-2
+economy_jobs |>
+  anti_join(industry_names, by = join_by(industry)) |>
+  distinct(industry)
+```
+
+[Where would you find what these codes mean? Hint: download the data from the Pacific Data Hub with *labels*.]{.monash-orange2}
+
+:::
+::::
+
+## Which join? `inner_join()` keeps only matches
+
+Employment in 2025, for the industries that have a name:
+
+```{r}
+#| label: which-join-inner-join
+economy_jobs |>
+  filter(freq == "A", period == "2025") |>
+  inner_join(industry_names, by = join_by(industry)) |>
+  select(industry_name, employed) |>
+  arrange(desc(employed))
+```
+
+[Public administration employs the most people. What does `left_join()` give here instead, and why?]{.monash-orange2}
+
+## Which join? Tables that cover different years
+
+Total exports go back to 2002, but employment only starts in 2019:
+
+:::: columns
+::: column
+
+```{r}
+#| label: which-join-tables-that
+economy_exports_total <- economy_exports |>
+  filter(commodity == "_T") |>
+  select(year, exports = value)
+economy_jobs_total <- economy_jobs |>
+  filter(freq == "A", industry == "_T") |>
+  select(year = period, employed)
+```
+
+```{r}
+#| label: which-join-tables-that-2
+economy_exports_total |>
+  inner_join(economy_jobs_total, by = join_by(year))
+```
+
+:::
+::: column
+
+```{r}
+#| label: which-join-tables-that-3
+economy_exports_total |>
+  left_join(economy_jobs_total, by = join_by(year))
+```
+
+:::
+::::
+
+## The four joins
+
+:::: columns
+::: column
+
+| Join | Keeps |
+|:--|:--|
+| `inner_join(x, y)` | rows with a match in both |
+| `left_join(x, y)` | all rows of `x` |
+| `right_join(x, y)` | all rows of `y` |
+| `full_join(x, y)` | all rows of both |
+
+| Filtering join | Keeps |
+|:--|:--|
+| `semi_join(x, y)` | rows of `x` **with** a match |
+| `anti_join(x, y)` | rows of `x` **without** a match |
+
+:::
+::: column
+
+How many rows does each give for `economy_exports_total` and `economy_jobs_total`?
+
+```{r}
+#| label: four-joins
+nrow(inner_join(economy_exports_total, economy_jobs_total, by = join_by(year)))
+nrow(left_join(economy_exports_total, economy_jobs_total, by = join_by(year)))
+nrow(right_join(economy_exports_total, economy_jobs_total, by = join_by(year)))
+nrow(full_join(economy_exports_total, economy_jobs_total, by = join_by(year)))
+```
+
+:::
+::::
+
+## Putting it together: Samoa's top exports
+
+```{r}
+#| label: putting-it-together-samoas
+hs_names <- tribble(
+  ~commodity, ~description,
+  "HS_03", "Fish and crustaceans",
+  "HS_04", "Dairy, eggs and honey",
+  "HS_07", "Vegetables, roots and tubers",
+  "HS_08", "Fruit and nuts",
+  "HS_15", "Animal and vegetable fats and oils",
+  "HS_20", "Preparations of vegetables and fruit",
+  "HS_22", "Beverages",
+  "HS_27", "Mineral fuels and oils",
+  "HS_72", "Iron and steel",
+  "HS_85", "Electrical machinery and equipment")
+
+economy_exports |>
+  filter(year == "2024", commodity != "_T", commodity != "HS") |>
+  slice_max(value, n = 10) |>
+  left_join(hs_names, by = join_by(commodity))
+```
+
+[Why is one `description` missing? Why use 2024 and not 2025? (Try it!)]{.monash-orange2}
+
+## Managing categorical variables (`forcats`): plots
+
+By default, text categories are shown in **alphabetical order**. Order them by something meaningful instead:
+
+```{r}
+#| label: managing-categorical-variables-plots
+#| output-location: column
+#| fig-width: 7
+#| fig-height: 5
+#| fig-alt: "Box plots of dengue incidence per 100,000 on a log scale for each country, from 1990 to 2023, with countries ordered by their median incidence."
+disease_clean |>
+  filter(measure == "Incidence",
+         disease == "Dengue") |>
+  mutate(country = fct_reorder(country, val,
+                               .fun = median)) |>
+  ggplot(aes(x = val, y = country)) +
+  geom_boxplot() +
+  scale_x_log10(
+    labels = scales::label_number()) +
+  labs(x = "Incidence per 100,000 (log scale)",
+       y = NULL, title = "Dengue, 1990-2023")
+```
+
+- `fct_reorder(country, val, .fun = median)`: order countries by their median incidence
+- `fct_rev()`: reverse the order; `fct_reorder2()`: order a line plot's legend by where the lines end
+
+[Remove the `mutate()` line. Which plot makes it easier to compare countries? Now try `.fun = mean`: why does Fiji move?]{.monash-orange2}
+
+## Managing categorical variables (`forcats`): tables
+
+For a table, set the order of the factor, then `arrange()` by it:
+
+:::: columns
+::: column
+
+```{r}
+#| label: managing-categorical-variables-tables
+disease_10yr <- disease_clean |>
+  filter(measure == "Incidence", year >= 2014) |>
+  group_by(country, disease) |>
+  summarise(mean_rate = mean(val), .groups = "drop") |>
+  pivot_wider(names_from = disease,
+              values_from = mean_rate)
+
+# Highest dengue rate first
+disease_10yr |>
+  mutate(country = fct_reorder(country, Dengue,
+                               .desc = TRUE)) |>
+  arrange(country)
+```
+
+:::
+::: column
+
+```{r}
+#| label: managing-categorical-variables-tables-2
+# Put Samoa first, keep the rest alphabetical
+disease_10yr |>
+  mutate(country = fct_relevel(country, "Samoa")) |>
+  arrange(country)
+```
+
+```{r}
+#| label: managing-categorical-variables-tables-3
+# The order is stored in the levels
+disease_10yr |>
+  mutate(country = fct_relevel(country, "Samoa")) |>
+  pull(country) |>
+  levels()
+```
+
+:::
+::::
 
 ## Handling missing values (`naniar`)
 
-::: {.info}
-*Content to come.*
-:::
+Crop yields for 15 Pacific countries, from the [SPC Pacific Data Hub](https://stats.pacificdata.org). First, get an overview of what is missing:
 
 ```{r}
-# example code
+#| label: handling-missing-values
+#| output-location: column
+#| fig-width: 7
+#| fig-height: 5.5
+#| fig-alt: "vis_miss plot of the 26 columns of the climate change data, with 12 columns shown as entirely missing, including Time, Observation value, OBS_STATUS, ERROR_TYPE and OBS_COMMENT."
+crop_yield_raw <- read_csv("data/spc-climate-change.csv")
+vis_miss(crop_yield_raw) +
+  theme(plot.margin = margin(r = 50))
 ```
+
+[Which columns are completely empty? Why might a data provider include them?]{.monash-orange2}
+
+## Remove what is empty, and count what is missing
+
+:::: columns
+::: column
+
+```{r}
+#| label: remove-what-is-empty
+crop_yield <- crop_yield_raw |>
+  select(where(\(x) !all(is.na(x)))) |>
+  select(country =
+           `Pacific Island Countries and territories`,
+         year = TIME_PERIOD,
+         yield = OBS_VALUE)
+n_miss(crop_yield)
+```
+
+No missing values. Or are there?
+
+:::
+::: column
+
+```{r}
+#| label: remove-what-is-empty-2
+crop_yield |>
+  count(country) |>
+  arrange(n) |>
+  head(4)
+```
+
+Two countries have **30 fewer years** than the others.
+
+:::
+::::
+
+## Implicit missing values: `complete()`
+
+A year with no row is an **implicit** missing value. `complete()` adds a row for every combination of country and year, so they become **explicit** `NA`s:
+
+:::: columns
+::: column
+
+```{r}
+#| label: implicit-missing-values-complete
+crop_yield_full <- crop_yield |>
+  complete(country, year)
+nrow(crop_yield)
+nrow(crop_yield_full)
+miss_var_summary(crop_yield_full)
+```
+
+:::
+::: column
+
+```{r}
+#| label: implicit-missing-values-complete-2
+#| fig-width: 7
+#| fig-height: 4.5
+#| fig-alt: "Heatmap of the percentage of missing values in yield and year for each country. Yield is about 47% missing for the Marshall Islands and for Micronesia, and complete for every other country."
+gg_miss_fct(crop_yield_full, fct = country)
+```
+
+:::
+::::
+
+## Missing values in a plot
+
+`ggplot()` drops missing values with a warning. `geom_miss_point()` shows them **below the axis** instead:
+
+```{r}
+#| label: missing-values-plot
+#| fig-width: 12
+#| fig-height: 4.5
+#| out-width: 90%
+#| fig-alt: "Crop yield by year for the Marshall Islands, Micronesia and Samoa. Missing years before 1991 for the Marshall Islands and Micronesia are drawn as points below the axis. Micronesia's first three values are far higher than all its later values."
+crop_yield_full |>
+  filter(country %in% c("Samoa", "Marshall Islands",
+                        "Micronesia, Federated State of")) |>
+  ggplot(aes(x = year, y = yield)) +
+  geom_miss_point() +
+  facet_wrap(~country) +
+  labs(x = "Year", y = "Crop yield (kg per hectare)", colour = NULL)
+```
+
+[Why might there be no data before 1991 for these two countries? And what is going on with Micronesia's first three years?]{.monash-orange2}
 
 ## Dates and times (`lubridate`, `mixtime`)
 
-::: {.info}
-*Content to come.*
-:::
+In the SBS data, time is stored as **text**, with two frequencies in one column:
+
+:::: columns
+::: column
 
 ```{r}
-# example code
+#| label: dates-times
+economy_jobs |>
+  count(freq, period) |>
+  slice(c(1:2, 8:10))
 ```
+
+:::
+::: column
+
+`lubridate::yq()` reads year-quarter text as a date, but it can't read a year on its own:
+
+```{r}
+#| label: dates-times-2
+#| warning: true
+yq(c("2018-Q2", "2019"))
+```
+
+[Mixing annual and quarterly values in one column is common in official statistics. How should we handle it?]{.monash-orange2}
+
+:::
+::::
+
+## Parsing quarters: `yq()`
+
+Keep the quarterly rows, and turn `period` into a **date**, the first day of each quarter:
+
+```{r}
+#| label: parsing-quarters-yq
+economy_jobs_q <- economy_jobs |>
+  filter(freq == "Q") |>
+  mutate(date = yq(period),
+         year = year(date),
+         quarter = quarter(date))
+economy_jobs_q |> filter(industry == "_T")
+```
+
+## Plotting over time
+
+With a real date, `ggplot()` spaces the time points correctly and `scale_x_date()` controls the labels:
+
+```{r}
+#| label: plotting-over-time
+#| fig-width: 12
+#| fig-height: 4.5
+#| out-width: 90%
+#| fig-alt: "Line plot of the number of people employed in Samoa each quarter, from 2018 to early 2026. Employment is flat at about 24,000 to 24,600 until 2022, then rises to about 28,000 by the end of 2025."
+economy_jobs_q |>
+  filter(industry == "_T") |>
+  ggplot(aes(x = date, y = employed)) +
+  geom_line() +
+  geom_point() +
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  labs(x = NULL, y = "People employed",
+       title = "Employment in Samoa, by quarter")
+```
+
+## From quarters to years
+
+Summarise the quarters by `year()`, and compare with the annual rows:
+
+```{r}
+#| label: quarters-years
+economy_jobs_q |>
+  filter(industry == "_T") |>
+  group_by(year) |>
+  summarise(mean_of_quarters = mean(employed),
+            n_quarters = n()) |>
+  left_join(economy_jobs |>
+              filter(freq == "A", industry == "_T") |>
+              transmute(year = as.numeric(period), annual = employed),
+            by = join_by(year))
+```
+
+[The annual value is the average of the four quarters. Why are 2018 and 2026 missing an annual value?]{.monash-orange2}
+
+## Date arithmetic: change from a year earlier
+
+Add `years(1)` to each date, and join the table to itself, to compare each quarter with the same quarter a year before:
+
+:::: columns
+::: {.column width="45%"}
+
+```{r}
+#| label: date-arithmetic-change-year
+economy_wages_q <- economy_wages |>
+  filter(freq == "Q") |>
+  mutate(date = yq(period))
+
+economy_wages_change <- economy_wages_q |>
+  left_join(
+    economy_wages_q |>
+      transmute(industry,
+                date = date + years(1),
+                last_year = wage_index),
+    by = join_by(industry, date)) |>
+  mutate(change =
+           100 * (wage_index / last_year - 1))
+```
+
+:::
+::: {.column width="55%"}
+
+```{r}
+#| label: date-arithmetic-change-year-2
+#| fig-width: 8
+#| fig-height: 5.5
+#| fig-alt: "Percentage change in the wage index from a year earlier, 2019 to 2026, in four panels: accommodation, all industries, public administration, and wholesale and retail trade. Accommodation swings between about -15% and 80%, peaking in 2023. The other three are close to zero until 2024, then rise sharply in 2025, with public administration more than doubling."
+economy_wages_change |>
+  filter(industry %in% c("_T", "O", "G", "I55"),
+         !is.na(change)) |>
+  mutate(industry = case_when(
+    industry == "_T" ~ "All industries",
+    industry == "O" ~ "Public administration",
+    industry == "G" ~ "Wholesale and retail",
+    industry == "I55" ~ "Accommodation")) |>
+  ggplot(aes(x = date, y = change)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line() +
+  facet_wrap(~industry, nrow = 2) +
+  labs(x = NULL, y = "% change from a year earlier",
+       title = "Wage index")
+```
+
+:::
+::::
+
+## Time zones: the day Samoa skipped
+
+At the end of 29 December 2011, Samoa moved to the other side of the international date line. **30 December 2011 never happened in Samoa.**
+
+:::: columns
+::: column
+
+Adding **clock hours** (a *period*) lands on times that never existed:
+
+```{r}
+#| label: time-zones-day-samoa
+start <- ymd_hm("2011-12-29 22:00",
+                tz = "Pacific/Apia")
+start + hours(0:3)
+```
+
+:::
+::: column
+
+Adding **elapsed hours** (a *duration*) jumps to the 31st:
+
+```{r}
+#| label: time-zones-day-samoa-2
+start + dhours(0:3)
+```
+
+:::
+::::
+
+[What does the change in the UTC offset, from `-10` to `+14`, tell you? What happens to `ymd("2011-12-30", tz = "Pacific/Apia")`?]{.monash-orange2}
+
+## Mixed frequencies: `mixtime`
+
+`mixtime` can hold **annual and quarterly** time points in the same column. Parse each frequency with its own helper, then combine the rows:
+
+:::: columns
+::: {.column width="55%"}
+
+```{r}
+#| label: mixed-frequencies-mixtime
+economy_jobs_annual <- economy_jobs |>
+  filter(freq == "A") |>
+  mutate(time = mixtime::year(
+    make_date(as.integer(period))))
+economy_jobs_quarterly <- economy_jobs |>
+  filter(freq == "Q") |>
+  mutate(time = mixtime::yearquarter(yq(period)))
+
+economy_jobs_mt <- bind_rows(economy_jobs_annual, economy_jobs_quarterly)
+economy_jobs_mt |>
+  filter(industry == "_T") |>
+  select(freq, period, time) |>
+  slice(c(1:3, 8:10))
+```
+
+:::
+::: {.column width="45%"}
+
+- `time` is one column, but each value keeps its own **granularity**: `2019` is a year, `2019 Q1` is a quarter
+- Nothing is lost by converting the year to a single date, such as 1 January
+
+::: {.info}
+**Teaching tip:** `mixtime` and `lubridate` both have functions called `year()`, `years()` and `hours()`. Writing `mixtime::year()` says which one you mean. What happens if you load both packages with `library()`?
+:::
+
+:::
+::::
 
 ## Session 3: Exercises {.exercise-slide .center style="text-align: center;"}
 
 ## Exercises
 
-::: {.info}
-*Exercises to come.*
+:::: columns
+::: column
+
+Work in **pairs**. Choose a data set for each exercise:
+
+- one of the five workshop data sets (**disease**, **economy**, **crop_yield**, **inat**, **rugby**), or
+- **your own data**, if you brought some
+
+Each exercise has two parts:
+
+- **Do it**: the analysis
+- **Teach it**: how you would teach it to your students
+
 :::
+::: column
+
+| Exercise | Topic | Data |
+|:--|:--|:--|
+| 1 | Read and check | inat |
+| 2 | Don't trust the data | rugby |
+| 3 | Long and wide | crop_yield |
+| 4 | Order categories | inat, rugby |
+| 5 | Join two data sets | disease, crop_yield |
+| 6 | Working with time | inat |
+| 7 | Write your own exercise | your own |
+
+Solutions are in the folded **Code** under each exercise.
+
+:::
+::::
+
+## Exercise 1: Read and check
+
+:::: columns
+::: column
+
+**Do it** (inat, or your own data)
+
+1. Read `data/samoa-inat.csv`. How many rows and columns are there?
+2. Which columns have missing values? Use `miss_var_summary()`.
+3. Count the observations by `kingdom`, and by `year`.
+4. What happened in 2020 and 2021?
+
+**Your own data:** read it, check that each column has the type you expect, and `count()` each categorical variable.
+
+:::
+::: column
+
+**Teach it**
+
+- What should students *always* check straight after reading data?
+- How would you explain why a number column was read as text?
+
+```{r}
+#| label: exercise-1-read-check
+#| eval: false
+inat <- read_csv("data/samoa-inat.csv")
+dim(inat)
+miss_var_summary(inat)
+inat |> count(kingdom, sort = TRUE)
+inat |> count(year) |> arrange(desc(year))
+```
+
+:::
+::::
+
+## Exercise 2: Don't trust the data
+
+:::: columns
+::: column
+
+**Do it** (rugby)
+
+Each row of **rugby** should add up. Use `mutate()` and `filter()` to check that:
+
+1. `won + lost + drawn` equals `played`
+2. `win_pct` equals `100 * won / played` (allowing for rounding)
+3. `diff` equals `` `for` - aga ``
+
+Which opponent fails a check? Is the error in `diff`, in `for` or in `aga`? How could you find out?
+
+:::
+::: column
+
+**Teach it**
+
+- How would you encourage students to check data, rather than trust it?
+- What could they do when they find an error in published data?
+
+```{r}
+#| label: exercise-2-dont-trust
+#| eval: false
+rugby <- read_csv("data/samoa-rugby.csv")
+rugby |>
+  mutate(games_ok = won + lost + drawn == played,
+         pct_ok = abs(100 * won / played - win_pct) < 0.01,
+         diff_ok = `for` - aga == diff) |>
+  filter(!games_ok | !pct_ok | !diff_ok) |>
+  select(opponent, played, won, `for`, aga, diff)
+```
+
+:::
+::::
+
+## Exercise 3: Long and wide
+
+:::: columns
+::: column
+
+**Do it** (crop_yield)
+
+1. Make a table of crop yield for Samoa, Tonga and Fiji, from 2018 on, with **one column per year**.
+2. Turn your table back into long form.
+3. Which country's crop yield fell the most between 2018 and 2024? Is that easier to answer in the long or the wide form?
+
+**Your own data:** is it long or wide? What is one observation?
+
+:::
+::: column
+
+**Teach it**
+
+- Draw a small long table and its wide version on paper. How would you use the drawing to explain `pivot_wider()`?
+
+```{r}
+#| label: exercise-3-long-wide
+#| eval: false
+crop_yield <- read_csv("data/spc-climate-change.csv") |>
+  select(country = `Pacific Island Countries and territories`,
+         year = TIME_PERIOD, yield = OBS_VALUE)
+crop_wide <- crop_yield |>
+  filter(country %in% c("Samoa", "Tonga", "Fiji"),
+         year >= 2018) |>
+  pivot_wider(names_from = year, values_from = yield)
+crop_wide
+crop_wide |>
+  pivot_longer(-country, names_to = "year",
+               values_to = "yield")
+```
+
+:::
+::::
+
+## Exercise 4: Order categories
+
+:::: columns
+::: column
+
+**Do it** (inat, rugby)
+
+1. Make a bar chart of the 10 most observed **classes** in **inat**, in order of the number of observations. Try `fct_lump_n()` and `fct_infreq()`.
+2. For opponents that Samoa has played at least 5 times, plot `win_pct` with the opponents in order. Against which teams does Samoa do best?
+
+**Your own data:** pick a categorical variable, and order it by something meaningful.
+
+:::
+::: column
+
+**Teach it**
+
+- Show the plot with alphabetical order next to the ordered plot. What do students notice?
+
+```{r}
+#| label: exercise-4-order-categories
+#| eval: false
+inat |>
+  filter(!is.na(class)) |>
+  mutate(class = class |>
+           fct_lump_n(n = 10) |>
+           fct_infreq() |>
+           fct_rev()) |>
+  ggplot(aes(y = class)) +
+  geom_bar()
+
+rugby |>
+  filter(played >= 5) |>
+  mutate(opponent = fct_reorder(opponent, win_pct)) |>
+  ggplot(aes(x = win_pct, y = opponent)) +
+  geom_point()
+```
+
+:::
+::::
+
+## Exercise 5: Join two data sets
+
+:::: columns
+::: column
+
+**Do it** (disease, crop_yield)
+
+1. For each country and year, average the dengue **incidence** over the sex and age groups in **disease**.
+2. Join it to **crop_yield** by country and year.
+3. Which country has no crop yield data? Use `anti_join()`, both ways round.
+4. Plot dengue incidence against crop yield. Is there a relationship? Would you expect one?
+
+:::
+::: column
+
+**Teach it**
+
+- Country names often differ between data sets (crop_yield calls Nauru "Naoero"). How would you teach students to find and fix these?
+
+```{r}
+#| label: exercise-5-join-two
+#| eval: false
+disease <- read_csv("data/dengue-zika-typhoid.csv")
+dengue <- disease |>
+  filter(cause_name == "Dengue",
+         measure_name == "Incidence") |>
+  group_by(country = location_name, year) |>
+  summarise(dengue = mean(val), .groups = "drop")
+dengue_crop <- dengue |>
+  left_join(crop_yield, by = join_by(country, year))
+dengue |> anti_join(crop_yield, by = join_by(country)) |>
+  distinct(country)
+crop_yield |> anti_join(dengue, by = join_by(country)) |>
+  distinct(country)
+```
+
+:::
+::::
+
+## Exercise 6: Working with time
+
+:::: columns
+::: column
+
+**Do it** (inat)
+
+1. In which **months** are the most observations made? Use `month(eventDate, label = TRUE)`.
+2. At what **time of day** are observations made? Use `hour(eventDate)`.
+3. Why are 336 observations at exactly midnight?
+4. `eventDate` is stored as UTC. Is that believable, given the hours you found? What happens if you convert it to Samoa time with `with_tz(eventDate, "Pacific/Apia")`?
+
+:::
+::: column
+
+**Teach it**
+
+- Which time zone traps might students fall into, and how would you help them notice?
+
+```{r}
+#| label: exercise-6-working-time
+#| eval: false
+inat |>
+  mutate(month = month(eventDate, label = TRUE)) |>
+  count(month)
+inat |>
+  count(hour = hour(eventDate))
+inat |>
+  filter(format(eventDate, "%H:%M:%S") == "00:00:00") |>
+  count()
+inat |>
+  mutate(apia = with_tz(eventDate, "Pacific/Apia")) |>
+  count(hour = hour(apia))
+```
+
+:::
+::::
+
+## Exercise 7: Write your own exercise
+
+Write **one** exercise for your own students, using today's topics. It could use one of the workshop data sets or data from your own teaching.
+
+:::: columns
+::: column
+
+Your exercise should include:
+
+1. The **question**, in words your students would understand
+2. The **data** to use, and where it comes from
+3. A **solution**, in R code
+4. One **mistake** you expect students to make, and the hint you would give
+
+:::
+::: column
+
+Then swap with another pair:
+
+- Can they do your exercise?
+- Did they make the mistake you expected, or a different one?
+- What would you change?
+
+:::
+::::
 
 ## Teaching it {.teaching-slide .center style="text-align: center;"}
 
@@ -249,7 +1790,7 @@ Where do students get stuck? How would you explain it?
 
 ## Resources
 
-::: {style="font-size: 70%;"}
+::: {.smaller}
 
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)

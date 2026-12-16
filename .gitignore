@@ -56,3 +56,10 @@ src/*.dll
 /.quarto/
 
 **/*.quarto_ipynb
+
+# Files that have protect information
+data/data-raw-scripts/ala-config.R
+*/data/extra/
+
+# Junk files
+.DS_Store

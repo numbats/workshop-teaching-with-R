@@ -9,6 +9,7 @@ institute: "Monash University, National University of Samoa and Pacific Communit
 footer: "[R for Teaching Workshop - Day 2](https://numbats.github.io/workshop-teaching-with-R/)"
 format:
   revealjs:
+    code-fold: true
     multiplex: false
     slide-number: c/t
     slide-tone: false
@@ -21,6 +22,7 @@ format:
 ---
 
 ```{r, include = FALSE}
+#| label: setup
 # Load libraries
 source("libraries.R")
 
@@ -78,6 +80,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: core-data-structures-vectors
 # example code
 ```
 
@@ -88,6 +91,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: factors-tsibbles
 # example code
 ```
 
@@ -100,6 +104,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: control-flow-if-else
 # example code
 ```
 
@@ -110,6 +115,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: writing-functions
 # example code
 ```
 
@@ -141,7 +147,7 @@ Where do students get stuck? How would you explain it?
 
 ## Resources
 
-::: {style="font-size: 70%;"}
+::: {.smaller}
 
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)

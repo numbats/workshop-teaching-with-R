@@ -70,6 +70,13 @@ code span {
   color: #007BA5;
 }
 
+// the "Code" toggle that unfolds a folded code chunk
+.reveal details.code-fold > summary {
+  font-size: 0.5em;
+  color: #006DAE;
+
+}
+
 div.sourceCode {
   background-color: #181818;
   color: #eaeaea;
@@ -302,8 +309,13 @@ div.info {
   font-weight: medium;
 }
 
-.smaller {
+.small {
   font-size: 80%;
+}
+
+
+.smaller {
+  font-size: 65%;
 }
 
 .smallest {

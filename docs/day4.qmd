@@ -9,6 +9,7 @@ institute: "Monash University, National University of Samoa and Pacific Communit
 footer: "[R for Teaching Workshop - Day 4](https://numbats.github.io/workshop-teaching-with-R/)"
 format:
   revealjs:
+    code-fold: true
     multiplex: false
     slide-number: c/t
     slide-tone: false
@@ -21,6 +22,7 @@ format:
 ---
 
 ```{r, include = FALSE}
+#| label: setup
 # Load libraries
 source("libraries.R")
 
@@ -80,6 +82,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: writing-reproducible-reports
 # example code
 ```
 
@@ -90,6 +93,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: making-slides-that-contain
 # example code
 ```
 
@@ -100,6 +104,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: writing-academic-articles-reproducibly
 # example code
 ```
 
@@ -112,6 +117,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: project-organisation-file-structure
 # example code
 ```
 
@@ -130,6 +136,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 :::
 
 ```{r}
+#| label: basic-version-control
 # example code
 ```
 
@@ -161,7 +168,7 @@ Where do students get stuck? How would you explain it?
 
 ## Resources
 
-::: {style="font-size: 70%;"}
+::: {.smaller}
 
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
