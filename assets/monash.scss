@@ -7,6 +7,7 @@ $font-family-sans-serif: Lato, sans-serif !default;
 $body-bg: #fff !default;
 $body-color: #000 !default;
 $link-color: #006DAE !default;
+$code-color: #006DAE !default;      // inline code
 $selection-bg: rgba(0, 0, 0, 0.99);
 
 // headings
@@ -68,6 +69,17 @@ $presentation-title-slide-text-align: left !default;
 
 code span {
   color: #007BA5;
+}
+
+// inline code (not code blocks) in Monash blue
+.reveal :not(pre) > code {
+  color: #006DAE;
+}
+
+// tab labels in a ::: {.panel-tabset}
+.reveal .panel-tabset-tabby li a,
+.reveal .panel-tabset .nav-tabs .nav-link {
+  font-size: 0.6em;
 }
 
 // the "Code" toggle that unfolds a folded code chunk
@@ -362,4 +374,11 @@ div.info {
 
 .reveal .slide-logo {
   max-height: 70px !important;
+}
+
+// The title slide's background image already has the hub logo beside the Monash logo,
+// so hide the floating logo there. The title slide sets data-state: hide-slide-logo,
+// which reveal.js adds as a class while that slide is showing.
+.hide-slide-logo .slide-logo {
+  display: none !important;
 }

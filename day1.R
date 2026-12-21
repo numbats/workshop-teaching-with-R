@@ -150,18 +150,26 @@ DBI::dbDisconnect(con)
 ## -----------------------------------------------------------------------------
 #| label: example-data-global-burden
 disease <- read_csv("data/dengue-zika-typhoid.csv")
-disease
+glimpse(disease)
 
 
 ## -----------------------------------------------------------------------------
 #| label: whats-data
 disease |> count(location_name)
+
+
+## -----------------------------------------------------------------------------
+#| label: whats-data-3
 disease |> count(measure_name, metric_name)
 
 
 ## -----------------------------------------------------------------------------
 #| label: whats-data-2
 disease |> count(cause_name)
+
+
+## -----------------------------------------------------------------------------
+#| label: whats-data-4
 disease |> count(sex_name, age_name)
 
 
@@ -377,6 +385,7 @@ nrow(wrong)
 
 ## -----------------------------------------------------------------------------
 #| label: lookup-table-adding-industry
+#| code-fold: false
 industry_names <- tribble(
   ~industry, ~industry_name,
   "_T",      "All industries",
@@ -492,7 +501,6 @@ disease_10yr <- disease_clean |>
   pivot_wider(names_from = disease,
               values_from = mean_rate)
 
-# Highest dengue rate first
 disease_10yr |>
   mutate(country = fct_reorder(country, Dengue,
                                .desc = TRUE)) |>
@@ -501,7 +509,7 @@ disease_10yr |>
 
 ## -----------------------------------------------------------------------------
 #| label: managing-categorical-variables-tables-2
-# Put Samoa first, keep the rest alphabetical
+# Put Samoa first
 disease_10yr |>
   mutate(country = fct_relevel(country, "Samoa")) |>
   arrange(country)
@@ -518,13 +526,13 @@ disease_10yr |>
 
 ## -----------------------------------------------------------------------------
 #| label: handling-missing-values
-#| output-location: column
 #| fig-width: 7
 #| fig-height: 5.5
 #| fig-alt: "vis_miss plot of the 26 columns of the climate change data, with 12 columns shown as entirely missing, including Time, Observation value, OBS_STATUS, ERROR_TYPE and OBS_COMMENT."
 crop_yield_raw <- read_csv("data/spc-climate-change.csv")
 vis_miss(crop_yield_raw) +
-  theme(plot.margin = margin(r = 50))
+  theme(plot.margin = margin(r = 50), 
+        axis.text.x = element_text(angle = 90))
 
 
 ## -----------------------------------------------------------------------------
@@ -557,8 +565,9 @@ miss_var_summary(crop_yield_full)
 
 ## -----------------------------------------------------------------------------
 #| label: implicit-missing-values-complete-2
-#| fig-width: 7
+#| fig-width: 10
 #| fig-height: 4.5
+#| out-width: 80%
 #| fig-alt: "Heatmap of the percentage of missing values in yield and year for each country. Yield is about 47% missing for the Marshall Islands and for Micronesia, and complete for every other country."
 gg_miss_fct(crop_yield_full, fct = country)
 
@@ -606,15 +615,33 @@ economy_jobs_q |> filter(industry == "_T")
 #| fig-width: 12
 #| fig-height: 4.5
 #| out-width: 90%
-#| fig-alt: "Line plot of the number of people employed in Samoa each quarter, from 2018 to early 2026. Employment is flat at about 24,000 to 24,600 until 2022, then rises to about 28,000 by the end of 2025."
+#| fig-alt: "Line plot of the number of people employed in Samoa each quarter, from 2018 to early 2026, in thousands. Employment is flat at about 24,000 to 24,600 until 2022, then rises to about 28,000 by the end of 2025."
 economy_jobs_q |>
   filter(industry == "_T") |>
   ggplot(aes(x = date, y = employed)) +
   geom_line() +
   geom_point() +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
-  labs(x = NULL, y = "People employed",
+  scale_y_continuous(labels = scales::label_number(scale = 1/1000)) +
+  labs(x = NULL, y = "People employed ('000)",
        title = "Employment in Samoa, by quarter")
+
+
+## -----------------------------------------------------------------------------
+#| label: plotting-over-time-smooth
+#| fig-width: 12
+#| fig-height: 4.5
+#| out-width: 90%
+#| fig-alt: "Points showing the number of people employed in Samoa each quarter, from 2018 to early 2026, in thousands, with a loess smooth. The smooth is flat at about 24,500 until 2022, then rises steadily to about 28,000."
+economy_jobs_q |>
+  filter(industry == "_T") |>
+  ggplot(aes(x = date, y = employed)) +
+  geom_point() +
+  geom_smooth(method = "loess", formula = y ~ x, se = FALSE) +
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  scale_y_continuous(labels = scales::label_number(scale = 1/1000)) +
+  labs(x = NULL, y = "People employed ('000)",
+       title = "Employment in Samoa, by quarter, with a loess smooth")
 
 
 ## -----------------------------------------------------------------------------
@@ -643,14 +670,19 @@ economy_wages_change <- economy_wages_q |>
                 date = date + years(1),
                 last_year = wage_index),
     by = join_by(industry, date)) |>
-  mutate(change =
-           100 * (wage_index / last_year - 1))
+  mutate(change = 100 * (wage_index / last_year - 1))
+
+economy_wages_change |>
+  filter(industry == "_T") |>
+  select(period, wage_index, last_year, change) |>
+  slice(3:7)
 
 
 ## -----------------------------------------------------------------------------
 #| label: date-arithmetic-change-year-2
-#| fig-width: 8
-#| fig-height: 5.5
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: 90%
 #| fig-alt: "Percentage change in the wage index from a year earlier, 2019 to 2026, in four panels: accommodation, all industries, public administration, and wholesale and retail trade. Accommodation swings between about -15% and 80%, peaking in 2023. The other three are close to zero until 2024, then rise sharply in 2025, with public administration more than doubling."
 economy_wages_change |>
   filter(industry %in% c("_T", "O", "G", "I55"),
@@ -663,7 +695,7 @@ economy_wages_change |>
   ggplot(aes(x = date, y = change)) +
   geom_hline(yintercept = 0, colour = "grey60") +
   geom_line() +
-  facet_wrap(~industry, nrow = 2) +
+  facet_wrap(~industry, nrow = 1) +
   labs(x = NULL, y = "% change from a year earlier",
        title = "Wage index")
 

@@ -1,11 +1,12 @@
 ---
 title: "R for Teaching"
 title-slide-attributes:
-  data-background-image: "images/bg.png"
+  data-background-image: "images/bg-hibiscus.png"
   data-background-size: 100%
+  data-state: hide-slide-logo
 subtitle: "Day 1: Wild to tame data 1 (introductory)"
 author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
-institute: "Monash University, National University of Samoa and Pacific Community (SPC)"
+institute: "Econometrics and Business Statistics, Monash University <br> for National University of Samoa and supported by Pacific Community (SPC)"
 footer: "[R for Teaching Workshop - Day 1](https://numbats.github.io/workshop-teaching-with-R/)"
 format:
   revealjs:
@@ -175,7 +176,7 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 
 <br><br>
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand, any time.
 
 <br><br>
 
@@ -202,6 +203,8 @@ Five data sets about Samoa and the Pacific, used throughout the workshop.
 All the files are in the [`data/`](https://github.com/numbats/workshop-teaching-with-R/tree/main/data) folder.
 
 ## Reading various file formats
+
+![](images/illustrations/file-formats.svg){.absolute top="0" right="0" width="240" fig-alt="A row of file icons labelled ZIP, RDS, XLSX, TSV and CSV."}
 
 Where each data set came from, and how we got it:
 
@@ -257,12 +260,9 @@ inat
 
 [`eventDate` was read as a date-time (`<dttm>`), not text. How did `read_csv()` know?]{.monash-orange2}
 
-## Several files, and compressed files
+## Reading several files at once
 
-:::: columns
-::: column
-
-**Several files** with the same columns can be read at once. `id` records which file each row came from:
+Files with the **same columns** can be read in one go. `id` records which file each row came from:
 
 ```{r}
 #| label: several-files-compressed-files
@@ -273,10 +273,9 @@ economy_emp <- read_csv(
 economy_emp |> count(file, INDICATOR)
 ```
 
-:::
-::: column
+## Reading compressed files
 
-**Compressed files** are read directly. The IHME download is a `.zip` holding the CSV and a citation:
+Compressed files are read directly. The IHME download is a `.zip` file holding the CSV and a citation, and `read_csv()` picks the CSV:
 
 ```{r}
 #| label: several-files-compressed-files-2
@@ -286,15 +285,9 @@ disease_zip <- read_csv(
 dim(disease_zip)
 ```
 
-:::
-::::
+## Tab-separated values: `read_tsv()`
 
-## Other text formats: TSV and fixed width
-
-:::: columns
-::: column
-
-**Tab-separated** values: `read_tsv()`
+The same as a CSV file, but with a **tab** between the values:
 
 ```{r}
 #| label: other-text-formats-tsv
@@ -306,10 +299,9 @@ read_tsv(tsv_file) |> head(3)
 
 [Why is the column `for` shown with backticks?]{.monash-orange2}
 
-:::
-::: column
+## Fixed width: `read_fwf()`
 
-**Fixed width**: each column takes a set number of characters. `read_fwf()`
+There is no separator: each column takes a **set number of characters**, so you say how wide each one is:
 
 ```{r}
 #| label: other-text-formats-tsv-2
@@ -322,15 +314,9 @@ read_fwf(I(fixed),
                       "independence")))
 ```
 
-:::
-::::
+## Excel files: `readxl`
 
-## Excel files, and R's own format
-
-:::: columns
-::: column
-
-**Excel**: `readxl::read_excel()`. A workbook can have several sheets, so list them first:
+A workbook can have several sheets, so list them first, then read the one you want:
 
 ```{r}
 #| label: excel-files-rs-own
@@ -341,10 +327,9 @@ readxl::read_excel(xl, sheet = "chickwts", n_max = 3)
 
 Other formats: `haven` (SPSS, Stata, SAS), `jsonlite` (JSON), `arrow` or `nanoparquet` (Parquet).
 
-:::
-::: column
+## R's own format: `.rds`
 
-**R's own format** (`.rds`) keeps everything about an object, such as factor levels. A CSV file only keeps text:
+An `.rds` file keeps everything about an object, such as the order of factor levels. A CSV file only keeps text:
 
 ```{r}
 #| label: excel-files-rs-own-2
@@ -358,10 +343,11 @@ class(read_csv(csv_file)$opponent)
 class(read_rds(rds_file)$opponent)
 ```
 
-:::
-::::
-
 ## Using APIs, including databases
+
+![](images/illustrations/api.svg){.absolute top="0" right="0" width="240" fig-alt="A laptop sends a request to a database in the cloud, and data comes back."}
+
+<br>
 
 An **API** (application programming interface) lets code ask a web service for data, instead of clicking through a web page.
 
@@ -411,9 +397,21 @@ inat <- galah_call() |>
 write_csv(inat, "data/samoa-inat.csv")
 ```
 
-::: {.info}
-**Never put passwords in your code.** Store them in a `.Renviron` file (`usethis::edit_r_environ()`), read them with `Sys.getenv()`, and make sure the file is not committed to GitHub.
-:::
+## Keep passwords out of your code
+
+Many APIs need an account. **Never put passwords in your code**: code gets shared, and files end up on GitHub.
+
+- Store them in a `.Renviron` file, which you can open with `usethis::edit_r_environ()`:
+
+  ```
+  GBIF_EMAIL=you@example.com
+  GBIF_PWD=your-password
+  ```
+
+- Read them in your code with `Sys.getenv("GBIF_PWD")`, as on the previous slide
+- Check that `.Renviron` is listed in `.gitignore`, so it is never committed
+
+[What would you tell students who have already pushed a password to GitHub?]{.monash-orange2}
 
 ## Scraping a web page: `rvest`
 
@@ -439,9 +437,6 @@ The full cleaning script is in `data/data-raw-scripts/samoa-rugby.R`.
 
 A database holds tables that can be queried with **SQL**, without reading everything into R. `duckdb` is a database that runs inside R:
 
-:::: columns
-::: column
-
 ```{r}
 #| label: databases-dbi-duckdb
 con <- DBI::dbConnect(duckdb::duckdb())
@@ -456,10 +451,9 @@ DBI::dbGetQuery(con, "
   LIMIT 5")
 ```
 
-:::
-::: column
+## Databases with `dplyr`: `dbplyr`
 
-The same query with `dplyr`, translated to SQL by `dbplyr`:
+The same query, written with `dplyr`. `dbplyr` translates it to SQL, and `collect()` brings the result into R:
 
 ```{r}
 #| label: databases-dbi-duckdb-2
@@ -471,17 +465,11 @@ inat_db |>
 DBI::dbDisconnect(con)
 ```
 
-:::
-::::
-
 [Fish (Teleostei) are the most observed class. Why might that be in Samoa?]{.monash-orange2}
 
 ## Example data: Global Burden of Disease
 
-:::: columns
-::: {.column width="40%"}
-
-Estimates from the [Global Burden of Disease (GBD 2023)](https://vizhub.healthdata.org/gbd-results/) study for
+The **disease** data: estimates from the [Global Burden of Disease (GBD 2023)](https://vizhub.healthdata.org/gbd-results/) study for
 
 - **5 countries**: Samoa, Tonga, Fiji, Cook Islands, Australia
 - **3 diseases**: dengue, typhoid and paratyphoid, Zika virus
@@ -493,17 +481,15 @@ Estimates from the [Global Burden of Disease (GBD 2023)](https://vizhub.healthda
 Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. Seattle, United States: Institute for Health Metrics and Evaluation (IHME), 2024. Available from <https://vizhub.healthdata.org/gbd-results/>.
 :::
 
-:::
-::: {.column width="60%"}
+## Reading the disease data
 
 ```{r}
 #| label: example-data-global-burden
 disease <- read_csv("data/dengue-zika-typhoid.csv")
-disease
+glimpse(disease)
 ```
 
-:::
-::::
+[18 columns - which contain repeated information?]{.monash-orange2}
 
 ## What's in the data?
 
@@ -515,25 +501,45 @@ Before doing anything, do some **book-keeping**: what values does each variable 
 ```{r}
 #| label: whats-data
 disease |> count(location_name)
-disease |> count(measure_name, metric_name)
 ```
 
 :::
 ::: column
 
 ```{r}
+#| label: whats-data-3
+disease |> count(measure_name, metric_name)
+```
+
+:::
+::::
+
+## What's in the data? Diseases, sexes and ages
+
+:::: columns
+::: column
+
+```{r}
 #| label: whats-data-2
 disease |> count(cause_name)
+```
+
+:::
+::: column
+
+```{r}
+#| label: whats-data-4
 disease |> count(sex_name, age_name)
 ```
 
 :::
 ::::
 
+[Every combination has the same count. What does that tell you?]{.monash-orange2}
+
 ## Tidy data
 
-:::: columns
-::: column
+![](images/illustrations/tidy-bricks.svg){.absolute top="50" right="40" width="360" fig-alt="A tidy stack of toy bricks, one colour per column, with arrows to two models built from the same bricks: a house and a sailboat."}
 
 Three rules (Wickham, 2014):
 
@@ -543,22 +549,18 @@ Three rules (Wickham, 2014):
 
 <br>
 
-[Whether a data set is tidy depends on the question you want to answer.]{.monash-blue2}
+[Messy data sets are all different in their own way, requiring tailored analysis code. Tidy data allows you to do many different analysis tasks from the same data form and consistent code - different data, same analysis, same code. ]{.monash-blue2}
 
-:::
-::: column
+## Is the disease data tidy?
 
 Questions to ask about `disease`:
 
 - What is **one observation**? <br> [country × disease × measure × sex × age × year]{.smaller}
-- Which columns add nothing? <br> [the `_id` columns repeat the names; `population_group_name` and `metric_name` take only one value]{.smaller}
+- Which columns add no additional information? <br> [the `_id` columns repeat the names; `population_group_name` and `metric_name` take only one value]{.smaller}
 - Are `val`, `lower` and `upper` three variables, or one value with its uncertainty?
 - Is `measure_name` a variable, or should deaths, incidence and prevalence each be a variable?
 
-:::
-::::
-
-## Tidying up the columns
+## Selecting columns of interest
 
 Keep the variables we need, and give them short names, using `select()`:
 
@@ -625,10 +627,7 @@ disease_wide
 
 ## Wide to long: `pivot_longer()`
 
-:::: columns
-::: column
-
-Back again: the three measures become values of `measure`
+Back again: the three measure columns become values of one column, `measure`:
 
 ```{r}
 #| label: wide-long-pivot-longer
@@ -639,10 +638,9 @@ disease_wide |>
     values_to = "val")
 ```
 
-:::
-::: column
+## Longer still: the estimate and its interval
 
-The estimate and its interval as one column
+`val`, `lower` and `upper` can also go into one column:
 
 ```{r}
 #| label: wide-long-pivot-longer-2
@@ -653,10 +651,7 @@ disease_tidy |>
     values_to = "rate")
 ```
 
-:::
-::::
-
-[Is the right-hand version tidy? What would you lose for plotting?]{.monash-orange2}
+[Is this version tidy? What would you lose for plotting?]{.monash-orange2}
 
 ## Wide for comparing: sexes side by side
 
@@ -857,6 +852,8 @@ disease_clean |>
 
 ## Joining relational data (`*_join`)
 
+![](images/illustrations/joins.svg){.absolute top="0" right="0" width="190" fig-alt="Two overlapping circles, x and y, sharing a key in the middle."}
+
 Three data sets from the [Samoa Bureau of Statistics](https://www.sbs.gov.ws), downloaded from the [Pacific Data Hub](https://stats.pacificdata.org):
 
 :::: columns
@@ -949,13 +946,11 @@ nrow(wrong)
 
 ## A lookup table: adding industry names
 
-The SBS codes are hard to read, so make a small table of names:
-
-:::: columns
-::: {.column width="45%"}
+The SBS codes are hard to read, so make a small table of names with `tribble()`:
 
 ```{r}
 #| label: lookup-table-adding-industry
+#| code-fold: false
 industry_names <- tribble(
   ~industry, ~industry_name,
   "_T",      "All industries",
@@ -976,10 +971,9 @@ industry_names <- tribble(
   "Q",       "Health and social work")
 ```
 
-:::
-::: {.column width="55%"}
+## Which codes are missing? `anti_join()`
 
-Which codes are **missing** from the lookup table? `anti_join()` keeps the rows of `economy_jobs` with no match:
+`anti_join()` keeps the rows of `economy_jobs` that have **no match** in the lookup table:
 
 ```{r}
 #| label: lookup-table-adding-industry-2
@@ -989,9 +983,6 @@ economy_jobs |>
 ```
 
 [Where would you find what these codes mean? Hint: download the data from the Pacific Data Hub with *labels*.]{.monash-orange2}
-
-:::
-::::
 
 ## Which join? `inner_join()` keeps only matches
 
@@ -1012,9 +1003,6 @@ economy_jobs |>
 
 Total exports go back to 2002, but employment only starts in 2019:
 
-:::: columns
-::: column
-
 ```{r}
 #| label: which-join-tables-that
 economy_exports_total <- economy_exports |>
@@ -1025,14 +1013,17 @@ economy_jobs_total <- economy_jobs |>
   select(year = period, employed)
 ```
 
+`inner_join()` keeps only the years in **both** tables:
+
 ```{r}
 #| label: which-join-tables-that-2
 economy_exports_total |>
   inner_join(economy_jobs_total, by = join_by(year))
 ```
 
-:::
-::: column
+## Which join? `left_join()` keeps every year of exports
+
+`left_join()` keeps **all** the years of `economy_exports_total`, and fills in `NA` where there is no employment figure:
 
 ```{r}
 #| label: which-join-tables-that-3
@@ -1040,13 +1031,14 @@ economy_exports_total |>
   left_join(economy_jobs_total, by = join_by(year))
 ```
 
-:::
-::::
+[Which join would you use to plot exports for every year? And to compare exports with employment?]{.monash-orange2}
 
 ## The four joins
 
 :::: columns
 ::: column
+
+**Mutating joins** add columns from `y` to `x`:
 
 | Join | Keeps |
 |:--|:--|
@@ -1055,15 +1047,22 @@ economy_exports_total |>
 | `right_join(x, y)` | all rows of `y` |
 | `full_join(x, y)` | all rows of both |
 
-| Filtering join | Keeps |
+:::
+::: column
+
+**Filtering joins** keep or drop rows of `x`, and add no columns:
+
+| Join | Keeps |
 |:--|:--|
 | `semi_join(x, y)` | rows of `x` **with** a match |
 | `anti_join(x, y)` | rows of `x` **without** a match |
 
 :::
-::: column
+::::
 
-How many rows does each give for `economy_exports_total` and `economy_jobs_total`?
+## How many rows does each join give?
+
+For `economy_exports_total` (24 years) and `economy_jobs_total` (7 years):
 
 ```{r}
 #| label: four-joins
@@ -1073,8 +1072,7 @@ nrow(right_join(economy_exports_total, economy_jobs_total, by = join_by(year)))
 nrow(full_join(economy_exports_total, economy_jobs_total, by = join_by(year)))
 ```
 
-:::
-::::
+[Ask students to predict each number before running the code.]{.monash-orange2}
 
 ## Putting it together: Samoa's top exports
 
@@ -1131,10 +1129,7 @@ disease_clean |>
 
 ## Managing categorical variables (`forcats`): tables
 
-For a table, set the order of the factor, then `arrange()` by it:
-
-:::: columns
-::: column
+For a table, set the order of the factor, then `arrange()` by it. Highest dengue rate first:
 
 ```{r}
 #| label: managing-categorical-variables-tables
@@ -1145,23 +1140,29 @@ disease_10yr <- disease_clean |>
   pivot_wider(names_from = disease,
               values_from = mean_rate)
 
-# Highest dengue rate first
 disease_10yr |>
   mutate(country = fct_reorder(country, Dengue,
                                .desc = TRUE)) |>
   arrange(country)
 ```
 
-:::
+## Managing categorical variables (`forcats`): moving one level
+
+`fct_relevel()` moves the levels you name to the front, and keeps the rest in their order:
+
+:::: columns
 ::: column
 
 ```{r}
 #| label: managing-categorical-variables-tables-2
-# Put Samoa first, keep the rest alphabetical
+# Put Samoa first
 disease_10yr |>
   mutate(country = fct_relevel(country, "Samoa")) |>
   arrange(country)
 ```
+
+:::
+::: column
 
 ```{r}
 #| label: managing-categorical-variables-tables-3
@@ -1177,20 +1178,32 @@ disease_10yr |>
 
 ## Handling missing values (`naniar`)
 
+![](images/illustrations/missing-bricks.svg){.absolute bottom="80" right="60" width="420" fig-alt="A brick wall with some bricks missing, marked NA."}
+
 Crop yields for 15 Pacific countries, from the [SPC Pacific Data Hub](https://stats.pacificdata.org). First, get an overview of what is missing:
+
+:::: {.columns}
+::: {.column}
 
 ```{r}
 #| label: handling-missing-values
-#| output-location: column
 #| fig-width: 7
 #| fig-height: 5.5
 #| fig-alt: "vis_miss plot of the 26 columns of the climate change data, with 12 columns shown as entirely missing, including Time, Observation value, OBS_STATUS, ERROR_TYPE and OBS_COMMENT."
 crop_yield_raw <- read_csv("data/spc-climate-change.csv")
 vis_miss(crop_yield_raw) +
-  theme(plot.margin = margin(r = 50))
+  theme(plot.margin = margin(r = 50), 
+        axis.text.x = element_text(angle = 90))
 ```
 
+:::
+::: {.column}
+
+<br><br><br>
 [Which columns are completely empty? Why might a data provider include them?]{.monash-orange2}
+
+:::
+::::
 
 ## Remove what is empty, and count what is missing
 
@@ -1230,9 +1243,6 @@ Two countries have **30 fewer years** than the others.
 
 A year with no row is an **implicit** missing value. `complete()` adds a row for every combination of country and year, so they become **explicit** `NA`s:
 
-:::: columns
-::: column
-
 ```{r}
 #| label: implicit-missing-values-complete
 crop_yield_full <- crop_yield |>
@@ -1242,19 +1252,18 @@ nrow(crop_yield_full)
 miss_var_summary(crop_yield_full)
 ```
 
-:::
-::: column
+## Where are the missing values?
+
+`gg_miss_fct()` shows the percentage missing in each variable, for each country:
 
 ```{r}
 #| label: implicit-missing-values-complete-2
-#| fig-width: 7
+#| fig-width: 10
 #| fig-height: 4.5
+#| out-width: 80%
 #| fig-alt: "Heatmap of the percentage of missing values in yield and year for each country. Yield is about 47% missing for the Marshall Islands and for Micronesia, and complete for every other country."
 gg_miss_fct(crop_yield_full, fct = country)
 ```
-
-:::
-::::
 
 ## Missing values in a plot
 
@@ -1325,21 +1334,47 @@ economy_jobs_q |> filter(industry == "_T")
 
 With a real date, `ggplot()` spaces the time points correctly and `scale_x_date()` controls the labels:
 
+::: {.panel-tabset}
+
+### Lines
+
 ```{r}
 #| label: plotting-over-time
 #| fig-width: 12
 #| fig-height: 4.5
 #| out-width: 90%
-#| fig-alt: "Line plot of the number of people employed in Samoa each quarter, from 2018 to early 2026. Employment is flat at about 24,000 to 24,600 until 2022, then rises to about 28,000 by the end of 2025."
+#| fig-alt: "Line plot of the number of people employed in Samoa each quarter, from 2018 to early 2026, in thousands. Employment is flat at about 24,000 to 24,600 until 2022, then rises to about 28,000 by the end of 2025."
 economy_jobs_q |>
   filter(industry == "_T") |>
   ggplot(aes(x = date, y = employed)) +
   geom_line() +
   geom_point() +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
-  labs(x = NULL, y = "People employed",
+  scale_y_continuous(labels = scales::label_number(scale = 1/1000)) +
+  labs(x = NULL, y = "People employed ('000)",
        title = "Employment in Samoa, by quarter")
 ```
+
+### Smooth
+
+```{r}
+#| label: plotting-over-time-smooth
+#| fig-width: 12
+#| fig-height: 4.5
+#| out-width: 90%
+#| fig-alt: "Points showing the number of people employed in Samoa each quarter, from 2018 to early 2026, in thousands, with a loess smooth. The smooth is flat at about 24,500 until 2022, then rises steadily to about 28,000."
+economy_jobs_q |>
+  filter(industry == "_T") |>
+  ggplot(aes(x = date, y = employed)) +
+  geom_point() +
+  geom_smooth(method = "loess", formula = y ~ x, se = FALSE) +
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  scale_y_continuous(labels = scales::label_number(scale = 1/1000)) +
+  labs(x = NULL, y = "People employed ('000)",
+       title = "Employment in Samoa, by quarter, with a loess smooth")
+```
+
+:::
 
 ## From quarters to years
 
@@ -1364,9 +1399,6 @@ economy_jobs_q |>
 
 Add `years(1)` to each date, and join the table to itself, to compare each quarter with the same quarter a year before:
 
-:::: columns
-::: {.column width="45%"}
-
 ```{r}
 #| label: date-arithmetic-change-year
 economy_wages_q <- economy_wages |>
@@ -1380,17 +1412,21 @@ economy_wages_change <- economy_wages_q |>
                 date = date + years(1),
                 last_year = wage_index),
     by = join_by(industry, date)) |>
-  mutate(change =
-           100 * (wage_index / last_year - 1))
+  mutate(change = 100 * (wage_index / last_year - 1))
+
+economy_wages_change |>
+  filter(industry == "_T") |>
+  select(period, wage_index, last_year, change) |>
+  slice(3:7)
 ```
 
-:::
-::: {.column width="55%"}
+## Plotting the change from a year earlier
 
 ```{r}
 #| label: date-arithmetic-change-year-2
-#| fig-width: 8
-#| fig-height: 5.5
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: 90%
 #| fig-alt: "Percentage change in the wage index from a year earlier, 2019 to 2026, in four panels: accommodation, all industries, public administration, and wholesale and retail trade. Accommodation swings between about -15% and 80%, peaking in 2023. The other three are close to zero until 2024, then rise sharply in 2025, with public administration more than doubling."
 economy_wages_change |>
   filter(industry %in% c("_T", "O", "G", "I55"),
@@ -1403,15 +1439,16 @@ economy_wages_change |>
   ggplot(aes(x = date, y = change)) +
   geom_hline(yintercept = 0, colour = "grey60") +
   geom_line() +
-  facet_wrap(~industry, nrow = 2) +
+  facet_wrap(~industry, nrow = 1) +
   labs(x = NULL, y = "% change from a year earlier",
        title = "Wage index")
 ```
 
-:::
-::::
+[Public administration's wage index more than doubled in 2025. What might explain that? How would you check?]{.monash-orange2}
 
 ## Time zones: the day Samoa skipped
+
+![](images/illustrations/date-line.svg){.absolute top="0" right="0" width="230" fig-alt="Calendar pages for 29, 30 and 31 December 2011, with 30 December crossed out."}
 
 At the end of 29 December 2011, Samoa moved to the other side of the international date line. **30 December 2011 never happened in Samoa.**
 
@@ -1446,9 +1483,6 @@ start + dhours(0:3)
 
 `mixtime` can hold **annual and quarterly** time points in the same column. Parse each frequency with its own helper, then combine the rows:
 
-:::: columns
-::: {.column width="55%"}
-
 ```{r}
 #| label: mixed-frequencies-mixtime
 economy_jobs_annual <- economy_jobs |>
@@ -1466,18 +1500,15 @@ economy_jobs_mt |>
   slice(c(1:3, 8:10))
 ```
 
-:::
-::: {.column width="45%"}
+## Why keep mixed frequencies together?
 
 - `time` is one column, but each value keeps its own **granularity**: `2019` is a year, `2019 Q1` is a quarter
 - Nothing is lost by converting the year to a single date, such as 1 January
+- Data that change frequency over time (say, annual until 2018, then quarterly) can stay in one table
 
 ::: {.info}
 **Teaching tip:** `mixtime` and `lubridate` both have functions called `year()`, `years()` and `hours()`. Writing `mixtime::year()` says which one you mean. What happens if you load both packages with `library()`?
 :::
-
-:::
-::::
 
 ## Session 3: Exercises {.exercise-slide .center style="text-align: center;"}
 
@@ -1792,9 +1823,29 @@ Where do students get stuck? How would you explain it?
 
 ::: {.smaller}
 
+:::: columns
+::: column
+
+**Learning and teaching R**
+
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
 - [Quarto](https://quarto.org)
+
+:::
+::: column
+
+**Data sources**
+
+- **disease**: [IHME Global Burden of Disease results](https://vizhub.healthdata.org/gbd-results/)
+- **economy**: [Samoa Bureau of Statistics](https://data.sbs.gov.ws)
+- **crop_yield**: [Pacific Data Hub](https://stats.pacificdata.org)
+- **inat**: [GBIF](https://www.gbif.org), [iNaturalist](https://www.inaturalist.org)
+- **rugby**: [Wikipedia, Samoa national rugby union team](https://en.wikipedia.org/wiki/Samoa_national_rugby_union_team)
+- All the files: [workshop `data/` folder](https://github.com/numbats/workshop-teaching-with-R/tree/main/data)
+
+:::
+::::
 
 :::
 

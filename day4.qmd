@@ -3,6 +3,7 @@ title: "R for Teaching"
 title-slide-attributes:
   data-background-image: "images/bg.png"
   data-background-size: 100%
+  data-state: hide-slide-logo
 subtitle: "Day 4: Reproducible, sustainable practice 1 (introductory)"
 author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
 institute: "Monash University, National University of Samoa and Pacific Community (SPC)"

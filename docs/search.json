@@ -788,7 +788,7 @@
     "href": "day1.html#need-help-got-a-question-or-a-comment",
     "title": "R for Teaching",
     "section": "Need help, got a question, or a comment?",
-    "text": "Need help, got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand. any time.\n\nWe hope you have many questions! 🙋🏻👣"
+    "text": "Need help, got a question, or a comment?\n\n✋ 🔡 You can ask directly by raising your hand, any time.\n\nWe hope you have many questions! 🙋🏻👣"
   },
   {
     "objectID": "day1.html#session-1",
@@ -809,7 +809,7 @@
     "href": "day1.html#reading-various-file-formats",
     "title": "R for Teaching",
     "section": "Reading various file formats",
-    "text": "Reading various file formats\nWhere each data set came from, and how we got it:\n\n\n\n\nData\nSource\nHow\n\n\n\n\ndisease\nIHME Global Burden of Disease results\nWeb interface, download\n\n\neconomy\nSamoa Bureau of Statistics\nWeb interface, download\n\n\ncrop_yield\nPacific Data Hub\nWeb interface or API\n\n\ninat\nGBIF\nAPI, with galah\n\n\nrugby\nWikipedia\nWeb scraping, with rvest\n\n\n\n\nAll are CSV (comma-separated values) files: plain text, one row per line, read with readr::read_csv().\n\nTeaching tip: when data come from a web interface, keep a note of the source, the selections made and the date. Each IHME download comes with a citation.txt; the rugby script writes samoa-rugby-source.txt."
+    "text": "Reading various file formats\n\nWhere each data set came from, and how we got it:\n\n\n\n\nData\nSource\nHow\n\n\n\n\ndisease\nIHME Global Burden of Disease results\nWeb interface, download\n\n\neconomy\nSamoa Bureau of Statistics\nWeb interface, download\n\n\ncrop_yield\nPacific Data Hub\nWeb interface or API\n\n\ninat\nGBIF\nAPI, with galah\n\n\nrugby\nWikipedia\nWeb scraping, with rvest\n\n\n\n\nAll are CSV (comma-separated values) files: plain text, one row per line, read with readr::read_csv().\n\nTeaching tip: when data come from a web interface, keep a note of the source, the selections made and the date. Each IHME download comes with a citation.txt; the rugby script writes samoa-rugby-source.txt."
   },
   {
     "objectID": "day1.html#reading-a-csv-file",
@@ -851,14 +851,14 @@
     "href": "day1.html#using-apis-including-databases",
     "title": "R for Teaching",
     "section": "Using APIs, including databases",
-    "text": "Using APIs, including databases\nAn API (application programming interface) lets code ask a web service for data, instead of clicking through a web page.\n\n\nThe Pacific Data Hub builds the request for you: choose the data, then Developer API gives a URL that returns CSV.\n\n\nCode\n# URL copied from the Developer API tab\nurl &lt;- paste0(\n  \"https://stats-sdmx-disseminate.pacificdata.org\",\n  \"/rest/data/SPC,DF_CLIMATE_CHANGE,1.0/A..WS\",\n  \"?format=csvfilewithlabels\")\ncrop_yield_samoa &lt;- read_csv(url)\n\n\n\n\nThe URL is the query: A..WS asks for annual data, all indicators, Samoa only\nRunning the code again gets the latest data\nSave a copy in data/, so the slides still work when the internet doesn’t"
+    "text": "Using APIs, including databases\n\n\nAn API (application programming interface) lets code ask a web service for data, instead of clicking through a web page.\n\n\nThe Pacific Data Hub builds the request for you: choose the data, then Developer API gives a URL that returns CSV.\n\n\nCode\n# URL copied from the Developer API tab\nurl &lt;- paste0(\n  \"https://stats-sdmx-disseminate.pacificdata.org\",\n  \"/rest/data/SPC,DF_CLIMATE_CHANGE,1.0/A..WS\",\n  \"?format=csvfilewithlabels\")\ncrop_yield_samoa &lt;- read_csv(url)\n\n\n\n\nThe URL is the query: A..WS asks for annual data, all indicators, Samoa only\nRunning the code again gets the latest data\nSave a copy in data/, so the slides still work when the internet doesn’t"
   },
   {
     "objectID": "day1.html#apis-through-an-r-package-galah",
     "href": "day1.html#apis-through-an-r-package-galah",
     "title": "R for Teaching",
     "section": "APIs through an R package: galah",
-    "text": "APIs through an R package: galah\ngalah asks GBIF for occurrence records, using dplyr-style verbs. This is how samoa-inat.csv was made:\n\n\nCode\nlibrary(galah)\ngalah_config(atlas = \"GBIF\",\n             email = Sys.getenv(\"GBIF_EMAIL\"),\n             username = Sys.getenv(\"GBIF_USER\"),\n             password = Sys.getenv(\"GBIF_PWD\"))\n\ninat &lt;- galah_call() |&gt;\n  filter(country == \"WS\",   # Samoa\n         datasetKey == \"50c9509d-22c7-4a22-a47d-8c48425ef4a7\") |&gt;  # iNaturalist\n  collect()\nwrite_csv(inat, \"data/samoa-inat.csv\")\n\n\n\nNever put passwords in your code. Store them in a .Renviron file (usethis::edit_r_environ()), read them with Sys.getenv(), and make sure the file is not committed to GitHub."
+    "text": "APIs through an R package: galah\ngalah asks GBIF for occurrence records, using dplyr-style verbs. This is how samoa-inat.csv was made:\n\n\nCode\nlibrary(galah)\ngalah_config(atlas = \"GBIF\",\n             email = Sys.getenv(\"GBIF_EMAIL\"),\n             username = Sys.getenv(\"GBIF_USER\"),\n             password = Sys.getenv(\"GBIF_PWD\"))\n\ninat &lt;- galah_call() |&gt;\n  filter(country == \"WS\",   # Samoa\n         datasetKey == \"50c9509d-22c7-4a22-a47d-8c48425ef4a7\") |&gt;  # iNaturalist\n  collect()\nwrite_csv(inat, \"data/samoa-inat.csv\")"
   },
   {
     "objectID": "day1.html#scraping-a-web-page-rvest",
@@ -872,28 +872,28 @@
     "href": "day1.html#databases-dbi-and-duckdb",
     "title": "R for Teaching",
     "section": "Databases: DBI and duckdb",
-    "text": "Databases: DBI and duckdb\nA database holds tables that can be queried with SQL, without reading everything into R. duckdb is a database that runs inside R:\n\n\n\n\nCode\ncon &lt;- DBI::dbConnect(duckdb::duckdb())\nDBI::dbWriteTable(con, \"inat\",\n  read_csv(\"data/samoa-inat.csv\"))\n\nDBI::dbGetQuery(con, \"\n  SELECT class, COUNT(*) AS n\n  FROM inat\n  GROUP BY class\n  ORDER BY n DESC\n  LIMIT 5\")\n\n\n          class   n\n1     Teleostei 847\n2 Magnoliopsida 806\n3          Aves 621\n4       Insecta 280\n5    Liliopsida 248\n\n\n\nThe same query with dplyr, translated to SQL by dbplyr:\n\n\nCode\ninat_db &lt;- tbl(con, \"inat\")\ninat_db |&gt;\n  count(class, sort = TRUE) |&gt;\n  head(5) |&gt;\n  collect()\n\n\n# A tibble: 5 × 2\n  class             n\n  &lt;chr&gt;         &lt;dbl&gt;\n1 Teleostei       847\n2 Magnoliopsida   806\n3 Aves            621\n4 Insecta         280\n5 Liliopsida      248\n\n\nCode\nDBI::dbDisconnect(con)\n\n\n\nFish (Teleostei) are the most observed class. Why might that be in Samoa?"
+    "text": "Databases: DBI and duckdb\nA database holds tables that can be queried with SQL, without reading everything into R. duckdb is a database that runs inside R:\n\n\nCode\ncon &lt;- DBI::dbConnect(duckdb::duckdb())\nDBI::dbWriteTable(con, \"inat\",\n  read_csv(\"data/samoa-inat.csv\"))\n\nDBI::dbGetQuery(con, \"\n  SELECT class, COUNT(*) AS n\n  FROM inat\n  GROUP BY class\n  ORDER BY n DESC\n  LIMIT 5\")\n\n\n          class   n\n1     Teleostei 847\n2 Magnoliopsida 806\n3          Aves 621\n4       Insecta 280\n5    Liliopsida 248"
   },
   {
     "objectID": "day1.html#example-data-global-burden-of-disease",
     "href": "day1.html#example-data-global-burden-of-disease",
     "title": "R for Teaching",
     "section": "Example data: Global Burden of Disease",
-    "text": "Example data: Global Burden of Disease\n\n\nEstimates from the Global Burden of Disease (GBD 2023) study for\n\n5 countries: Samoa, Tonga, Fiji, Cook Islands, Australia\n3 diseases: dengue, typhoid and paratyphoid, Zika virus\n3 measures: deaths, incidence, prevalence (rate per 100,000)\n2 sexes, 2 age groups (&lt;20, 20+)\n34 years, 1990-2023\n\n\nGlobal Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. Seattle, United States: Institute for Health Metrics and Evaluation (IHME), 2024. Available from https://vizhub.healthdata.org/gbd-results/.\n\n\n\n\nCode\ndisease &lt;- read_csv(\"data/dengue-zika-typhoid.csv\")\ndisease\n\n\n# A tibble: 6,120 × 18\n   population_group_id population_group_name measure_id\n                 &lt;dbl&gt; &lt;chr&gt;                      &lt;dbl&gt;\n 1                   1 All Population                 1\n 2                   1 All Population                 1\n 3                   1 All Population                 1\n 4                   1 All Population                 1\n 5                   1 All Population                 1\n 6                   1 All Population                 1\n 7                   1 All Population                 1\n 8                   1 All Population                 1\n 9                   1 All Population                 1\n10                   1 All Population                 1\n# ℹ 6,110 more rows\n# ℹ 15 more variables: measure_name &lt;chr&gt;,\n#   location_id &lt;dbl&gt;, location_name &lt;chr&gt;, sex_id &lt;dbl&gt;,\n#   sex_name &lt;chr&gt;, age_id &lt;dbl&gt;, age_name &lt;chr&gt;,\n#   cause_id &lt;dbl&gt;, cause_name &lt;chr&gt;, metric_id &lt;dbl&gt;,\n#   metric_name &lt;chr&gt;, year &lt;dbl&gt;, val &lt;dbl&gt;, upper &lt;dbl&gt;,\n#   lower &lt;dbl&gt;"
+    "text": "Example data: Global Burden of Disease\nThe disease data: estimates from the Global Burden of Disease (GBD 2023) study for\n\n5 countries: Samoa, Tonga, Fiji, Cook Islands, Australia\n3 diseases: dengue, typhoid and paratyphoid, Zika virus\n3 measures: deaths, incidence, prevalence (rate per 100,000)\n2 sexes, 2 age groups (&lt;20, 20+)\n34 years, 1990-2023\n\n\nGlobal Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. Seattle, United States: Institute for Health Metrics and Evaluation (IHME), 2024. Available from https://vizhub.healthdata.org/gbd-results/."
   },
   {
     "objectID": "day1.html#whats-in-the-data",
     "href": "day1.html#whats-in-the-data",
     "title": "R for Teaching",
     "section": "What’s in the data?",
-    "text": "What’s in the data?\nBefore doing anything, do some book-keeping: what values does each variable take?\n\n\n\n\nCode\ndisease |&gt; count(location_name)\n\n\n# A tibble: 5 × 2\n  location_name     n\n  &lt;chr&gt;         &lt;int&gt;\n1 Australia      1224\n2 Cook Islands   1224\n3 Fiji           1224\n4 Samoa          1224\n5 Tonga          1224\n\n\nCode\ndisease |&gt; count(measure_name, metric_name)\n\n\n# A tibble: 3 × 3\n  measure_name metric_name     n\n  &lt;chr&gt;        &lt;chr&gt;       &lt;int&gt;\n1 Deaths       Rate         2040\n2 Incidence    Rate         2040\n3 Prevalence   Rate         2040\n\n\n\n\n\nCode\ndisease |&gt; count(cause_name)\n\n\n# A tibble: 3 × 2\n  cause_name                  n\n  &lt;chr&gt;                   &lt;int&gt;\n1 Dengue                   2040\n2 Typhoid and paratyphoid  2040\n3 Zika virus               2040\n\n\nCode\ndisease |&gt; count(sex_name, age_name)\n\n\n# A tibble: 4 × 3\n  sex_name age_name      n\n  &lt;chr&gt;    &lt;chr&gt;     &lt;int&gt;\n1 Female   20+ years  1530\n2 Female   &lt;20 years  1530\n3 Male     20+ years  1530\n4 Male     &lt;20 years  1530"
+    "text": "What’s in the data?\nBefore doing anything, do some book-keeping: what values does each variable take?\n\n\n\n\nCode\ndisease |&gt; count(location_name)\n\n\n# A tibble: 5 × 2\n  location_name     n\n  &lt;chr&gt;         &lt;int&gt;\n1 Australia      1224\n2 Cook Islands   1224\n3 Fiji           1224\n4 Samoa          1224\n5 Tonga          1224\n\n\n\n\n\nCode\ndisease |&gt; count(measure_name, metric_name)\n\n\n# A tibble: 3 × 3\n  measure_name metric_name     n\n  &lt;chr&gt;        &lt;chr&gt;       &lt;int&gt;\n1 Deaths       Rate         2040\n2 Incidence    Rate         2040\n3 Prevalence   Rate         2040"
   },
   {
     "objectID": "day1.html#tidy-data",
     "href": "day1.html#tidy-data",
     "title": "R for Teaching",
     "section": "Tidy data",
-    "text": "Tidy data\n\n\nThree rules (Wickham, 2014):\n\nEach variable is a column\nEach observation is a row\nEach value is a cell\n\n\nWhether a data set is tidy depends on the question you want to answer.\n\nQuestions to ask about disease:\n\nWhat is one observation?  country × disease × measure × sex × age × year\nWhich columns add nothing?  the _id columns repeat the names; population_group_name and metric_name take only one value\nAre val, lower and upper three variables, or one value with its uncertainty?\nIs measure_name a variable, or should deaths, incidence and prevalence each be a variable?"
+    "text": "Tidy data\n\nThree rules (Wickham, 2014):\n\nEach variable is a column\nEach observation is a row\nEach value is a cell\n\n\nMessy data sets are all different in their own way, requiring tailored analysis code. Tidy data allows you to do many different analysis tasks from the same data form and consistent code - different data, same analysis, same code."
   },
   {
     "objectID": "day1.html#tidying-up-the-columns",
@@ -921,7 +921,7 @@
     "href": "day1.html#wide-to-long-pivot_longer",
     "title": "R for Teaching",
     "section": "Wide to long: pivot_longer()",
-    "text": "Wide to long: pivot_longer()\n\n\nBack again: the three measures become values of measure\n\n\nCode\ndisease_wide |&gt;\n  pivot_longer(\n    cols = c(Deaths, Prevalence, Incidence),\n    names_to = \"measure\",\n    values_to = \"val\")\n\n\n# A tibble: 6,120 × 7\n   country sex    age       disease     year measure     val\n   &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;\n 1 Fiji    Male   20+ years Typhoid a…  1991 Deaths    0.816\n 2 Fiji    Male   20+ years Typhoid a…  1991 Preval…   6.82 \n 3 Fiji    Male   20+ years Typhoid a…  1991 Incide… 114.   \n 4 Fiji    Female 20+ years Typhoid a…  1991 Deaths    0.676\n 5 Fiji    Female 20+ years Typhoid a…  1991 Preval…   6.09 \n 6 Fiji    Female 20+ years Typhoid a…  1991 Incide… 102.   \n 7 Fiji    Male   &lt;20 years Typhoid a…  1991 Deaths    2.25 \n 8 Fiji    Male   &lt;20 years Typhoid a…  1991 Preval…  15.5  \n 9 Fiji    Male   &lt;20 years Typhoid a…  1991 Incide… 262.   \n10 Fiji    Female &lt;20 years Typhoid a…  1991 Deaths    1.95 \n# ℹ 6,110 more rows\n\n\n\nThe estimate and its interval as one column\n\n\nCode\ndisease_tidy |&gt;\n  pivot_longer(\n    cols = c(val, lower, upper),\n    names_to = \"estimate\",\n    values_to = \"rate\")\n\n\n# A tibble: 18,360 × 8\n   measure country sex    age   disease  year estimate  rate\n   &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt;    &lt;dbl&gt;\n 1 Deaths  Fiji    Male   20+ … Typhoi…  1991 val      0.816\n 2 Deaths  Fiji    Male   20+ … Typhoi…  1991 lower    0.354\n 3 Deaths  Fiji    Male   20+ … Typhoi…  1991 upper    1.57 \n 4 Deaths  Fiji    Female 20+ … Typhoi…  1991 val      0.676\n 5 Deaths  Fiji    Female 20+ … Typhoi…  1991 lower    0.287\n 6 Deaths  Fiji    Female 20+ … Typhoi…  1991 upper    1.30 \n 7 Deaths  Fiji    Male   &lt;20 … Typhoi…  1991 val      2.25 \n 8 Deaths  Fiji    Male   &lt;20 … Typhoi…  1991 lower    0.971\n 9 Deaths  Fiji    Male   &lt;20 … Typhoi…  1991 upper    4.35 \n10 Deaths  Fiji    Female &lt;20 … Typhoi…  1991 val      1.95 \n# ℹ 18,350 more rows\n\n\n\nIs the right-hand version tidy? What would you lose for plotting?"
+    "text": "Wide to long: pivot_longer()\nBack again: the three measure columns become values of one column, measure:\n\n\nCode\ndisease_wide |&gt;\n  pivot_longer(\n    cols = c(Deaths, Prevalence, Incidence),\n    names_to = \"measure\",\n    values_to = \"val\")\n\n\n# A tibble: 6,120 × 7\n   country sex    age       disease     year measure     val\n   &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;\n 1 Fiji    Male   20+ years Typhoid a…  1991 Deaths    0.816\n 2 Fiji    Male   20+ years Typhoid a…  1991 Preval…   6.82 \n 3 Fiji    Male   20+ years Typhoid a…  1991 Incide… 114.   \n 4 Fiji    Female 20+ years Typhoid a…  1991 Deaths    0.676\n 5 Fiji    Female 20+ years Typhoid a…  1991 Preval…   6.09 \n 6 Fiji    Female 20+ years Typhoid a…  1991 Incide… 102.   \n 7 Fiji    Male   &lt;20 years Typhoid a…  1991 Deaths    2.25 \n 8 Fiji    Male   &lt;20 years Typhoid a…  1991 Preval…  15.5  \n 9 Fiji    Male   &lt;20 years Typhoid a…  1991 Incide… 262.   \n10 Fiji    Female &lt;20 years Typhoid a…  1991 Deaths    1.95 \n# ℹ 6,110 more rows"
   },
   {
     "objectID": "day1.html#wide-for-comparing-sexes-side-by-side",
@@ -1005,7 +1005,7 @@
     "href": "day1.html#joining-relational-data-_join",
     "title": "R for Teaching",
     "section": "Joining relational data (*_join)",
-    "text": "Joining relational data (*_join)\nThree data sets from the Samoa Bureau of Statistics, downloaded from the Pacific Data Hub:\n\n\n\n\nCode\neconomy_wages &lt;- read_csv(\"data/SBS-employment-industry-index.csv\") |&gt;\n  select(freq = FREQ, industry = INDUSTRY,\n         period = TIME_PERIOD, wage_index = OBS_VALUE)\neconomy_jobs &lt;- read_csv(\"data/SBS-employment-industry-n.csv\") |&gt;\n  select(freq = FREQ, industry = INDUSTRY,\n         period = TIME_PERIOD, employed = OBS_VALUE)\neconomy_exports &lt;- read_csv(\"data/SBS-exports.csv\") |&gt;\n  filter(FREQ == \"A\", TRANSFORMATION == \"N\") |&gt;\n  select(commodity = COMMODITY, year = TIME_PERIOD,\n         value = OBS_VALUE)\n\n\n\n\neconomy_wages: wage index (2013 = 100) by industry, quarterly from 2018 and annual from 2019\neconomy_jobs: number of people in employment by industry, same periods\neconomy_exports: annual exports by commodity (HS chapter), in thousands of tālā, 2002-2025\n\n\nWhich variables could link these tables together?"
+    "text": "Joining relational data (*_join)\n\nThree data sets from the Samoa Bureau of Statistics, downloaded from the Pacific Data Hub:\n\n\n\n\nCode\neconomy_wages &lt;- read_csv(\"data/SBS-employment-industry-index.csv\") |&gt;\n  select(freq = FREQ, industry = INDUSTRY,\n         period = TIME_PERIOD, wage_index = OBS_VALUE)\neconomy_jobs &lt;- read_csv(\"data/SBS-employment-industry-n.csv\") |&gt;\n  select(freq = FREQ, industry = INDUSTRY,\n         period = TIME_PERIOD, employed = OBS_VALUE)\neconomy_exports &lt;- read_csv(\"data/SBS-exports.csv\") |&gt;\n  filter(FREQ == \"A\", TRANSFORMATION == \"N\") |&gt;\n  select(commodity = COMMODITY, year = TIME_PERIOD,\n         value = OBS_VALUE)\n\n\n\n\neconomy_wages: wage index (2013 = 100) by industry, quarterly from 2018 and annual from 2019\neconomy_jobs: number of people in employment by industry, same periods\neconomy_exports: annual exports by commodity (HS chapter), in thousands of tālā, 2002-2025\n\n\nWhich variables could link these tables together?"
   },
   {
     "objectID": "day1.html#keys-what-identifies-a-row",
@@ -1033,7 +1033,7 @@
     "href": "day1.html#a-lookup-table-adding-industry-names",
     "title": "R for Teaching",
     "section": "A lookup table: adding industry names",
-    "text": "A lookup table: adding industry names\nThe SBS codes are hard to read, so make a small table of names:\n\n\n\n\nCode\nindustry_names &lt;- tribble(\n  ~industry, ~industry_name,\n  \"_T\",      \"All industries\",\n  \"A01\",     \"Crop and animal production\",\n  \"A03\",     \"Fishing and aquaculture\",\n  \"C10\",     \"Manufacture of food products\",\n  \"D35\",     \"Electricity and gas supply\",\n  \"E36\",     \"Water supply\",\n  \"F\",       \"Construction\",\n  \"G\",       \"Wholesale and retail trade\",\n  \"H49TH53\", \"Transport and storage\",\n  \"I55\",     \"Accommodation\",\n  \"I56\",     \"Food and beverage services\",\n  \"J61\",     \"Telecommunications\",\n  \"K64TK66\", \"Financial and insurance services\",\n  \"O\",       \"Public administration\",\n  \"P\",       \"Education\",\n  \"Q\",       \"Health and social work\")\n\n\n\nWhich codes are missing from the lookup table? anti_join() keeps the rows of economy_jobs with no match:\n\n\nCode\neconomy_jobs |&gt;\n  anti_join(industry_names, by = join_by(industry)) |&gt;\n  distinct(industry)\n\n\n# A tibble: 4 × 1\n  industry   \n  &lt;chr&gt;      \n1 CXC10      \n2 RTUXS95TS96\n3 S95TS96    \n4 MTN        \n\n\nWhere would you find what these codes mean? Hint: download the data from the Pacific Data Hub with labels."
+    "text": "A lookup table: adding industry names\nThe SBS codes are hard to read, so make a small table of names with tribble():\n\nindustry_names &lt;- tribble(\n  ~industry, ~industry_name,\n  \"_T\",      \"All industries\",\n  \"A01\",     \"Crop and animal production\",\n  \"A03\",     \"Fishing and aquaculture\",\n  \"C10\",     \"Manufacture of food products\",\n  \"D35\",     \"Electricity and gas supply\",\n  \"E36\",     \"Water supply\",\n  \"F\",       \"Construction\",\n  \"G\",       \"Wholesale and retail trade\",\n  \"H49TH53\", \"Transport and storage\",\n  \"I55\",     \"Accommodation\",\n  \"I56\",     \"Food and beverage services\",\n  \"J61\",     \"Telecommunications\",\n  \"K64TK66\", \"Financial and insurance services\",\n  \"O\",       \"Public administration\",\n  \"P\",       \"Education\",\n  \"Q\",       \"Health and social work\")"
   },
   {
     "objectID": "day1.html#which-join-inner_join-keeps-only-matches",
@@ -1047,14 +1047,14 @@
     "href": "day1.html#which-join-tables-that-cover-different-years",
     "title": "R for Teaching",
     "section": "Which join? Tables that cover different years",
-    "text": "Which join? Tables that cover different years\nTotal exports go back to 2002, but employment only starts in 2019:\n\n\n\n\nCode\neconomy_exports_total &lt;- economy_exports |&gt;\n  filter(commodity == \"_T\") |&gt;\n  select(year, exports = value)\neconomy_jobs_total &lt;- economy_jobs |&gt;\n  filter(freq == \"A\", industry == \"_T\") |&gt;\n  select(year = period, employed)\n\n\n\n\nCode\neconomy_exports_total |&gt;\n  inner_join(economy_jobs_total, by = join_by(year))\n\n\n# A tibble: 7 × 3\n  year  exports employed\n  &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;\n1 2019  130098.   24471.\n2 2020   99338.   24370.\n3 2021   73774.   24280.\n4 2022  112230.   24201.\n5 2023  116401.   25496.\n6 2024  114998.   26197.\n7 2025   71759.   27154.\n\n\n\n\n\nCode\neconomy_exports_total |&gt;\n  left_join(economy_jobs_total, by = join_by(year))\n\n\n# A tibble: 24 × 3\n   year  exports employed\n   &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;\n 1 2002  240129.       NA\n 2 2003  260280.       NA\n 3 2004  237168.       NA\n 4 2005  236330.       NA\n 5 2006  181067.       NA\n 6 2007  253835.       NA\n 7 2008  189514.       NA\n 8 2009  123694.       NA\n 9 2010  151350.       NA\n10 2011  125675.       NA\n# ℹ 14 more rows"
+    "text": "Which join? Tables that cover different years\nTotal exports go back to 2002, but employment only starts in 2019:\n\n\nCode\neconomy_exports_total &lt;- economy_exports |&gt;\n  filter(commodity == \"_T\") |&gt;\n  select(year, exports = value)\neconomy_jobs_total &lt;- economy_jobs |&gt;\n  filter(freq == \"A\", industry == \"_T\") |&gt;\n  select(year = period, employed)\n\n\ninner_join() keeps only the years in both tables:\n\n\nCode\neconomy_exports_total |&gt;\n  inner_join(economy_jobs_total, by = join_by(year))\n\n\n# A tibble: 7 × 3\n  year  exports employed\n  &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;\n1 2019  130098.   24471.\n2 2020   99338.   24370.\n3 2021   73774.   24280.\n4 2022  112230.   24201.\n5 2023  116401.   25496.\n6 2024  114998.   26197.\n7 2025   71759.   27154."
   },
   {
     "objectID": "day1.html#the-four-joins",
     "href": "day1.html#the-four-joins",
     "title": "R for Teaching",
     "section": "The four joins",
-    "text": "The four joins\n\n\n\n\n\nJoin\nKeeps\n\n\n\n\ninner_join(x, y)\nrows with a match in both\n\n\nleft_join(x, y)\nall rows of x\n\n\nright_join(x, y)\nall rows of y\n\n\nfull_join(x, y)\nall rows of both\n\n\n\n\n\n\nFiltering join\nKeeps\n\n\n\n\nsemi_join(x, y)\nrows of x with a match\n\n\nanti_join(x, y)\nrows of x without a match\n\n\n\n\nHow many rows does each give for economy_exports_total and economy_jobs_total?\n\n\nCode\nnrow(inner_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 7\n\n\nCode\nnrow(left_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 24\n\n\nCode\nnrow(right_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 7\n\n\nCode\nnrow(full_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 24"
+    "text": "The four joins\n\n\nMutating joins add columns from y to x:\n\n\n\nJoin\nKeeps\n\n\n\n\ninner_join(x, y)\nrows with a match in both\n\n\nleft_join(x, y)\nall rows of x\n\n\nright_join(x, y)\nall rows of y\n\n\nfull_join(x, y)\nall rows of both\n\n\n\n\nFiltering joins keep or drop rows of x, and add no columns:\n\n\n\nJoin\nKeeps\n\n\n\n\nsemi_join(x, y)\nrows of x with a match\n\n\nanti_join(x, y)\nrows of x without a match"
   },
   {
     "objectID": "day1.html#putting-it-together-samoas-top-exports",
@@ -1075,14 +1075,14 @@
     "href": "day1.html#managing-categorical-variables-forcats-tables",
     "title": "R for Teaching",
     "section": "Managing categorical variables (forcats): tables",
-    "text": "Managing categorical variables (forcats): tables\nFor a table, set the order of the factor, then arrange() by it:\n\n\n\n\nCode\ndisease_10yr &lt;- disease_clean |&gt;\n  filter(measure == \"Incidence\", year &gt;= 2014) |&gt;\n  group_by(country, disease) |&gt;\n  summarise(mean_rate = mean(val), .groups = \"drop\") |&gt;\n  pivot_wider(names_from = disease,\n              values_from = mean_rate)\n\n# Highest dengue rate first\ndisease_10yr |&gt;\n  mutate(country = fct_reorder(country, Dengue,\n                               .desc = TRUE)) |&gt;\n  arrange(country)\n\n\n# A tibble: 5 × 4\n  country      Dengue Typhoid   Zika\n  &lt;fct&gt;         &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1 Fiji         308.    35.7   2.41  \n2 Tonga        146.    35.6   1.06  \n3 Samoa         29.7   13.3   0     \n4 Australia     16.1    0.132 0     \n5 Cook Islands   1.80  20.5   0.0955\n\n\n\n\n\nCode\n# Put Samoa first, keep the rest alphabetical\ndisease_10yr |&gt;\n  mutate(country = fct_relevel(country, \"Samoa\")) |&gt;\n  arrange(country)\n\n\n# A tibble: 5 × 4\n  country      Dengue Typhoid   Zika\n  &lt;fct&gt;         &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1 Samoa         29.7   13.3   0     \n2 Australia     16.1    0.132 0     \n3 Cook Islands   1.80  20.5   0.0955\n4 Fiji         308.    35.7   2.41  \n5 Tonga        146.    35.6   1.06  \n\n\n\n\nCode\n# The order is stored in the levels\ndisease_10yr |&gt;\n  mutate(country = fct_relevel(country, \"Samoa\")) |&gt;\n  pull(country) |&gt;\n  levels()\n\n\n[1] \"Samoa\"        \"Australia\"    \"Cook Islands\"\n[4] \"Fiji\"         \"Tonga\""
+    "text": "Managing categorical variables (forcats): tables\nFor a table, set the order of the factor, then arrange() by it. Highest dengue rate first:\n\n\nCode\ndisease_10yr &lt;- disease_clean |&gt;\n  filter(measure == \"Incidence\", year &gt;= 2014) |&gt;\n  group_by(country, disease) |&gt;\n  summarise(mean_rate = mean(val), .groups = \"drop\") |&gt;\n  pivot_wider(names_from = disease,\n              values_from = mean_rate)\n\ndisease_10yr |&gt;\n  mutate(country = fct_reorder(country, Dengue,\n                               .desc = TRUE)) |&gt;\n  arrange(country)\n\n\n# A tibble: 5 × 4\n  country      Dengue Typhoid   Zika\n  &lt;fct&gt;         &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1 Fiji         308.    35.7   2.41  \n2 Tonga        146.    35.6   1.06  \n3 Samoa         29.7   13.3   0     \n4 Australia     16.1    0.132 0     \n5 Cook Islands   1.80  20.5   0.0955"
   },
   {
     "objectID": "day1.html#handling-missing-values-naniar",
     "href": "day1.html#handling-missing-values-naniar",
     "title": "R for Teaching",
     "section": "Handling missing values (naniar)",
-    "text": "Handling missing values (naniar)\nCrop yields for 15 Pacific countries, from the SPC Pacific Data Hub. First, get an overview of what is missing:\n\n\n\nCode\ncrop_yield_raw &lt;- read_csv(\"data/spc-climate-change.csv\")\nvis_miss(crop_yield_raw) +\n  theme(plot.margin = margin(r = 50))\n\n\n\n\n\n\n\n\n\n\nWhich columns are completely empty? Why might a data provider include them?"
+    "text": "Handling missing values (naniar)\n\nCrop yields for 15 Pacific countries, from the SPC Pacific Data Hub. First, get an overview of what is missing:\n\n\n\n\nCode\ncrop_yield_raw &lt;- read_csv(\"data/spc-climate-change.csv\")\nvis_miss(crop_yield_raw) +\n  theme(plot.margin = margin(r = 50), \n        axis.text.x = element_text(angle = 90))\n\n\n\n\n\n\n\n\n\n\n Which columns are completely empty? Why might a data provider include them?"
   },
   {
     "objectID": "day1.html#remove-what-is-empty-and-count-what-is-missing",
@@ -1096,7 +1096,7 @@
     "href": "day1.html#implicit-missing-values-complete",
     "title": "R for Teaching",
     "section": "Implicit missing values: complete()",
-    "text": "Implicit missing values: complete()\nA year with no row is an implicit missing value. complete() adds a row for every combination of country and year, so they become explicit NAs:\n\n\n\n\nCode\ncrop_yield_full &lt;- crop_yield |&gt;\n  complete(country, year)\nnrow(crop_yield)\n\n\n[1] 900\n\n\nCode\nnrow(crop_yield_full)\n\n\n[1] 960\n\n\nCode\nmiss_var_summary(crop_yield_full)\n\n\n# A tibble: 3 × 3\n  variable n_miss pct_miss\n  &lt;chr&gt;     &lt;int&gt;    &lt;num&gt;\n1 yield        60     6.25\n2 country       0     0   \n3 year          0     0   \n\n\n\n\n\nCode\ngg_miss_fct(crop_yield_full, fct = country)"
+    "text": "Implicit missing values: complete()\nA year with no row is an implicit missing value. complete() adds a row for every combination of country and year, so they become explicit NAs:\n\n\nCode\ncrop_yield_full &lt;- crop_yield |&gt;\n  complete(country, year)\nnrow(crop_yield)\n\n\n[1] 900\n\n\nCode\nnrow(crop_yield_full)\n\n\n[1] 960\n\n\nCode\nmiss_var_summary(crop_yield_full)\n\n\n# A tibble: 3 × 3\n  variable n_miss pct_miss\n  &lt;chr&gt;     &lt;int&gt;    &lt;num&gt;\n1 yield        60     6.25\n2 country       0     0   \n3 year          0     0"
   },
   {
     "objectID": "day1.html#missing-values-in-a-plot",
@@ -1124,7 +1124,7 @@
     "href": "day1.html#plotting-over-time",
     "title": "R for Teaching",
     "section": "Plotting over time",
-    "text": "Plotting over time\nWith a real date, ggplot() spaces the time points correctly and scale_x_date() controls the labels:\n\n\nCode\neconomy_jobs_q |&gt;\n  filter(industry == \"_T\") |&gt;\n  ggplot(aes(x = date, y = employed)) +\n  geom_line() +\n  geom_point() +\n  scale_x_date(date_breaks = \"1 year\", date_labels = \"%Y\") +\n  labs(x = NULL, y = \"People employed\",\n       title = \"Employment in Samoa, by quarter\")"
+    "text": "Plotting over time\nWith a real date, ggplot() spaces the time points correctly and scale_x_date() controls the labels:\n\nLinesSmooth\n\n\n\n\nCode\neconomy_jobs_q |&gt;\n  filter(industry == \"_T\") |&gt;\n  ggplot(aes(x = date, y = employed)) +\n  geom_line() +\n  geom_point() +\n  scale_x_date(date_breaks = \"1 year\", date_labels = \"%Y\") +\n  scale_y_continuous(labels = scales::label_number(scale = 1/1000)) +\n  labs(x = NULL, y = \"People employed ('000)\",\n       title = \"Employment in Samoa, by quarter\")\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\neconomy_jobs_q |&gt;\n  filter(industry == \"_T\") |&gt;\n  ggplot(aes(x = date, y = employed)) +\n  geom_point() +\n  geom_smooth(method = \"loess\", formula = y ~ x, se = FALSE) +\n  scale_x_date(date_breaks = \"1 year\", date_labels = \"%Y\") +\n  scale_y_continuous(labels = scales::label_number(scale = 1/1000)) +\n  labs(x = NULL, y = \"People employed ('000)\",\n       title = \"Employment in Samoa, by quarter, with a loess smooth\")"
   },
   {
     "objectID": "day1.html#from-quarters-to-years",
@@ -1138,21 +1138,21 @@
     "href": "day1.html#date-arithmetic-change-from-a-year-earlier",
     "title": "R for Teaching",
     "section": "Date arithmetic: change from a year earlier",
-    "text": "Date arithmetic: change from a year earlier\nAdd years(1) to each date, and join the table to itself, to compare each quarter with the same quarter a year before:\n\n\n\n\nCode\neconomy_wages_q &lt;- economy_wages |&gt;\n  filter(freq == \"Q\") |&gt;\n  mutate(date = yq(period))\n\neconomy_wages_change &lt;- economy_wages_q |&gt;\n  left_join(\n    economy_wages_q |&gt;\n      transmute(industry,\n                date = date + years(1),\n                last_year = wage_index),\n    by = join_by(industry, date)) |&gt;\n  mutate(change =\n           100 * (wage_index / last_year - 1))\n\n\n\n\n\nCode\neconomy_wages_change |&gt;\n  filter(industry %in% c(\"_T\", \"O\", \"G\", \"I55\"),\n         !is.na(change)) |&gt;\n  mutate(industry = case_when(\n    industry == \"_T\" ~ \"All industries\",\n    industry == \"O\" ~ \"Public administration\",\n    industry == \"G\" ~ \"Wholesale and retail\",\n    industry == \"I55\" ~ \"Accommodation\")) |&gt;\n  ggplot(aes(x = date, y = change)) +\n  geom_hline(yintercept = 0, colour = \"grey60\") +\n  geom_line() +\n  facet_wrap(~industry, nrow = 2) +\n  labs(x = NULL, y = \"% change from a year earlier\",\n       title = \"Wage index\")"
+    "text": "Date arithmetic: change from a year earlier\nAdd years(1) to each date, and join the table to itself, to compare each quarter with the same quarter a year before:\n\n\nCode\neconomy_wages_q &lt;- economy_wages |&gt;\n  filter(freq == \"Q\") |&gt;\n  mutate(date = yq(period))\n\neconomy_wages_change &lt;- economy_wages_q |&gt;\n  left_join(\n    economy_wages_q |&gt;\n      transmute(industry,\n                date = date + years(1),\n                last_year = wage_index),\n    by = join_by(industry, date)) |&gt;\n  mutate(change = 100 * (wage_index / last_year - 1))\n\neconomy_wages_change |&gt;\n  filter(industry == \"_T\") |&gt;\n  select(period, wage_index, last_year, change) |&gt;\n  slice(3:7)\n\n\n# A tibble: 5 × 4\n  period  wage_index last_year change\n  &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n1 2018-Q4       117.       NA  NA    \n2 2019-Q1       116.       NA  NA    \n3 2019-Q2       117.      115.  1.39 \n4 2019-Q3       116.      114.  1.59 \n5 2019-Q4       118.      117.  0.984"
   },
   {
     "objectID": "day1.html#time-zones-the-day-samoa-skipped",
     "href": "day1.html#time-zones-the-day-samoa-skipped",
     "title": "R for Teaching",
     "section": "Time zones: the day Samoa skipped",
-    "text": "Time zones: the day Samoa skipped\nAt the end of 29 December 2011, Samoa moved to the other side of the international date line. 30 December 2011 never happened in Samoa.\n\n\nAdding clock hours (a period) lands on times that never existed:\n\n\nCode\nstart &lt;- ymd_hm(\"2011-12-29 22:00\",\n                tz = \"Pacific/Apia\")\nstart + hours(0:3)\n\n\n[1] \"2011-12-29 22:00:00 -10\" \"2011-12-29 23:00:00 -10\"\n[3] NA                        NA                       \n\n\n\nAdding elapsed hours (a duration) jumps to the 31st:\n\n\nCode\nstart + dhours(0:3)\n\n\n[1] \"2011-12-29 22:00:00 -10\" \"2011-12-29 23:00:00 -10\"\n[3] \"2011-12-31 00:00:00 +14\" \"2011-12-31 01:00:00 +14\"\n\n\n\nWhat does the change in the UTC offset, from -10 to +14, tell you? What happens to ymd(\"2011-12-30\", tz = \"Pacific/Apia\")?"
+    "text": "Time zones: the day Samoa skipped\n\nAt the end of 29 December 2011, Samoa moved to the other side of the international date line. 30 December 2011 never happened in Samoa.\n\n\nAdding clock hours (a period) lands on times that never existed:\n\n\nCode\nstart &lt;- ymd_hm(\"2011-12-29 22:00\",\n                tz = \"Pacific/Apia\")\nstart + hours(0:3)\n\n\n[1] \"2011-12-29 22:00:00 -10\" \"2011-12-29 23:00:00 -10\"\n[3] NA                        NA                       \n\n\n\nAdding elapsed hours (a duration) jumps to the 31st:\n\n\nCode\nstart + dhours(0:3)\n\n\n[1] \"2011-12-29 22:00:00 -10\" \"2011-12-29 23:00:00 -10\"\n[3] \"2011-12-31 00:00:00 +14\" \"2011-12-31 01:00:00 +14\"\n\n\n\nWhat does the change in the UTC offset, from -10 to +14, tell you? What happens to ymd(\"2011-12-30\", tz = \"Pacific/Apia\")?"
   },
   {
     "objectID": "day1.html#mixed-frequencies-mixtime",
     "href": "day1.html#mixed-frequencies-mixtime",
     "title": "R for Teaching",
     "section": "Mixed frequencies: mixtime",
-    "text": "Mixed frequencies: mixtime\nmixtime can hold annual and quarterly time points in the same column. Parse each frequency with its own helper, then combine the rows:\n\n\n\n\nCode\neconomy_jobs_annual &lt;- economy_jobs |&gt;\n  filter(freq == \"A\") |&gt;\n  mutate(time = mixtime::year(\n    make_date(as.integer(period))))\neconomy_jobs_quarterly &lt;- economy_jobs |&gt;\n  filter(freq == \"Q\") |&gt;\n  mutate(time = mixtime::yearquarter(yq(period)))\n\neconomy_jobs_mt &lt;- bind_rows(economy_jobs_annual, economy_jobs_quarterly)\neconomy_jobs_mt |&gt;\n  filter(industry == \"_T\") |&gt;\n  select(freq, period, time) |&gt;\n  slice(c(1:3, 8:10))\n\n\n# A tibble: 6 × 3\n  freq  period  time     \n  &lt;chr&gt; &lt;chr&gt;   &lt;mixtime&gt;\n1 A     2019    2019     \n2 A     2020    2020     \n3 A     2021    2021     \n4 Q     2018-Q2 2018 Q2  \n5 Q     2018-Q3 2018 Q3  \n6 Q     2018-Q4 2018 Q4  \n\n\n\n\ntime is one column, but each value keeps its own granularity: 2019 is a year, 2019 Q1 is a quarter\nNothing is lost by converting the year to a single date, such as 1 January\n\n\nTeaching tip: mixtime and lubridate both have functions called year(), years() and hours(). Writing mixtime::year() says which one you mean. What happens if you load both packages with library()?"
+    "text": "Mixed frequencies: mixtime\nmixtime can hold annual and quarterly time points in the same column. Parse each frequency with its own helper, then combine the rows:\n\n\nCode\neconomy_jobs_annual &lt;- economy_jobs |&gt;\n  filter(freq == \"A\") |&gt;\n  mutate(time = mixtime::year(\n    make_date(as.integer(period))))\neconomy_jobs_quarterly &lt;- economy_jobs |&gt;\n  filter(freq == \"Q\") |&gt;\n  mutate(time = mixtime::yearquarter(yq(period)))\n\neconomy_jobs_mt &lt;- bind_rows(economy_jobs_annual, economy_jobs_quarterly)\neconomy_jobs_mt |&gt;\n  filter(industry == \"_T\") |&gt;\n  select(freq, period, time) |&gt;\n  slice(c(1:3, 8:10))\n\n\n# A tibble: 6 × 3\n  freq  period  time     \n  &lt;chr&gt; &lt;chr&gt;   &lt;mixtime&gt;\n1 A     2019    2019     \n2 A     2020    2020     \n3 A     2021    2021     \n4 Q     2018-Q2 2018 Q2  \n5 Q     2018-Q3 2018 Q3  \n6 Q     2018-Q4 2018 Q4"
   },
   {
     "objectID": "day1.html#session-3-exercises",
@@ -1250,7 +1250,7 @@
     "href": "day1.html#resources",
     "title": "R for Teaching",
     "section": "Resources",
-    "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+    "text": "Resources\n\n\n\nLearning and teaching R\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\nData sources\n\ndisease: IHME Global Burden of Disease results\neconomy: Samoa Bureau of Statistics\ncrop_yield: Pacific Data Hub\ninat: GBIF, iNaturalist\nrugby: Wikipedia, Samoa national rugby union team\nAll the files: workshop data/ folder\n\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
   },
   {
     "objectID": "day2.html#got-a-question-or-a-comment",
@@ -1713,5 +1713,145 @@
     "title": "R for Teaching",
     "section": "Resources",
     "text": "Resources\n\n\nR for Data Science (2e)\nPosit cheatsheets\nQuarto\n\n\n\n This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "day1.html#which-codes-are-missing-anti_join",
+    "href": "day1.html#which-codes-are-missing-anti_join",
+    "title": "R for Teaching",
+    "section": "Which codes are missing? anti_join()",
+    "text": "Which codes are missing? anti_join()\nanti_join() keeps the rows of economy_jobs that have no match in the lookup table:\n\n\nCode\neconomy_jobs |&gt;\n  anti_join(industry_names, by = join_by(industry)) |&gt;\n  distinct(industry)\n\n\n# A tibble: 4 × 1\n  industry   \n  &lt;chr&gt;      \n1 CXC10      \n2 RTUXS95TS96\n3 S95TS96    \n4 MTN        \n\n\nWhere would you find what these codes mean? Hint: download the data from the Pacific Data Hub with labels."
+  },
+  {
+    "objectID": "day1.html#which-join-left_join-keeps-every-year-of-exports",
+    "href": "day1.html#which-join-left_join-keeps-every-year-of-exports",
+    "title": "R for Teaching",
+    "section": "Which join? left_join() keeps every year of exports",
+    "text": "Which join? left_join() keeps every year of exports\nleft_join() keeps all the years of economy_exports_total, and fills in NA where there is no employment figure:\n\n\nCode\neconomy_exports_total |&gt;\n  left_join(economy_jobs_total, by = join_by(year))\n\n\n# A tibble: 24 × 3\n   year  exports employed\n   &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;\n 1 2002  240129.       NA\n 2 2003  260280.       NA\n 3 2004  237168.       NA\n 4 2005  236330.       NA\n 5 2006  181067.       NA\n 6 2007  253835.       NA\n 7 2008  189514.       NA\n 8 2009  123694.       NA\n 9 2010  151350.       NA\n10 2011  125675.       NA\n# ℹ 14 more rows\n\n\nWhich join would you use to plot exports for every year? And to compare exports with employment?"
+  },
+  {
+    "objectID": "day1.html#how-many-rows-does-each-join-give",
+    "href": "day1.html#how-many-rows-does-each-join-give",
+    "title": "R for Teaching",
+    "section": "How many rows does each join give?",
+    "text": "How many rows does each join give?\nFor economy_exports_total (24 years) and economy_jobs_total (7 years):\n\n\nCode\nnrow(inner_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 7\n\n\nCode\nnrow(left_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 24\n\n\nCode\nnrow(right_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 7\n\n\nCode\nnrow(full_join(economy_exports_total, economy_jobs_total, by = join_by(year)))\n\n\n[1] 24\n\n\nAsk students to predict each number before running the code."
+  },
+  {
+    "objectID": "day1.html#managing-categorical-variables-forcats-moving-one-level",
+    "href": "day1.html#managing-categorical-variables-forcats-moving-one-level",
+    "title": "R for Teaching",
+    "section": "Managing categorical variables (forcats): moving one level",
+    "text": "Managing categorical variables (forcats): moving one level\nfct_relevel() moves the levels you name to the front, and keeps the rest in their order:\n\n\n\n\nCode\n# Put Samoa first\ndisease_10yr |&gt;\n  mutate(country = fct_relevel(country, \"Samoa\")) |&gt;\n  arrange(country)\n\n\n# A tibble: 5 × 4\n  country      Dengue Typhoid   Zika\n  &lt;fct&gt;         &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1 Samoa         29.7   13.3   0     \n2 Australia     16.1    0.132 0     \n3 Cook Islands   1.80  20.5   0.0955\n4 Fiji         308.    35.7   2.41  \n5 Tonga        146.    35.6   1.06  \n\n\n\n\n\nCode\n# The order is stored in the levels\ndisease_10yr |&gt;\n  mutate(country = fct_relevel(country, \"Samoa\")) |&gt;\n  pull(country) |&gt;\n  levels()\n\n\n[1] \"Samoa\"        \"Australia\"    \"Cook Islands\"\n[4] \"Fiji\"         \"Tonga\""
+  },
+  {
+    "objectID": "day1.html#where-are-the-missing-values",
+    "href": "day1.html#where-are-the-missing-values",
+    "title": "R for Teaching",
+    "section": "Where are the missing values?",
+    "text": "Where are the missing values?\ngg_miss_fct() shows the percentage missing in each variable, for each country:\n\n\nCode\ngg_miss_fct(crop_yield_full, fct = country)"
+  },
+  {
+    "objectID": "day1.html#plotting-the-change-from-a-year-earlier",
+    "href": "day1.html#plotting-the-change-from-a-year-earlier",
+    "title": "R for Teaching",
+    "section": "Plotting the change from a year earlier",
+    "text": "Plotting the change from a year earlier\n\n\nCode\neconomy_wages_change |&gt;\n  filter(industry %in% c(\"_T\", \"O\", \"G\", \"I55\"),\n         !is.na(change)) |&gt;\n  mutate(industry = case_when(\n    industry == \"_T\" ~ \"All industries\",\n    industry == \"O\" ~ \"Public administration\",\n    industry == \"G\" ~ \"Wholesale and retail\",\n    industry == \"I55\" ~ \"Accommodation\")) |&gt;\n  ggplot(aes(x = date, y = change)) +\n  geom_hline(yintercept = 0, colour = \"grey60\") +\n  geom_line() +\n  facet_wrap(~industry, nrow = 1) +\n  labs(x = NULL, y = \"% change from a year earlier\",\n       title = \"Wage index\")\n\n\n\nPublic administration’s wage index more than doubled in 2025. What might explain that? How would you check?"
+  },
+  {
+    "objectID": "day1.html#why-keep-mixed-frequencies-together",
+    "href": "day1.html#why-keep-mixed-frequencies-together",
+    "title": "R for Teaching",
+    "section": "Why keep mixed frequencies together?",
+    "text": "Why keep mixed frequencies together?\n\ntime is one column, but each value keeps its own granularity: 2019 is a year, 2019 Q1 is a quarter\nNothing is lost by converting the year to a single date, such as 1 January\nData that change frequency over time (say, annual until 2018, then quarterly) can stay in one table\n\n\nTeaching tip: mixtime and lubridate both have functions called year(), years() and hours(). Writing mixtime::year() says which one you mean. What happens if you load both packages with library()?"
+  },
+  {
+    "objectID": "day1.html#reading-several-files-at-once",
+    "href": "day1.html#reading-several-files-at-once",
+    "title": "R for Teaching",
+    "section": "Reading several files at once",
+    "text": "Reading several files at once\nFiles with the same columns can be read in one go. id records which file each row came from:\n\n\nCode\neconomy_emp &lt;- read_csv(\n  c(\"data/SBS-employment-industry-n.csv\",\n    \"data/SBS-employment-industry-index.csv\"),\n  id = \"file\")\neconomy_emp |&gt; count(file, INDICATOR)\n\n\n# A tibble: 2 × 3\n  file                                   INDICATOR     n\n  &lt;chr&gt;                                  &lt;chr&gt;     &lt;int&gt;\n1 data/SBS-employment-industry-index.csv WAGIDX      780\n2 data/SBS-employment-industry-n.csv     REGEMP      780"
+  },
+  {
+    "objectID": "day1.html#reading-compressed-files",
+    "href": "day1.html#reading-compressed-files",
+    "title": "R for Teaching",
+    "section": "Reading compressed files",
+    "text": "Reading compressed files\nCompressed files are read directly. The IHME download is a .zip file holding the CSV and a citation, and read_csv() picks the CSV:\n\n\nCode\ndisease_zip &lt;- read_csv(\n  \"data/extra/IHME-GBD_2023_DATA-9d3cf922-1.zip\")\n\n\nMultiple files in zip: reading 'IHME-GBD_2023_DATA-9d3cf922-1.csv'\nRows: 6120 Columns: 18\n── Column specification ────────────────────────────────────\nDelimiter: \",\"\nchr  (7): population_group_name, measure_name, location_...\ndbl (11): population_group_id, measure_id, location_id, ...\n\nℹ Use `spec()` to retrieve the full column specification for this data.\nℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.\n\n\nCode\ndim(disease_zip)\n\n\n[1] 6120   18"
+  },
+  {
+    "objectID": "day1.html#tab-separated-values-read_tsv",
+    "href": "day1.html#tab-separated-values-read_tsv",
+    "title": "R for Teaching",
+    "section": "Tab-separated values: read_tsv()",
+    "text": "Tab-separated values: read_tsv()\nThe same as a CSV file, but with a tab between the values:\n\n\nCode\nrugby &lt;- read_csv(\"data/samoa-rugby.csv\")\ntsv_file &lt;- tempfile(fileext = \".tsv\")\nwrite_tsv(rugby, tsv_file)\nread_tsv(tsv_file) |&gt; head(3)\n\n\n# A tibble: 3 × 9\n  opponent    played   won  lost drawn win_pct `for`   aga\n  &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1 Argentina        5     3     2     0    60     121   101\n2 Australia        6     1     5     0    16.7    73   238\n3 Australia A      1     1     0     0   100      31    26\n# ℹ 1 more variable: diff &lt;dbl&gt;\n\n\nWhy is the column for shown with backticks?"
+  },
+  {
+    "objectID": "day1.html#fixed-width-read_fwf",
+    "href": "day1.html#fixed-width-read_fwf",
+    "title": "R for Teaching",
+    "section": "Fixed width: read_fwf()",
+    "text": "Fixed width: read_fwf()\nThere is no separator: each column takes a set number of characters, so you say how wide each one is:\n\n\nCode\nfixed &lt;- \"Samoa        Apia      1962\nTonga        Nuku'alofa1970\nFiji         Suva      1970\"\nread_fwf(I(fixed),\n         fwf_widths(c(13, 10, 4),\n                    c(\"country\", \"capital\",\n                      \"independence\")))\n\n\n# A tibble: 3 × 3\n  country capital    independence\n  &lt;chr&gt;   &lt;chr&gt;             &lt;dbl&gt;\n1 Samoa   Apia               1962\n2 Tonga   Nuku'alofa         1970\n3 Fiji    Suva               1970"
+  },
+  {
+    "objectID": "day1.html#excel-files-readxl",
+    "href": "day1.html#excel-files-readxl",
+    "title": "R for Teaching",
+    "section": "Excel files: readxl",
+    "text": "Excel files: readxl\nA workbook can have several sheets, so list them first, then read the one you want:\n\n\nCode\nxl &lt;- readxl::readxl_example(\"datasets.xlsx\")\nreadxl::excel_sheets(xl)\n\n\n[1] \"mtcars\"   \"chickwts\" \"quakes\"  \n\n\nCode\nreadxl::read_excel(xl, sheet = \"chickwts\", n_max = 3)\n\n\n# A tibble: 3 × 2\n  weight feed     \n   &lt;dbl&gt; &lt;chr&gt;    \n1    179 horsebean\n2    160 horsebean\n3    136 horsebean\n\n\nOther formats: haven (SPSS, Stata, SAS), jsonlite (JSON), arrow or nanoparquet (Parquet)."
+  },
+  {
+    "objectID": "day1.html#rs-own-format-.rds",
+    "href": "day1.html#rs-own-format-.rds",
+    "title": "R for Teaching",
+    "section": "R’s own format: .rds",
+    "text": "R’s own format: .rds\nAn .rds file keeps everything about an object, such as the order of factor levels. A CSV file only keeps text:\n\n\nCode\nrugby_f &lt;- rugby |&gt;\n  mutate(opponent = fct_reorder(opponent, win_pct))\ncsv_file &lt;- tempfile(fileext = \".csv\")\nrds_file &lt;- tempfile(fileext = \".rds\")\nwrite_csv(rugby_f, csv_file)\nwrite_rds(rugby_f, rds_file)\nclass(read_csv(csv_file)$opponent)\n\n\n[1] \"character\"\n\n\nCode\nclass(read_rds(rds_file)$opponent)\n\n\n[1] \"factor\""
+  },
+  {
+    "objectID": "day1.html#keep-passwords-out-of-your-code",
+    "href": "day1.html#keep-passwords-out-of-your-code",
+    "title": "R for Teaching",
+    "section": "Keep passwords out of your code",
+    "text": "Keep passwords out of your code\nMany APIs need an account. Never put passwords in your code: code gets shared, and files end up on GitHub.\n\nStore them in a .Renviron file, which you can open with usethis::edit_r_environ():\nGBIF_EMAIL=you@example.com\nGBIF_PWD=your-password\nRead them in your code with Sys.getenv(\"GBIF_PWD\"), as on the previous slide\nCheck that .Renviron is listed in .gitignore, so it is never committed\n\nWhat would you tell students who have already pushed a password to GitHub?"
+  },
+  {
+    "objectID": "day1.html#databases-with-dplyr-dbplyr",
+    "href": "day1.html#databases-with-dplyr-dbplyr",
+    "title": "R for Teaching",
+    "section": "Databases with dplyr: dbplyr",
+    "text": "Databases with dplyr: dbplyr\nThe same query, written with dplyr. dbplyr translates it to SQL, and collect() brings the result into R:\n\n\nCode\ninat_db &lt;- tbl(con, \"inat\")\ninat_db |&gt;\n  count(class, sort = TRUE) |&gt;\n  head(5) |&gt;\n  collect()\n\n\n# A tibble: 5 × 2\n  class             n\n  &lt;chr&gt;         &lt;dbl&gt;\n1 Teleostei       847\n2 Magnoliopsida   806\n3 Aves            621\n4 Insecta         280\n5 Liliopsida      248\n\n\nCode\nDBI::dbDisconnect(con)\n\n\nFish (Teleostei) are the most observed class. Why might that be in Samoa?"
+  },
+  {
+    "objectID": "day1.html#reading-the-disease-data",
+    "href": "day1.html#reading-the-disease-data",
+    "title": "R for Teaching",
+    "section": "Reading the disease data",
+    "text": "Reading the disease data\n\n\nCode\ndisease &lt;- read_csv(\"data/dengue-zika-typhoid.csv\")\nglimpse(disease)\n\n\nRows: 6,120\nColumns: 18\n$ population_group_id   &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…\n$ population_group_name &lt;chr&gt; \"All Population\", \"All Popul…\n$ measure_id            &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…\n$ measure_name          &lt;chr&gt; \"Deaths\", \"Deaths\", \"Deaths\"…\n$ location_id           &lt;dbl&gt; 22, 22, 22, 22, 22, 22, 22, …\n$ location_name         &lt;chr&gt; \"Fiji\", \"Fiji\", \"Fiji\", \"Fij…\n$ sex_id                &lt;dbl&gt; 1, 2, 1, 2, 1, 2, 1, 2, 1, 2…\n$ sex_name              &lt;chr&gt; \"Male\", \"Female\", \"Male\", \"F…\n$ age_id                &lt;dbl&gt; 37, 37, 158, 158, 37, 37, 15…\n$ age_name              &lt;chr&gt; \"20+ years\", \"20+ years\", \"&lt;…\n$ cause_id              &lt;dbl&gt; 958, 958, 958, 958, 935, 935…\n$ cause_name            &lt;chr&gt; \"Typhoid and paratyphoid\", \"…\n$ metric_id             &lt;dbl&gt; 3, 3, 3, 3, 3, 3, 3, 3, 3, 3…\n$ metric_name           &lt;chr&gt; \"Rate\", \"Rate\", \"Rate\", \"Rat…\n$ year                  &lt;dbl&gt; 1991, 1991, 1991, 1991, 1991…\n$ val                   &lt;dbl&gt; 0.82, 0.68, 2.25, 1.95, 0.00…\n$ upper                 &lt;dbl&gt; 1.57, 1.30, 4.35, 3.84, 0.00…\n$ lower                 &lt;dbl&gt; 0.354, 0.287, 0.971, 0.872, …\n\n\n18 columns - which contain repeated information?"
+  },
+  {
+    "objectID": "day1.html#whats-in-the-data-diseases-sexes-and-ages",
+    "href": "day1.html#whats-in-the-data-diseases-sexes-and-ages",
+    "title": "R for Teaching",
+    "section": "What’s in the data? Diseases, sexes and ages",
+    "text": "What’s in the data? Diseases, sexes and ages\n\n\n\n\nCode\ndisease |&gt; count(cause_name)\n\n\n# A tibble: 3 × 2\n  cause_name                  n\n  &lt;chr&gt;                   &lt;int&gt;\n1 Dengue                   2040\n2 Typhoid and paratyphoid  2040\n3 Zika virus               2040\n\n\n\n\n\nCode\ndisease |&gt; count(sex_name, age_name)\n\n\n# A tibble: 4 × 3\n  sex_name age_name      n\n  &lt;chr&gt;    &lt;chr&gt;     &lt;int&gt;\n1 Female   20+ years  1530\n2 Female   &lt;20 years  1530\n3 Male     20+ years  1530\n4 Male     &lt;20 years  1530\n\n\n\nEvery combination has the same count. What does that tell you?"
+  },
+  {
+    "objectID": "day1.html#is-the-disease-data-tidy",
+    "href": "day1.html#is-the-disease-data-tidy",
+    "title": "R for Teaching",
+    "section": "Is the disease data tidy?",
+    "text": "Is the disease data tidy?\nQuestions to ask about disease:\n\nWhat is one observation?  country × disease × measure × sex × age × year\nWhich columns add no additional information?  the _id columns repeat the names; population_group_name and metric_name take only one value\nAre val, lower and upper three variables, or one value with its uncertainty?\nIs measure_name a variable, or should deaths, incidence and prevalence each be a variable?"
+  },
+  {
+    "objectID": "day1.html#longer-still-the-estimate-and-its-interval",
+    "href": "day1.html#longer-still-the-estimate-and-its-interval",
+    "title": "R for Teaching",
+    "section": "Longer still: the estimate and its interval",
+    "text": "Longer still: the estimate and its interval\nval, lower and upper can also go into one column:\n\n\nCode\ndisease_tidy |&gt;\n  pivot_longer(\n    cols = c(val, lower, upper),\n    names_to = \"estimate\",\n    values_to = \"rate\")\n\n\n# A tibble: 18,360 × 8\n   measure country sex    age   disease  year estimate  rate\n   &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt;    &lt;dbl&gt;\n 1 Deaths  Fiji    Male   20+ … Typhoi…  1991 val      0.816\n 2 Deaths  Fiji    Male   20+ … Typhoi…  1991 lower    0.354\n 3 Deaths  Fiji    Male   20+ … Typhoi…  1991 upper    1.57 \n 4 Deaths  Fiji    Female 20+ … Typhoi…  1991 val      0.676\n 5 Deaths  Fiji    Female 20+ … Typhoi…  1991 lower    0.287\n 6 Deaths  Fiji    Female 20+ … Typhoi…  1991 upper    1.30 \n 7 Deaths  Fiji    Male   &lt;20 … Typhoi…  1991 val      2.25 \n 8 Deaths  Fiji    Male   &lt;20 … Typhoi…  1991 lower    0.971\n 9 Deaths  Fiji    Male   &lt;20 … Typhoi…  1991 upper    4.35 \n10 Deaths  Fiji    Female &lt;20 … Typhoi…  1991 val      1.95 \n# ℹ 18,350 more rows\n\n\nIs this version tidy? What would you lose for plotting?"
+  },
+  {
+    "objectID": "day1.html#selecting-columns-of-interest",
+    "href": "day1.html#selecting-columns-of-interest",
+    "title": "R for Teaching",
+    "section": "Selecting columns of interest",
+    "text": "Selecting columns of interest\nKeep the variables we need, and give them short names, using select():\n\n\nCode\ndisease_tidy &lt;- disease |&gt;\n  select(measure = measure_name, country = location_name,\n         sex = sex_name, age = age_name, disease = cause_name,\n         year, val, lower, upper)\ndisease_tidy\n\n\n# A tibble: 6,120 × 9\n   measure country     sex   age   disease  year   val lower\n   &lt;chr&gt;   &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n 1 Deaths  Fiji        Male  20+ … Typhoi…  1991 0.816 0.354\n 2 Deaths  Fiji        Fema… 20+ … Typhoi…  1991 0.676 0.287\n 3 Deaths  Fiji        Male  &lt;20 … Typhoi…  1991 2.25  0.971\n 4 Deaths  Fiji        Fema… &lt;20 … Typhoi…  1991 1.95  0.872\n 5 Deaths  Fiji        Male  20+ … Zika v…  1991 0     0    \n 6 Deaths  Fiji        Fema… 20+ … Zika v…  1991 0     0    \n 7 Deaths  Fiji        Male  &lt;20 … Zika v…  1991 0     0    \n 8 Deaths  Fiji        Fema… &lt;20 … Zika v…  1991 0     0    \n 9 Deaths  Cook Islan… Male  20+ … Typhoi…  1991 0.435 0.135\n10 Deaths  Cook Islan… Fema… 20+ … Typhoi…  1991 0.515 0.162\n# ℹ 6,110 more rows\n# ℹ 1 more variable: upper &lt;dbl&gt;"
   }
 ]

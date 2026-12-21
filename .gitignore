@@ -63,3 +63,5 @@ data/data-raw-scripts/ala-config.R
 
 # Junk files
 .DS_Store
+# Assessments: answer keys and quiz responses, keep private
+assessment/
