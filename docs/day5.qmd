@@ -1,12 +1,12 @@
 ---
 title: "R for Teaching"
 title-slide-attributes:
-  data-background-image: "images/bg.png"
+  data-background-image: "images/bg-hibiscus.png"
   data-background-size: 100%
   data-state: hide-slide-logo
 subtitle: "Day 5: Statistical thinking (intermediate)"
 author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
-institute: "Monash University, National University of Samoa and Pacific Community (SPC)"
+institute: "Econometrics and Business Statistics, Monash University <br> for National University of Samoa and supported by Pacific Community (SPC)"
 footer: "[R for Teaching Workshop - Day 5](https://numbats.github.io/workshop-teaching-with-R/)"
 format:
   revealjs:

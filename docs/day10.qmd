@@ -1,12 +1,12 @@
 ---
 title: "R for Teaching"
 title-slide-attributes:
-  data-background-image: "images/bg.png"
+  data-background-image: "images/bg-hibiscus.png"
   data-background-size: 100%
   data-state: hide-slide-logo
 subtitle: "Day 10: Putting it all together"
 author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
-institute: "Monash University, National University of Samoa and Pacific Community (SPC)"
+institute: "Econometrics and Business Statistics, Monash University <br> for National University of Samoa and supported by Pacific Community (SPC)"
 footer: "[R for Teaching Workshop - Day 10](https://numbats.github.io/workshop-teaching-with-R/)"
 format:
   revealjs:
@@ -59,6 +59,7 @@ source("chunk_options_and_themes.R")
 
 - Hands-on exercises
 - Teaching it: discussion
+- Staying connected: the R community
 - Daily assessment
 
 :::
@@ -126,6 +127,162 @@ Where do students get stuck? How would you explain it?
 - Which error messages will they see most often, and how would you explain them?
 - How would you adapt today's examples for your own class?
 
+## Staying connected {.transition-slide .center style="text-align: center;"}
+
+Learning R, and teaching it, doesn't stop when the workshop ends
+
+## Where to go next
+
+:::: columns
+::: column
+
+**Ask, share and learn**
+
+- Our own **Zulip** community for this workshop
+- **Posit Community**: a forum for questions, and **Posit Cloud**: RStudio in a browser
+- **R-Ladies Global**: meetups, mentoring and a speaker directory
+- **TidyTuesday**: a new data set to practise on every week
+
+:::
+::: column
+
+**Contribute**
+
+- The **R Contributors Zulip**: help to improve R itself
+- **Google Summer of Code**: paid, mentored open source projects
+- **useR! 2027**, 20-23 July in Santiago, Chile: the international R conference
+
+:::
+::::
+
+[Which of these would suit you? Which would suit your students?]{.monash-orange2}
+
+## Our own Zulip community
+
+A place to keep working together after the workshop:
+
+:::: columns
+::: column
+
+- ask and answer questions
+- share teaching materials, exercises and assessments
+- post new Pacific data sources
+- plan meetups and future workshops
+
+:::
+::: column
+
+Suggested channels:
+
+- `#general`
+- `#help`
+- `#teaching-materials`
+- `#pacific-data`
+- `#events`
+
+:::
+::::
+
+::: {.info}
+*Link to come.*
+:::
+
+## Posit Community and Posit Cloud
+
+[forum.posit.co](https://forum.posit.co) · [posit.cloud](https://posit.cloud)
+
+:::: columns
+::: column
+
+**Posit Community** is a large, friendly forum for questions about R, RStudio and Quarto:
+
+- search first: many questions have already been answered
+- ask with a small example that others can run (a "reprex")
+- beginners' questions are welcome
+
+:::
+::: column
+
+**Posit Cloud** runs RStudio in a web browser:
+
+- nothing to install, so students can start straight away
+- useful when students can't install R on their own computers
+- share a project with a whole class
+
+Also free from Posit: [cheatsheets](https://posit.co/resources/cheatsheets/), webinars and videos.
+
+:::
+::::
+
+## R-Ladies Global
+
+[rladies.org](https://rladies.org)
+
+- A worldwide organisation that promotes gender diversity in the R community
+- Local chapters run meetups, many of them online, so you can join from anywhere
+- A directory of speakers, mentoring, and resources for teaching
+- Open to anyone who wants to take part; R-Ladies events focus on women and gender minorities
+
+[Could there be an R-Ladies chapter in Samoa, or across the Pacific? What would it need?]{.monash-orange2}
+
+## TidyTuesday
+
+[github.com/rfordatascience/tidytuesday](https://github.com/rfordatascience/tidytuesday)
+
+- A new real data set every week, from many fields
+- People share their plots and code, with the tag **#TidyTuesday**
+- The `tidytuesdayR` package downloads each week's data
+- Run by the [Data Science Learning Community](https://dslc.io), which also hosts free online book clubs
+
+::: {.info}
+**Teaching tip:** use TidyTuesday as a weekly class exercise. Students get practice with new data, you get a steady supply of examples, and students build a public portfolio of their work.
+:::
+
+[Which recent TidyTuesday data set would work in your class?]{.monash-orange2}
+
+## The R Contributors Zulip
+
+[contributor.r-project.org](https://contributor.r-project.org)
+
+- A friendly place to learn how R itself is developed, and to help
+- Ways in that don't need deep programming: reporting and checking bugs, improving documentation, translating R's messages into other languages
+- Regular events for new contributors, many online
+
+[R's error messages can be translated. What would it take to translate them into Samoan?]{.monash-orange2}
+
+## Google Summer of Code
+
+[summerofcode.withgoogle.com](https://summerofcode.withgoogle.com)
+
+- Contributors are **paid** to work on an open source project for a few months, with a mentor
+- Open to students, and to anyone aged 18 or over who is new to open source
+- The R project takes part every year, with a list of project ideas: [github.com/rstats-gsoc](https://github.com/rstats-gsoc)
+- Organisations are announced early in the year, and applications close around April
+
+::: {.info}
+**Teaching tip:** GSoC is a good goal for a strong student: a real project, a mentor, and something to show employers. Staff can take part as mentors, too.
+:::
+
+## useR! 2027: Santiago, Chile
+
+[user2027.r-project.org](https://user2027.r-project.org/)
+
+useR! is the main international conference of the R community, held every year.
+
+- **useR! 2027**: **20-23 July 2027**, in **Santiago, Chile**
+- Talks, tutorials and posters on every use of R, teaching included
+- A chance to meet package authors, R-Ladies, and people teaching R around the world
+- Talks are usually recorded, so you can watch even if you can't go
+
+[Could you present what you've built during this workshop, such as teaching R with Pacific data?]{.monash-orange2}
+
+## Discussion: how will you keep going?
+
+- Which community will you join this week?
+- What would you post first on our Zulip?
+- How could your students take part in R-Ladies, apply for Google Summer of Code, or present at useR!?
+- Who will help look after our Zulip, so it stays active?
+
 ## Assessment {.information-slide .center style="text-align: center;"}
 
 ## Daily assessment
@@ -141,6 +298,12 @@ Where do students get stuck? How would you explain it?
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
 - [Quarto](https://quarto.org)
+- [Posit Community](https://forum.posit.co) and [Posit Cloud](https://posit.cloud)
+- [R-Ladies Global](https://rladies.org)
+- [TidyTuesday](https://github.com/rfordatascience/tidytuesday) and the [Data Science Learning Community](https://dslc.io)
+- [R Contributors](https://contributor.r-project.org)
+- [Google Summer of Code](https://summerofcode.withgoogle.com) and [R's GSoC projects](https://github.com/rstats-gsoc)
+- [useR! 2027](https://user2027.r-project.org/), Santiago, Chile, 20-23 July 2027
 
 :::
 

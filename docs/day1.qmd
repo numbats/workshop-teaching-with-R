@@ -182,6 +182,20 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 
 [We hope you have many questions!]{.monash-orange2}  🙋🏻👣
 
+## Break things, fix things
+
+<br>
+
+Over these days we will [break things]{.monash-orange2}, [fix things]{.monash-blue2}, and generally experiment with different approaches.
+
+<br>
+
+🛠️ Don't be afraid of error messages. An error is R telling you something useful, not a sign that you've failed: read it, try something, and ask.
+
+<br>
+
+[Everyone gets error messages, every day, including your instructors.]{.monash-blue2} 🙂
+
 ## Session 1 {.transition-slide .center style="text-align: center;"}
 
 ## The workshop data sets

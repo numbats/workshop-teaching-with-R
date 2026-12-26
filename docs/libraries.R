@@ -2,7 +2,7 @@
 # Load only the packages that the slides use; add to this list as new
 # content is written.
 
-# Used now (Days 1 and 3)
+# Used now (Days 1, 2 and 3)
 library("readr")     # read_csv()
 library("dplyr")     # select(), filter(), mutate(), summarise(), *_join(), tribble()
 library("tidyr")     # pivot_longer(), pivot_wider()
@@ -11,6 +11,13 @@ library("forcats")   # fct_reorder(), fct_relevel()
 library("gt")        # tables for presentation (Day 3)
 library("naniar")    # vis_miss(), miss_var_summary(), geom_miss_point()
 library("lubridate") # yq(), year(), quarter(), years(), time zones
+library("tsibble")   # as_tsibble(), yearquarter(), fill_gaps() (Day 2)
+library("purrr")     # map_int() and friends (Day 2)
+library("S7")        # new_class(), new_generic(), method() (Day 2)
+library("validate")  # validator(), confront(), violating() (Day 2)
+library("colorspace") # scale_*_continuous_sequential() and friends (Day 3)
+library("patchwork")  # arranging plots with + and / (Day 3)
+library("sf")         # maps: geom_sf(), st_shift_longitude() (Day 3)
 # Also needed, but called with pkg:: rather than loaded:
 #   scales (scales::label_number()), knitr (chunk options),
 #   readxl (readxl::read_excel()), DBI and duckdb (DBI::dbConnect(duckdb::duckdb())),
@@ -22,7 +29,6 @@ library("lubridate") # yq(), year(), quarter(), years(), time zones
 # library("stringr")
 # library("ggbeeswarm")
 # library("lvplot")
-# library("tsibble")
 # library("sf")
 # library("broom")
 # library("tidymodels")

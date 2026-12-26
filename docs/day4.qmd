@@ -1,12 +1,12 @@
 ---
 title: "R for Teaching"
 title-slide-attributes:
-  data-background-image: "images/bg.png"
+  data-background-image: "images/bg-hibiscus.png"
   data-background-size: 100%
   data-state: hide-slide-logo
 subtitle: "Day 4: Reproducible, sustainable practice 1 (introductory)"
 author: "Di Cook, Mitchell O'Hara-Wild and Jack Jewson"
-institute: "Monash University, National University of Samoa and Pacific Community (SPC)"
+institute: "Econometrics and Business Statistics, Monash University <br> for National University of Samoa and supported by Pacific Community (SPC)"
 footer: "[R for Teaching Workshop - Day 4](https://numbats.github.io/workshop-teaching-with-R/)"
 format:
   revealjs:
@@ -56,7 +56,7 @@ source("chunk_options_and_themes.R")
 
 - Project organisation and file structure conventions
 - Managing package versions (`renv`)
-- Basic version control (git init/commit)
+- Basic version control (commit, push and pull, with GitHub Desktop)
 
 **Session 3** [13:30 - 15:30]{.smaller}
 
@@ -76,77 +76,724 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 
 ## Session 1 {.transition-slide .center style="text-align: center;"}
 
-## Writing reproducible reports (`quarto`)
+## The toolbox
 
-::: {.info}
-*Content to come.*
-:::
+![](images/workflow/r_quarto_github_reproducible_workflow.svg){width="75%" fig-align="center" fig-alt="Diagram of the workflow. On your laptop, raw data files are analysed and plotted in R, then written up and rendered with Quarto into outputs such as a paper and slides. Work is committed and pushed to GitHub, and changes are pulled back. GitHub stores, shares and tracks everything, keeps a history so any change can be undone, and supports collaboration through issues and reviews."}
 
-```{r}
-#| label: writing-reproducible-reports
-# example code
+## One source, many outputs
+
+A Quarto file (`.qmd`) holds your **text**, your **code** and your **settings**. Render it to whatever you need:
+
+```text
+data/ --> scripts/ --> paper.qmd  --> paper.pdf, paper.html, paper.docx
+                       slides.qmd --> slides.html
 ```
 
-## Making slides that contain the code (`quarto`)
+Change the data or the analysis, render again, and every figure, number and table updates.
 
 ::: {.info}
-*Content to come.*
+**Teaching tip:** every slide deck in this workshop is a Quarto file, and the code on each slide made the output beside it. Students can download the `.qmd` and run it themselves.
 :::
 
-```{r}
-#| label: making-slides-that-contain
-# example code
+## Anatomy of a Quarto document
+
+:::: columns
+::: {.column width="60%"}
+
+````markdown
+---
+title: "Crop yield in Samoa"
+author: "Your Name"
+format: html
+bibliography: references.bib
+---
+
+## Results
+
+Crop yield has been measured since 1961 [@spc2025].
+
+```{{r}}
+#| label: fig-yield
+#| fig-cap: "Crop yield in Samoa, 1961-2024."
+library(ggplot2)
+ggplot(samoa, aes(x = year, y = yield)) + geom_line()
 ```
 
-## Writing academic articles reproducibly (`quarto`, and academic templates)
+The average yield was `r knitr::inline_expr("round(mean(samoa$yield))")` kg per hectare
+(@fig-yield).
+````
+
+:::
+::: {.column width="40%"}
+
+Three parts:
+
+1. **YAML** settings at the top, between the `---` lines
+2. **Markdown** text: headings, lists, links, citations
+3. **R code chunks**, with options on `#|` lines
+
+Inline code, `` `r knitr::inline_expr("...")` ``, puts a computed number straight into a sentence.
+
+:::
+::::
+
+## Linking results to code
+
+| You write | You get |
+|:----------|:--------|
+| `#| label: fig-yield` in a chunk | a figure you can refer to |
+| `@fig-yield` | "Figure 1", with a link |
+| <code>&#96;r round(x, 1)&#96;</code> | the computed value in your sentence |
+| `[@spc2025]` | a formatted citation, and a reference list |
+
+No copying numbers from output into Word, so no transcription errors.
+
+::: {.fragment}
+[The label must start with `fig-`, or the cross-reference won't work. Tables use `tbl-`.]{.monash-orange2}
+:::
+
+## This slide is a Quarto document too
+
+:::: columns
+::: column
+
+```{r}
+#| label: fig-samoa-yield
+#| fig-cap: "Crop yield in Samoa, 1961-2024."
+#| fig-width: 6
+#| fig-height: 3.5
+samoa <- read_csv("data/spc-climate-change.csv") |>
+  select(country = `Pacific Island Countries and territories`,
+         year = TIME_PERIOD, yield = OBS_VALUE) |>
+  filter(country == "Samoa")
+ggplot(samoa, aes(x = year, y = yield)) +
+  geom_line(colour = "#027EB6")
+```
+
+:::
+::: column
+
+The average yield was `r round(mean(samoa$yield))` kg per hectare, and the highest was `r round(max(samoa$yield))`, in `r samoa$year[which.max(samoa$yield)]` (@fig-samoa-yield).
+
+<br>
+
+These numbers were computed when the slides were rendered. If the data changes, so does the sentence.
+
+:::
+::::
+
+## Render a report {.activity-slide}
+
+::: {.callout-tip}
+## Steps
+
+1. In RStudio or Positron, **File > New File > Quarto Document**, with HTML output. Save it as `report.qmd` in a folder with a copy of one of the workshop data files
+2. Replace the example with a short report on the data: a heading, a sentence, and a code chunk that makes a plot
+3. Give the plot a `fig-` label and a caption, and refer to it in the text
+4. Add an inline calculation, such as a mean, and click **Render**
+5. Change the calculation to the **median**, render again, and watch the number change
+:::
+
+::: {.small}
+Common problems: a package isn't installed, the data file is in another folder, or a blank line is missing around a chunk.
+:::
+
+## Choosing the output format
+
+:::: columns
+::: column
+
+**Formats are set in the YAML**
+
+```yaml
+format:
+  html: default
+  pdf: default
+  docx: default
+```
+
+Render all three with one click, or choose one from the **Render** menu. PDF needs LaTeX (TinyTeX, from the setup page).
+
+:::
+::: column
+
+**Hide the code in a report, keep it in the source**
+
+```yaml
+execute:
+  echo: false
+```
+
+in the YAML for the whole document, or `#| echo: false` in one chunk.
+
+`#| eval: false` shows code without running it, and `#| include: false` runs it without showing anything.
+
+:::
+::::
+
+## Making slides that contain the code
+
+Slides are another format: `format: revealjs`. Each `##` heading starts a new slide. Some chunk options that help when teaching:
+
+| Option | What it does |
+|:--|:--|
+| `#| code-fold: true` | hides the code behind a "Code" button, as in these slides |
+| `#| output-location: column` | puts the output beside the code |
+| `#| code-line-numbers: "2,3"` | highlights lines 2 and 3 |
+| `#| error: true` | shows an error message without stopping the render |
+| `#| fig-alt: "..."` | alt text for the figure (Day 8) |
 
 ::: {.info}
-*Content to come.*
+**Teaching tip:** `error: true` lets you show students real error messages, and what they mean, inside your slides.
 :::
 
+## Code beside its output
+
 ```{r}
-#| label: writing-academic-articles-reproducibly
-# example code
+#| label: code-beside-output
+#| output-location: column
+#| code-fold: false
+#| code-line-numbers: "3"
+#| fig-width: 6
+#| fig-height: 4
+ggplot(samoa, aes(x = year, y = yield)) +
+  geom_point(colour = "grey50") +
+  geom_smooth(se = FALSE, colour = "#027EB6")
 ```
+
+[This slide uses `output-location: column`, and highlights line 3, the new layer.]{.monash-blue2}
+
+## Make slides {.activity-slide}
+
+::: {.callout-tip}
+## Steps
+
+1. Copy your `report.qmd` to `slides.qmd`, and change the format to `revealjs`
+2. Render it. Each `##` heading is now a slide
+3. Add `#| output-location: column` to your plot chunk, and render again
+4. Add a slide with code that makes an error, and use `#| error: true` so that it still renders
+:::
+
+## Citations
+
+- Keep references in a **`.bib` file**, exported from Zotero, EndNote or Mendeley, and name it in the YAML: `bibliography: references.bib`
+- `[@key]` cites in brackets, `@key` cites in the sentence
+- Change the citation style with a **CSL file**: `csl: journal.csl` ([Zotero style repository](https://www.zotero.org/styles))
+
+**Always cite the software you used.** R gives the citation for itself, and for each package:
+
+```{r}
+#| label: citations
+#| code-fold: false
+toBibtex(citation("ggplot2"))
+```
+
+## Writing academic articles: journal templates
+
+Many journals have a ready-made Quarto format. One command, in the **Terminal**, gives a starter article:
+
+```bash
+quarto use template quarto-journals/jasa
+```
+
+::: {.small}
+
+- Quarto asks whether you trust the template's authors: say yes for `quarto-journals`
+- Authors and affiliations are written **once**, in the YAML
+- Change journal by changing the format, for example to `jss-pdf`
+- More templates at [github.com/quarto-journals](https://github.com/quarto-journals), and the [Monash Quarto templates](https://github.com/quarto-monash) (thesis, slides, unit website, letter, report), which can be adapted for other institutions
+- Templates approximate the journal's style, so always check its author guidelines before submitting
+
+:::
+
+## Slow code chunks
+
+:::: columns
+::: column
+
+Save a slow result to a file, and only run the code if the file is missing:
+
+```r
+model_file <- here::here("data", "model.rds")
+
+if (!file.exists(model_file)) {
+  model <- fit_slow_model(dat)   # 20 minutes
+  saveRDS(model, model_file)
+} else {
+  model <- readRDS(model_file)
+}
+```
+
+The first render is slow; every render after is instant. Delete the file to rerun on purpose.
+
+:::
+::: column
+
+::: {.small}
+
+Other ways:
+
+| Approach | How | Watch out for |
+|:--|:--|:--|
+| Chunk cache | `#| cache: true` | reruns when the chunk changes, but not when an input file changes |
+| Freeze | `execute: freeze: auto` in `_quarto.yml` | only for Quarto projects, such as websites |
+| Pipeline | the `targets` package | more to learn, but it tracks what is out of date |
+
+:::
+
+:::
+::::
 
 ## Session 2 {.transition-slide .center style="text-align: center;"}
 
-## Project organisation and file structure conventions
+## A project is a folder others can open
 
-::: {.info}
-*Content to come.*
-:::
+:::: columns
+::: column
 
-```{r}
-#| label: project-organisation-file-structure
-# example code
+```text
+my-project/
+├── my-project.Rproj
+├── README.md
+├── data/
+├── scripts/
+├── figures/
+└── report.qmd
 ```
 
-## Managing package versions (`renv`)
+[Future you is your first collaborator.]{.monash-orange2}
+
+:::
+::: {.column .fragment}
+
+Four habits:
+
+1. **Folders**: one home for each kind of file: data, code, images
+2. **Names**: lowercase, no spaces, dates as `2026-10-19`
+3. **README**: what it is, how to run it, who to ask
+4. **Relative paths**: no `setwd()` or `C:/Users/...`
+
+In RStudio, **File > New Project** makes the `.Rproj` file. Opening it sets the working folder to the project.
+
+:::
+::::
+
+## This workshop is a project
+
+:::: columns
+::: column
+
+```text
+workshop-teaching-with-R/
+├── workshop-teaching-with-R.Rproj
+├── README.md
+├── _quarto.yml           # website settings
+├── index.qmd, setup.qmd
+├── day1.qmd ... day10.qmd
+├── libraries.R           # packages for all days
+├── chunk_options_and_themes.R
+├── data/
+│   ├── data-raw-scripts/ # how each file was made
+│   └── *.csv
+├── images/
+└── docs/                 # the rendered website
+```
+
+:::
+::: column
+
+- Every day's slides start by sourcing the same two files, so the packages and plot theme are the same everywhere
+- `data-raw-scripts/` records how each data file was downloaded and cleaned, so it can be made again
+- The rendered website goes in `docs/`, which GitHub publishes (Day 9)
 
 ::: {.info}
-*Content to come.* Demonstrate `renv::init()`, `renv::snapshot()` and `renv::restore()` on one project.
+**Teaching tip:** give students a project skeleton for each assignment. They learn the habits by using them.
 :::
 
-**Teaching it:** when is `renv` worth teaching? Long-lived, shared or published projects benefit most. For beginners, the extra concepts (project library, lockfile, restore) can cost more than they gain.
-
-## Basic version control (git init/commit)
-
-::: {.info}
-*Content to come.*
 :::
+::::
+
+## Relative paths with `here`
+
+```r
+# Breaks on every other computer
+setwd("C:/Users/me/Desktop/thesis")
+dat <- read_csv("survey.csv")
+
+# Works if R is running in the project folder
+dat <- read_csv("data/survey.csv")
+```
+
+::: {.fragment}
+
+`here::here()` finds the project's top folder (where the `.Rproj` file is), so paths work for co-authors, and when a Quarto document in a subfolder is rendered:
 
 ```{r}
-#| label: basic-version-control
-# example code
+#| label: relative-paths-here
+#| code-fold: false
+here::here("data", "samoa-rugby.csv")
 ```
+
+:::
+
+## Managing package versions with `renv`
+
+Packages change. Code that works today can break after an update. `renv` records the exact version of each package a project uses:
+
+:::: columns
+::: column
+
+```r
+install.packages("renv")
+
+renv::init()      # start: a private library
+                  # for this project
+renv::snapshot()  # record the versions in
+                  # renv.lock
+renv::restore()   # install exactly those
+                  # versions, on any computer
+```
+
+:::
+::: column
+
+- `renv.lock` is a text file that lists every package and its version. Share it with the project
+- A collaborator, or future you, runs `renv::restore()` to get the same versions
+- `renv::status()` shows what has changed since the last snapshot
+
+:::
+::::
+
+## When is `renv` worth teaching?
+
+- Long-lived, shared or published projects benefit most: a thesis, a paper, a package, a course that runs for years
+- For beginners, the extra ideas (a project library, a lockfile, restoring) can cost more than they gain
+- A middle path: teach students to record their versions with `sessionInfo()` at the end of a report
+
+```{r}
+#| label: renv-worth-teaching
+#| code-fold: false
+#| output-location: column
+sessionInfo()$R.version$version.string
+packageVersion("ggplot2")
+```
+
+## Version control: why?
+
+:::: columns
+::: column
+
+Without it:
+
+```text
+report.qmd
+report-v2.qmd
+report-v2-final.qmd
+report-v2-final-REALLY.qmd
+report-v2-final-Di-comments.qmd
+```
+
+:::
+::: column
+
+With Git:
+
+- one file, with a history of every change, and why it was made
+- go back to any earlier version
+- see exactly what changed, line by line
+- a copy on GitHub, if your laptop is lost
+
+:::
+::::
+
+## The three verbs
+
+:::: columns
+::: {.column width="33%"}
+
+### `commit`
+
+Save a snapshot of your files, with a message
+
+:::
+::: {.column width="33%"}
+
+### `push`
+
+Send your commits to GitHub
+
+:::
+::: {.column width="33%"}
+
+### `pull`
+
+Bring others' commits to your computer
+
+:::
+::::
+
+<br>
+
+Good commit messages say **what** and **why**: "Added plot of missing values", not "update".
+
+We use **GitHub Desktop**, which does all three with buttons. Collaborating with others, and resolving conflicts, is on Day 9.
+
+## Create a repository {.activity-slide}
+
+:::: columns
+::: {.column width="40%"}
+
+::: {.callout-tip}
+## In GitHub Desktop
+
+1. **File > New Repository**
+2. Name it `shared-project`, and choose where to save it
+3. Tick **Initialize with a README**
+4. Click **Create repository**
+:::
+
+Then, in RStudio, **File > New Project > Existing Directory**, and choose the `shared-project` folder.
+
+:::
+::: {.column width="60%"}
+
+![](images/workflow/desktop1.png){width="100%" fig-alt="GitHub Desktop just after creating a repository called shared-project: no local changes yet, and a button to publish the repository to GitHub."}
+
+:::
+::::
+
+## Build a project skeleton {.activity-slide}
+
+::: {.callout-tip}
+## In the R console, inside `shared-project`
+
+1. Make the folders, and tell Git which files to ignore:
+
+```r
+fs::dir_create(c("data", "scripts", "figures"))
+usethis::use_git_ignore(c(".Rhistory", ".RData"))
+```
+
+2. Copy `samoa-rugby.csv` into `data/`
+3. Make `scripts/plot.R`, with code that reads the data and saves a plot to `figures/`
+4. Open `README.md`, and write two lines: what the project is, and how to run it
+:::
+
+::: {.small}
+Git doesn't track empty folders. They appear in GitHub Desktop once they hold a file.
+:::
+
+## First commit {.activity-slide}
+
+:::: columns
+::: {.column width="40%"}
+
+::: {.callout-tip}
+## In GitHub Desktop
+
+1. The changed files are listed on the left
+2. Write a short message, and click **Commit to main**
+3. Click **Publish repository** (keep it private for now)
+4. Make a change to `README.md`, then commit and **Push** again
+:::
+
+:::
+::: {.column width="60%"}
+
+::: {.panel-tabset}
+
+### Ready
+
+![](images/workflow/desktop3.png){width="100%" fig-alt="GitHub Desktop showing new files ready to commit."}
+
+### Commit
+
+![](images/workflow/desktop4.png){width="100%" fig-alt="GitHub Desktop with a commit message typed in."}
+
+### Push
+
+![](images/workflow/desktop5.png){width="100%" fig-alt="GitHub Desktop offering to push the commit to GitHub."}
+
+### Check
+
+![](images/workflow/desktop6.png){width="100%" fig-alt="The repository on the GitHub website, showing the committed files."}
+
+:::
+
+:::
+::::
+
+## Every time you start work
+
+:::: columns
+::: {.column width="40%"}
+
+Open GitHub Desktop and click **Fetch origin**.
+
+If there are changes, it offers **Pull origin**. Do it: it brings the changes to your computer.
+
+This matters as soon as you work on more than one computer, or with someone else.
+
+:::
+::: {.column width="60%"}
+
+::: {.panel-tabset}
+
+### Fetch
+
+![](images/workflow/pull1.png){width="100%" fig-alt="GitHub Desktop with the Fetch origin button."}
+
+### Pull
+
+![](images/workflow/pull2.png){width="100%" fig-alt="GitHub Desktop offering to pull new commits."}
+
+:::
+
+:::
+::::
+
+## Managing teaching materials with GitHub
+
+::: {.panel-tabset}
+
+### Private
+
+:::: columns
+::: {.column width="60%"}
+![](images/workflow/class1.png){width="100%" fig-alt="A private GitHub repository holding the materials for a university unit."}
+:::
+::: {.column width="40%"}
+::: {.small}
+- Materials for a unit (ETC5521), stored in the `numbats` organisation, so they stay available if the lecturer changes
+- Everything is version controlled, except student marks
+- You choose what is made public
+:::
+:::
+::::
+
+### Public
+
+:::: columns
+::: {.column width="60%"}
+![](images/workflow/class3.png){width="100%" fig-alt="The public GitHub repository of class materials, with a licence."}
+:::
+::: {.column width="40%"}
+::: {.small}
+- What students see, with a licence
+- Changes are recorded, so you, and students, can see what changed
+- Errors can be fixed during a class!
+- Slides, assignments and website are all made with Quarto
+:::
+:::
+::::
+
+### Deploy
+
+:::: columns
+::: {.column width="60%"}
+![](images/workflow/class4.png){width="100%" fig-alt="The class website, published with GitHub Pages."}
+:::
+::: {.column width="40%"}
+::: {.small}
+- The website is published by GitHub Pages, every time the materials change
+- This workshop's website is made the same way (Day 9)
+:::
+:::
+::::
+
+:::
+
+## Common pitfalls
+
+:::: columns
+::: column
+
+**Large files**
+
+- GitHub warns at 50 MB, and refuses at 100 MB
+- Add big data files to `.gitignore`, and say in the README how to download them
+- Deleting a file later doesn't remove it from the history
+
+:::
+::: column
+
+**Mistakes**
+
+- Not committed yet? Right-click the file in GitHub Desktop, and **Discard changes**
+- Committed? **Revert** the commit: this adds a new commit that undoes it, so the history stays honest
+- Nothing committed is ever really lost
+
+:::
+::::
+
+**Never commit passwords or keys** (Day 1): keep them in `.Renviron`, and add it to `.gitignore`.
 
 ## Session 3: Exercises {.exercise-slide .center style="text-align: center;"}
 
 ## Exercises
 
-::: {.info}
-*Exercises to come.*
+::: {.smaller}
+
+Work in the `shared-project` folder from this morning, with a partner if you like.
+
+1. **A reproducible report.** Write `report.qmd` about the rugby data. It should have a plot with a `fig-` label and caption, a cross-reference to it, an inline number (such as Manu Samoa's overall win percentage), and a citation of `ggplot2` from a `references.bib` file. Render it to HTML and to Word.
+2. **Slides from the same work.** Make `slides.qmd` with three slides from your report. Use `output-location: column` on one, and `error: true` to show one error message.
+3. **A journal template.** Run `quarto use template quarto-journals/jasa` in the Terminal, render the example, and replace a paragraph with your own text and a citation.
+4. **Package versions.** Run `renv::init()` in your project. Open `renv.lock`: which version of `ggplot2` is recorded? Install or update a package, run `renv::status()`, then `renv::snapshot()`.
+5. **Version control.** Commit after each exercise, with a message that says what changed. Then look at the **History** tab in GitHub Desktop: can you see each change, line by line?
+6. **Undo.** Delete a line from your report, commit it, then use **Revert** in GitHub Desktop to bring it back.
+
+:::
+
+## Solution to exercise 1
+
+::: {.panel-tabset}
+
+### report.qmd
+
+````markdown
+---
+title: "Manu Samoa's test record"
+format:
+  html: default
+  docx: default
+bibliography: references.bib
+---
+
+```{{r}}
+#| label: load-data
+#| include: false
+library(readr)
+library(dplyr)
+library(ggplot2)
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+```
+
+Manu Samoa has won `r knitr::inline_expr("round(100 * sum(rugby$won) / sum(rugby$played))")`% of
+its test matches (@fig-win). The plot was made with
+ggplot2 [@ggplot2].
+
+```{{r}}
+#| label: fig-win
+#| fig-cap: "Games won against each opponent."
+rugby |>
+  mutate(opponent = reorder(opponent, win_pct)) |>
+  ggplot(aes(x = win_pct, y = opponent, size = played)) +
+  geom_point()
+```
+````
+
+### references.bib
+
+```{r}
+#| label: solution-exercise-1
+#| code-fold: false
+#| comment: ""
+print(toBibtex(citation("ggplot2")))
+```
+
+Paste this into `references.bib`, and change the first line to `@Book{ggplot2,` so that the key matches `[@ggplot2]`.
+
 :::
 
 ## Teaching it {.teaching-slide .center style="text-align: center;"}
@@ -174,6 +821,11 @@ Where do students get stuck? How would you explain it?
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
 - [Quarto](https://quarto.org)
+- [Quarto gallery](https://quarto.org/docs/gallery/), [journal templates](https://quarto.org/docs/journals/) and [Monash Quarto templates](https://github.com/quarto-monash)
+- [renv](https://rstudio.github.io/renv/) and [here](https://here.r-lib.org)
+- [Happy Git with R](https://happygitwithr.com) and [GitHub Skills](https://learn.github.com/skills)
+- [The Turing Way](https://book.the-turing-way.org): guidance on reproducible research
+- Adapted from [A Modern Research Workflow with R and GitHub](https://dicook.github.io/modern-research-workflow/)
 
 :::
 
