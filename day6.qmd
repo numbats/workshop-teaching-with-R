@@ -31,15 +31,19 @@ source("libraries.R")
 source("chunk_options_and_themes.R")
 ```
 
-## Got a question, or a comment?
+## A reminder
 
 <br><br>
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+✋ Questions and comments are welcome [any time]{.monash-blue2}: just raise your hand.
+
+<br>
+
+🛠️ We'll keep [breaking things and fixing things]{.monash-orange2}. Don't be afraid of error messages.
 
 <br><br>
 
-[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+👣 **Everything that you see in these slides can be reproduced using the code embedded in the slides.** All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 ## Today
 
@@ -48,16 +52,21 @@ source("chunk_options_and_themes.R")
 
 **Session 1** [9:00 - 10:30]{.smaller}
 
-- The predictive modelling workflow (`tidymodels`)
-- Training and test sets, cross-validation, and measuring accuracy
-- Classification and regression trees
-- Random forests and boosted trees
+- Generalised linear models: logistic and Poisson regression
+- Extracting coefficients, fit statistics and diagnostics (`broom`)
+- Fitting one model for each group
 
 **Session 2** [11:00 - 12:30]{.smaller}
 
-- Neural networks (`keras`, `tensorflow`)
-- Interpreting and comparing machine learning models
-- Running a Kaggle-style prediction competition in class
+- The predictive modelling workflow (`tidymodels`)
+- Did different economic events affect different exports? A classification problem
+- Classification trees and random forests
+
+:::
+::: column
+
+- Generalised additive models (GAMs)
+- Comparing models on a test set
 
 **Session 3** [13:30 - 15:30]{.smaller}
 
@@ -66,102 +75,853 @@ source("chunk_options_and_themes.R")
 - Daily assessment
 
 :::
-::: column
-
-**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
-
-All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
-
-:::
 ::::
 
 ## Session 1 {.transition-slide .center style="text-align: center;"}
 
-## The predictive modelling workflow (`tidymodels`)
-
-::: {.info}
-*Content to come.*
-:::
+## Today's data
 
 ```{r}
-#| label: predictive-modelling-workflow
-# example code
+#| label: todays-data
+library(broom)
+library(rsample)
+library(parsnip)
+library(workflows)
+library(yardstick)
+recorders <- read_csv(here::here("data", "samoa-inat.csv")) |>
+  filter(recordedBy %in% c("John Barkla", "Marisa Agarwal")) |>
+  transmute(recorder = factor(recordedBy,
+              levels = c("John Barkla", "Marisa Agarwal")),
+            lon = decimalLongitude, lat = decimalLatitude,
+            east = 10 * lon, north = 10 * lat, kingdom, month)
+tb <- read_csv(here::here("data", "who-tb-pacific.csv"))
 ```
 
-## Training and test sets, cross-validation, and measuring accuracy
+- **recorders**: the iNaturalist observations of two people who both recorded in Samoa in 2024, John Barkla (80) and Marisa Agarwal (87). `east` and `north` are longitude and latitude in tenths of a degree, about 11 km
+- **tb**: the number of TB cases each year, in 21 Pacific countries and territories
+- **economy** exports (Session 2): monthly exports of each commodity, 2002-2026
 
-::: {.info}
-*Content to come.*
+## From linear models to generalised linear models
+
+A linear model (Day 5) predicts a number that can be any value. Some responses can't:
+
+:::: columns
+::: column
+
+| Response | Distribution | `family` | Link |
+|:--|:--|:--|:--|
+| a number | normal | `gaussian` | identity |
+| yes/no | binomial | `binomial` | logit |
+| a count | Poisson | `poisson` | log |
+
 :::
+::: column
+
+A **generalised linear model** (GLM) models a transformation of the mean, the **link**, as a linear function of the predictors:
+
+$$
+\log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 x_1 + \beta_2 x_2
+$$
+
+for a yes/no response with probability $p$.
+
+In R, `glm()` works just like `lm()`, with a `family`.
+
+:::
+::::
+
+## Logistic regression
+
+Where were the two recorders working? Can the location of an observation tell us who made it?
+
+:::: columns
+::: column
 
 ```{r}
-#| label: training-test-sets-cross
-# example code
+#| label: logistic-regression
+#| fig-width: 6
+#| fig-height: 4
+samoa_map <- rnaturalearth::ne_countries(scale = 50,
+  country = "Samoa", returnclass = "sf")
+ggplot() +
+  geom_sf(data = samoa_map, fill = "grey90") +
+  geom_point(data = recorders,
+             aes(x = lon, y = lat, colour = recorder),
+             alpha = 0.6) +
+  labs(x = NULL, y = NULL, colour = NULL) +
+  theme(legend.position = "bottom")
 ```
 
-## Classification and regression trees
-
-::: {.info}
-*Content to come.*
 :::
+::: column
 
 ```{r}
-#| label: classification-regression-trees
-# example code
+#| label: logistic-regression-2
+#| code-fold: false
+recorders_glm <- glm(recorder ~ east + north,
+                     family = binomial,
+                     data = recorders)
+recorders_glm
 ```
 
-## Random forests and boosted trees
+The model predicts the probability of the **second** level of the factor: that Marisa Agarwal made the observation.
 
-::: {.info}
-*Content to come.*
 :::
+::::
+
+## `tidy()`: the coefficients
+
+The same `broom` functions as for linear models on Day 5: `tidy()`, `glance()` and `augment()`.
 
 ```{r}
-#| label: random-forests-boosted-trees
-# example code
+#| label: tidy-coefficients
+tidy(recorders_glm, conf.int = TRUE) |>
+  select(term, estimate, std.error, conf.low, conf.high)
 ```
+
+For logistic regression, `exponentiate = TRUE` gives **odds ratios**: how the odds change for each step of about 11 km:
+
+```{r}
+#| label: tidy-coefficients-2
+tidy(recorders_glm, exponentiate = TRUE, conf.int = TRUE) |>
+  filter(term != "(Intercept)") |>
+  select(term, estimate, conf.low, conf.high)
+```
+
+[Further north, the odds that Marisa Agarwal made the observation fall sharply. The interval for `east` includes 1. Why does latitude tell them apart, but not longitude? Look at the map.]{.monash-orange2}
+
+## `glance()`: how well does it fit?
+
+```{r}
+#| label: glance-fit
+glance(recorders_glm)
+```
+
+There is no R² for a GLM. Use the deviance instead:
+
+- **null deviance**: a model with no predictors
+- **deviance**: this model. Smaller is better: here it falls from 231 to 58
+- **AIC**, **BIC**: compare models, smaller is better
+
+## When the classes separate perfectly
+
+Every plant was recorded by John Barkla. Add `kingdom` to the location, and the model can tell the recorders apart **perfectly**:
+
+:::: columns
+::: column
+
+```{r}
+#| label: classes-separate-perfectly
+#| warning: true
+count(recorders, recorder, kingdom)
+recorders_glm2 <- glm(recorder ~ east + north + kingdom,
+                      family = binomial,
+                      data = recorders)
+```
+
+:::
+::: column
+
+```{r}
+#| label: classes-separate-perfectly-2
+bind_rows(location = glance(recorders_glm),
+          plus_kingdom = glance(recorders_glm2),
+          .id = "model") |>
+  select(model, deviance, AIC)
+```
+
+- The deviance is almost 0, and the coefficients head towards infinity
+- `glm()` warns: **fitted probabilities numerically 0 or 1 occurred**
+- The fit is "perfect", but the coefficients and their standard errors can't be trusted
+- `month` would do the same on its own: John Barkla recorded only in September, and Marisa Agarwal only in October
+
+:::
+::::
+
+::: {.info}
+**Teaching tip:** this warning puzzles students. Ask them to make a table of the response against each predictor, to find the one that separates the classes.
+:::
+
+## Poisson regression for counts
+
+TB cases in Samoa, each year since 1990:
+
+:::: columns
+::: column
+
+```{r}
+#| label: poisson-regression-counts
+tb_samoa <- tb |>
+  filter(country == "Samoa", year >= 1990) |>
+  mutate(year0 = year - 2000)
+tb_pois <- glm(c_newinc ~ year0, family = poisson,
+               data = tb_samoa)
+tidy(tb_pois, exponentiate = TRUE, conf.int = TRUE) |>
+  select(term, estimate, std.error, conf.low, conf.high)
+```
+
+`year0` counts years from 2000, so the intercept is the expected number of cases in 2000.
+
+:::
+::: column
+
+```{r}
+#| label: poisson-regression-counts-2
+#| fig-width: 6
+#| fig-height: 4
+augment(tb_pois, type.predict = "response") |>
+  ggplot(aes(x = year0 + 2000)) +
+  geom_point(aes(y = c_newinc)) +
+  geom_line(aes(y = .fitted), colour = "#027EB6") +
+  labs(x = NULL, y = "TB cases")
+```
+
+[Cases fall by about 3.5% each year: the year coefficient is 0.965.]{.monash-blue2}
+
+:::
+::::
+
+## `augment()`: diagnostics
+
+:::: columns
+::: column
+
+```{r}
+#| label: augment-diagnostics
+#| fig-width: 6
+#| fig-height: 4
+augment(tb_pois, type.residuals = "pearson") |>
+  ggplot(aes(x = .fitted, y = .resid)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point() +
+  labs(x = "Fitted (log scale)",
+       y = "Pearson residual")
+```
+
+:::
+::: column
+
+**Overdispersion**: a Poisson model assumes the variance equals the mean. Check the deviance against its degrees of freedom:
+
+```{r}
+#| label: augment-diagnostics-2
+glance(tb_pois) |>
+  mutate(dispersion = deviance / df.residual) |>
+  select(deviance, df.residual, dispersion)
+```
+
+A ratio well above 1 means more variation than Poisson. Use `family = quasipoisson`, which widens the confidence intervals.
+
+:::
+::::
+
+## One model for each country
+
+`broom` makes it easy to fit the same model to many groups, and compare them:
+
+```{r}
+#| label: one-model-each
+#| fig-width: 12
+#| fig-height: 4.5
+#| out-width: 85%
+tb_trends <- tb |>
+  filter(year >= 2000, c_newinc > 0) |>
+  nest(data = -country) |>
+  filter(map_int(data, nrow) >= 15) |>
+  mutate(fit = map(data, \(d) glm(c_newinc ~ year,
+                     family = quasipoisson, data = d)),
+         coefs = map(fit, \(f) tidy(f, exponentiate = TRUE,
+                                    conf.int = TRUE))) |>
+  unnest(coefs) |>
+  filter(term == "year")
+ggplot(tb_trends, aes(x = estimate,
+    y = fct_reorder(country, estimate))) +
+  geom_vline(xintercept = 1, colour = "grey60") +
+  geom_pointrange(aes(xmin = conf.low, xmax = conf.high)) +
+  labs(x = "Change in TB cases per year (ratio)", y = NULL)
+```
+
+## Teaching GLMs
+
+- Start from a plot of the data, and ask what kind of response it is: a number, a yes/no, or a count
+- Show `lm()` going wrong first: predicted probabilities below 0 or above 1, or negative counts
+- Interpret on the original scale: odds ratios, or the percentage change in a count
+- `broom` lets students treat model results as data, using the `dplyr` and `ggplot2` skills from Days 1 and 3
+
+::: {.info}
+**Teaching tip:** `augment()` gives a data frame with the residuals already attached, so making diagnostic plots is just another ggplot.
+:::
 
 ## Session 2 {.transition-slide .center style="text-align: center;"}
 
-## Neural networks (`keras`, `tensorflow`)
+## What is tidymodels?
 
-::: {.info}
-*Content to come.*
-:::
+A collection of packages that gives many kinds of model the **same interface**, each package doing one job:
 
-```{r}
-#| label: neural-networks
-# example code
-```
+| Package | Job |
+|:--|:--|
+| `rsample` | training/test splits, cross-validation, bootstrap samples (Day 5) |
+| `parsnip` | specify a model: its type, the package that fits it (the **engine**), and the **mode** |
+| `workflows` | bundle a model with its formula, or pre-processing steps |
+| `yardstick` | measure performance: accuracy, ROC AUC, RMSE, ... |
 
-## Interpreting and comparing machine learning models
+There is also a `tidymodels` package that loads them all, but as usual we load only the packages we need.
 
-::: {.info}
-*Content to come.*
-:::
+## A question for machine learning
 
-```{r}
-#| label: interpreting-comparing-machine-learning
-# example code
-```
-
-## Running a Kaggle-style prediction competition in class
-
-::: {.info}
-*Content to come.*
-:::
+Samoa's exports have been hit by several world and local events. **Did different events affect different exports?**
 
 ```{r}
-#| label: running-kaggle-style-prediction
-# example code
+#| label: question-machine-learning
+#| fig-width: 14
+#| fig-height: 5
+#| out-width: 90%
+exports <- read_csv(here::here("data", "SBS-exports.csv")) |>
+  filter(FREQ == "M", TRANSFORMATION == "N") |>
+  transmute(commodity = COMMODITY, month = yearmonth(TIME_PERIOD),
+            value = OBS_VALUE)
+hs_names <- read_csv(here::here("data", "hs-chapters.csv"))
+events <- tribble(
+  ~event,                      ~start,
+  "Global financial crisis",   "2008-09-01",
+  "Yazaki factory closes",     "2017-09-01",
+  "COVID border closure",      "2020-03-01",
+  "Borders reopen",            "2022-08-01") |>
+  mutate(start = as.Date(start))
+exports |>
+  filter(commodity %in% c("HS_85", "HS_27", "HS_03", "HS_22")) |>
+  left_join(hs_names, by = "commodity") |>
+  ggplot(aes(x = as.Date(month), y = value)) +
+  geom_vline(data = events, aes(xintercept = start),
+             colour = "#D93F00", linetype = 2) +
+  geom_line(linewidth = 0.3) +
+  facet_wrap(~chapter, ncol = 2, scales = "free_y") +
+  labs(x = NULL, y = "Exports (WST '000)")
 ```
+
+## Turning the question into a classification problem
+
+:::: columns
+::: column
+
+- **Each row**: one month, from January 2002 to August 2026
+- **Response**: which **period** the month falls in, between the major events: six classes
+- **Predictors**: the value of exports of each commodity, one column for each HS chapter
+
+If a model can tell the periods apart, the commodities it relies on are the ones whose exports changed.
+
+:::
+::: column
+
+```{r}
+#| label: turning-question-classification
+#| code-fold: false
+period_names <- c("before GFC", "GFC",
+  "after GFC", "after Yazaki closure",
+  "COVID border closure", "after reopening")
+label_period <- function(month) {
+  cut(as.Date(month),
+      breaks = as.Date(c("2000-01-01", "2008-09-01",
+        "2009-10-01", "2017-09-01", "2020-03-01",
+        "2022-08-01", "2030-01-01")),
+      labels = period_names, right = FALSE)
+}
+```
+
+Short events, such as the 2009 tsunami, Cyclone Evan (December 2012) and the 2019 measles epidemic, lasted too few months to be classes of their own.
+
+:::
+::::
+
+## From long to wide
+
+The data has one row for each commodity and month. A model needs one row for each month, with a column for each commodity:
+
+:::: columns
+::: column
+
+```{r}
+#| label: long-wide
+#| code-fold: false
+exports |> head(3)
+exports_wide <- exports |>
+  filter(grepl("^HS_", commodity)) |>
+  pivot_wider(names_from = commodity,
+              values_from = value)
+dim(exports_wide)
+```
+
+:::
+::: column
+
+```{r}
+#| label: long-wide-2
+#| code-fold: false
+exports_wide |> select(month, HS_01:HS_04) |> head(4)
+```
+
+`pivot_wider()` from Day 1: 97 commodity columns, and 296 months.
+
+:::
+::::
+
+## Missing values are not zeros
+
+:::: columns
+::: column
+
+```{r}
+#| label: missing-values-zeros
+#| code-fold: false
+miss_var_summary(exports_wide) |> head(4)
+exports_wide |>
+  mutate(n_miss = rowSums(is.na(pick(starts_with("HS_"))))) |>
+  filter(n_miss > 2) |>
+  select(month, n_miss)
+```
+
+:::
+::: column
+
+- **HS 79** (zinc) has only been recorded since August 2024: before that, the values are missing, not zero
+- **September 2023** is missing 43 commodities: a gap in the data
+- A few other values are missing, one at a time
+
+**Decisions**: drop HS 79 and September 2023, and treat the few remaining missing values as no exports. Also drop the commodities that were almost never exported.
+
+:::
+::::
+
+## Preparing the data for modelling
+
+```{r}
+#| label: preparing-data-modelling
+#| code-fold: false
+exports_model <- exports_wide |>
+  select(-HS_79) |>
+  filter(month != yearmonth("2023 Sep")) |>
+  mutate(across(starts_with("HS_"), \(x) replace_na(x, 0)),
+         period = label_period(month)) |>
+  select(month, period, where(\(x) !is.numeric(x) || mean(x == 0) < 0.9))
+dim(exports_model)
+count(exports_model, period)
+```
+
+[The GFC period has only 13 months, and the period after the GFC has 95: the classes are unbalanced.]{.monash-blue2}
+
+## Splitting data for classification: stratify
+
+When the response is a class, a random split can upset the balance of the classes, or leave a rare class out of the test set entirely:
+
+:::: columns
+::: column
+
+```{r}
+#| label: splitting-classification-stratify
+d_unb <- tibble(y = c(rep("A", 2), rep("B", 10)),
+                x = runif(12))
+set.seed(132)
+d_unb_split <- initial_split(d_unb, prop = 0.70)
+training(d_unb_split)$y
+testing(d_unb_split)$y
+```
+
+:::
+::: column
+
+**Stratify** by the class, so both sets keep the same proportions:
+
+```{r}
+#| label: splitting-classification-stratify-2
+d_unb_strata <- initial_split(d_unb, prop = 0.70,
+                              strata = y)
+training(d_unb_strata)$y
+testing(d_unb_strata)$y
+```
+
+[Now there is an A in the test set.]{.monash-blue2}
+
+:::
+::::
+
+## Step 1: split the data
+
+Keep a test set aside, stratified by period, so that every period appears in both sets:
+
+```{r}
+#| label: step-split-data
+#| code-fold: false
+set.seed(1213)
+exports_split <- initial_split(exports_model, prop = 0.75,
+                               strata = period)
+exports_train <- training(exports_split) |> select(-month)
+exports_test <- testing(exports_split)
+exports_split
+```
+
+`period ~ .` will mean: predict the period from every other column, so `month` is removed from the training data.
+
+[Everything that follows uses only `exports_train`, until the very end.]{.monash-blue2}
+
+## Step 2: specify and fit a model
+
+:::: columns
+::: column
+
+**Specify**: what kind of model, which package fits it, and the **mode**
+
+```{r}
+#| label: step-specify-fit
+#| code-fold: false
+tree_spec <- decision_tree() |>
+  set_engine("rpart") |>
+  set_mode("classification")
+tree_spec
+```
+
+The mode says whether the response is a class (`classification`) or a number (`regression`).
+
+:::
+::: column
+
+**Fit**: with a formula, and the training data
+
+```{r}
+#| label: step-specify-fit-2
+#| code-fold: false
+tree_fit <- tree_spec |>
+  fit(period ~ ., data = exports_train)
+```
+
+A **classification tree** splits the months again and again, on one commodity at a time, to separate the periods.
+
+:::
+::::
+
+## Step 3: predict, and measure performance
+
+`predict()` returns a tibble, with the same column names for every type of model:
+
+:::: columns
+::: column
+
+```{r}
+#| label: step-predict-measure
+#| code-fold: false
+tree_pred <- exports_test |>
+  bind_cols(predict(tree_fit, exports_test))
+tree_pred |> accuracy(period, .pred_class)
+```
+
+:::
+::: column
+
+```{r}
+#| label: step-predict-measure-2
+#| code-fold: false
+tree_pred |> conf_mat(period, .pred_class)
+```
+
+:::
+::::
+
+## What did the tree learn?
+
+```{r}
+#| label: what-tree-learn
+#| fig-width: 14
+#| fig-height: 5.5
+#| out-width: 95%
+tree_fit |>
+  extract_fit_engine() |>
+  rpart.plot::rpart.plot(type = 2, extra = 0,
+                         roundint = FALSE, tweak = 1.1,
+                         box.palette = "Blues")
+```
+
+[Which commodities does the tree split on first? Look them up in `hs_names`.]{.monash-orange2}
+
+## Random forests
+
+A **random forest** grows hundreds of trees, each on a bootstrap sample of the months (Day 5) and a random subset of the commodities, and lets them vote:
+
+:::: columns
+::: column
+
+```{r}
+#| label: random-forests
+#| code-fold: false
+forest_spec <- rand_forest(trees = 1000) |>
+  set_engine("randomForest",
+             importance = TRUE) |>
+  set_mode("classification")
+set.seed(1214)
+forest_fit <- forest_spec |>
+  fit(period ~ ., data = exports_train)
+```
+
+Only the specification changed. The fit, predict and measure steps are the same as for the tree.
+
+`importance = TRUE` asks the `randomForest` package to measure variable importance.
+
+:::
+::: column
+
+```{r}
+#| label: random-forests-2
+#| code-fold: false
+forest_pred <- exports_test |>
+  bind_cols(predict(forest_fit, exports_test))
+forest_pred |> accuracy(period, .pred_class)
+forest_pred |> conf_mat(period, .pred_class)
+```
+
+:::
+::::
+
+## Which commodities matter?
+
+**Permutation importance**: shuffle one commodity's values (Day 5), and see how much worse the forest predicts the months left out of each tree. The bigger the drop in accuracy, the more the forest relies on it:
+
+```{r}
+#| label: commodities-matter
+#| fig-width: 12
+#| fig-height: 4.5
+#| out-width: 85%
+forest_imp_all <- forest_fit |>
+  extract_fit_engine() |>
+  randomForest::importance(scale = FALSE) |>
+  as_tibble(rownames = "commodity")
+forest_importance <- forest_imp_all |>
+  select(commodity, importance = MeanDecreaseAccuracy) |>
+  left_join(hs_names, by = "commodity") |>
+  slice_max(importance, n = 10)
+ggplot(forest_importance,
+       aes(x = importance,
+           y = fct_reorder(paste(commodity, chapter), importance))) +
+  geom_col(fill = "#027EB6") +
+  labs(x = "Permutation importance", y = NULL)
+```
+
+## Which commodities mark each period?
+
+The same importance, measured separately for each period: how much worse the forest predicts **that** period when a commodity is shuffled:
+
+```{r}
+#| label: commodities-mark-period
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: 85%
+forest_imp_all |>
+  filter(commodity %in% forest_importance$commodity) |>
+  select(commodity, all_of(period_names)) |>
+  pivot_longer(-commodity, names_to = "period",
+               values_to = "importance") |>
+  left_join(hs_names, by = "commodity") |>
+  mutate(period = factor(period, levels = period_names),
+         label = fct_reorder(paste(commodity, chapter),
+                             importance, max)) |>
+  ggplot(aes(x = period, y = label, fill = importance)) +
+  geom_tile(colour = "white") +
+  scale_fill_continuous_sequential(palette = "Blues 3") +
+  labs(x = NULL, y = NULL) +
+  theme(axis.text.x = element_text(angle = 20, hjust = 1))
+```
+
+[Electrical equipment marks the years before the GFC, fuels the years after the Yazaki closure and during COVID, and dairy the years after reopening. Different events, different exports.]{.monash-blue2}
+
+## Which commodities changed, and when?
+
+The four most important commodities, coloured by period:
+
+```{r}
+#| label: commodities-changed-when
+#| fig-width: 14
+#| fig-height: 5
+#| out-width: 90%
+exports_model |>
+  select(month, period,
+         all_of(forest_importance$commodity[1:4])) |>
+  pivot_longer(starts_with("HS_"), names_to = "commodity",
+               values_to = "value") |>
+  left_join(hs_names, by = "commodity") |>
+  ggplot(aes(x = as.Date(month), y = value, colour = period)) +
+  geom_point(size = 0.8) +
+  facet_wrap(~chapter, ncol = 2, scales = "free_y") +
+  scale_colour_discrete_qualitative(palette = "Dark 3") +
+  labs(x = NULL, y = "Exports (WST '000)", colour = NULL)
+```
+
+[Which events changed which exports? Which changes would you want to check with SBS?]{.monash-orange2}
+
+## Comparing the models
+
+```{r}
+#| label: comparing-models
+null_fit <- null_model() |>
+  set_engine("parsnip") |>
+  set_mode("classification") |>
+  fit(period ~ ., data = exports_train)
+model_fits <- list(null = null_fit, tree = tree_fit,
+                   forest = forest_fit)
+map(model_fits, \(m) exports_test |>
+      bind_cols(predict(m, exports_test)) |>
+      accuracy(period, .pred_class)) |>
+  list_rbind(names_to = "model") |>
+  select(model, accuracy = .estimate)
+```
+
+- The **null model** always predicts the most common period: the baseline any model must beat
+- The forest predicts a little better than a single tree, and its importance measures are more reliable than one tree's splits
+
+## A caution: neighbouring months are similar
+
+The test months were chosen at random, so most have a neighbouring month in the training data. That makes the test accuracy look better than it would be for a new period of time.
+
+- To **describe** which commodities changed between periods, as here, this is fine
+- To **predict** future periods, hold out whole blocks of time instead, such as the last few years
+- `rsample` has functions for this, such as `initial_time_split()` and `sliding_period()`
+
+::: {.info}
+**Teaching tip:** ask students why the accuracy of the tree and the forest might be too optimistic. Spotting this kind of leak between training and test data is an important skill.
+:::
+
+## Generalised additive models (GAMs)
+
+A GAM replaces straight lines with smooth curves, `s()`, fitted by `mgcv`. Model the **total** exports over time, with a smooth trend and a **cyclic** month effect:
+
+:::: columns
+::: column
+
+```{r}
+#| label: generalised-additive-models
+#| code-fold: false
+exports_total <- exports |>
+  filter(commodity == "_T") |>
+  mutate(date = as.Date(month),
+         time = year(date) + (month(date) - 1) / 12,
+         mon = month(date))
+gam_fit <- gen_additive_mod() |>
+  set_engine("mgcv") |>
+  set_mode("regression") |>
+  fit(log10(value) ~ s(time, k = 30) +
+        s(mon, bs = "cc", k = 6),
+      data = exports_total)
+```
+
+`bs = "cc"` makes the month curve **cyclic**: December joins up with January.
+
+:::
+::: column
+
+```{r}
+#| label: generalised-additive-models-2
+#| fig-width: 6
+#| fig-height: 4.5
+exports_total |>
+  bind_cols(predict(gam_fit, exports_total)) |>
+  ggplot(aes(x = as.Date(month))) +
+  geom_vline(data = events, aes(xintercept = start),
+             colour = "#D93F00", linetype = 2) +
+  geom_line(aes(y = log10(value)), colour = "grey60") +
+  geom_line(aes(y = .pred), colour = "#027EB6") +
+  labs(x = NULL, y = "log10 total exports")
+```
+
+:::
+::::
+
+## Workflows
+
+A **workflow** keeps the model and its formula together, so they can be fitted, predicted and reused as one object:
+
+:::: columns
+::: column
+
+```{r}
+#| label: workflows
+#| code-fold: false
+forest_wf <- workflow() |>
+  add_formula(period ~ .) |>
+  add_model(forest_spec)
+set.seed(1214)
+forest_wf_fit <- fit(forest_wf, data = exports_train)
+predict(forest_wf_fit, exports_test) |> head(3)
+```
+
+:::
+::: column
+
+- Later, pre-processing steps such as scaling or making dummy variables (the `recipes` package) are added to the workflow, so they are applied the same way to the training and test data
+- `fit_resamples()`, from the `tune` package, fits a workflow to each fold of a cross-validation (Day 5)
+
+:::
+::::
+
+## Teaching predictive models
+
+- Start with a **question** that matters to students, and data they recognise
+- Always compare with the **null model**: what accuracy comes from always predicting the most common class?
+- Look inside the models: the tree's splits, and the forest's important variables, often say more than the accuracy
+- Be honest about the test set: what kind of new data does it represent?
+- The tidymodels interface means students learn one pattern, specify, fit, predict and measure, and reuse it for every model
+
+::: {.info}
+**Teaching tip:** have students change one line, the model specification, and watch everything else still work.
+:::
 
 ## Session 3: Exercises {.exercise-slide .center style="text-align: center;"}
 
 ## Exercises
 
-::: {.info}
-*Exercises to come.*
+::: {.smaller}
+
+1. **Poisson regression.** Fit a Poisson GLM to TB cases over time in Fiji. Use `tidy()` to find the yearly change, and `glance()` to check for overdispersion. Refit with `quasipoisson` if needed: how do the confidence intervals change?
+2. **Many models.** Using the `tb_trends` code, which countries' TB cases are rising fastest? Make the plot again using only years since 2010. Does the order change?
+3. **Logistic regression.** Use `predict(recorders_glm, newdata = ..., type = "response")` to find the probability that an observation at Apia (longitude -171.76, latitude -13.83) was made by Marisa Agarwal. Remember `east` and `north` are in tenths of a degree.
+4. **A regression tree.** Use `decision_tree()` in `"regression"` mode to predict crop yield from `country` and `year`. Plot the tree with `rpart.plot`.
+5. **Compare.** Fit random forests to the exports data with `trees = 50` and `trees = 1000`. Compare their accuracy, and their ten most important commodities. What changes?
+6. **Without the big two.** Remove HS 85 and HS 27 from the predictors, and fit the forest again. Can it still tell the periods apart? Which commodities become important?
+
+:::
+
+## Solutions to exercises 1 and 6
+
+::: {.panel-tabset}
+
+### 1
+
+```{r}
+#| label: solutions-exercises-1
+#| eval: false
+tb_fiji <- tb |> filter(country == "Fiji", year >= 1990)
+fiji_pois <- glm(c_newinc ~ year, family = poisson,
+                 data = tb_fiji)
+tidy(fiji_pois, exponentiate = TRUE, conf.int = TRUE)
+glance(fiji_pois) |> mutate(dispersion = deviance / df.residual)
+fiji_quasi <- glm(c_newinc ~ year, family = quasipoisson,
+                  data = tb_fiji)
+tidy(fiji_quasi, exponentiate = TRUE, conf.int = TRUE)
+```
+
+### 6
+
+```{r}
+#| label: solutions-exercises-6
+#| eval: false
+set.seed(1214)
+forest_small <- forest_spec |>
+  fit(period ~ ., data = select(exports_train, -HS_85, -HS_27))
+exports_test |>
+  bind_cols(predict(forest_small, exports_test)) |>
+  accuracy(period, .pred_class)
+forest_small |>
+  extract_fit_engine() |>
+  randomForest::importance(scale = FALSE) |>
+  as_tibble(rownames = "commodity") |>
+  slice_max(MeanDecreaseAccuracy, n = 10)
+```
+
 :::
 
 ## Teaching it {.teaching-slide .center style="text-align: center;"}
@@ -189,6 +949,11 @@ Where do students get stuck? How would you explain it?
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
 - [Quarto](https://quarto.org)
+- [broom](https://broom.tidymodels.org) and [Tidy Modeling with R](https://www.tmwr.org)
+- [tidymodels: get started](https://www.tidymodels.org/start/)
+- [An Introduction to Statistical Learning](https://www.statlearning.com): GLMs, trees, forests and GAMs
+- [Introduction to Machine Learning (ETC3250/5250)](https://iml.numbat.space/)
+- [Samoa Bureau of Statistics data](https://data.sbs.gov.ws), and the [Harmonized System chapters](https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx)
 
 :::
 

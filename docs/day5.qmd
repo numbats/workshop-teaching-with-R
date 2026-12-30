@@ -31,15 +31,19 @@ source("libraries.R")
 source("chunk_options_and_themes.R")
 ```
 
-## Got a question, or a comment?
+## A reminder
 
 <br><br>
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+✋ Questions and comments are welcome [any time]{.monash-blue2}: just raise your hand.
+
+<br>
+
+🛠️ We'll keep [breaking things and fixing things]{.monash-orange2}. Don't be afraid of error messages.
 
 <br><br>
 
-[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+👣 **Everything that you see in these slides can be reproduced using the code embedded in the slides.** All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 ## Today
 
@@ -49,13 +53,19 @@ source("chunk_options_and_themes.R")
 **Session 1** [9:00 - 10:30]{.smaller}
 
 - Computing summaries
-- Simulation, permutation, bootstrapping
+- Simulation
+- Bootstrapping (`rsample`)
+- Permutation tests
 
 **Session 2** [11:00 - 12:30]{.smaller}
 
-- Fitting linear models
+- Fitting linear models, and tidy results with `broom`
 - Model diagnostics
+- Cross-validation (`rsample`)
 - Time series models
+
+:::
+::: column
 
 **Session 3** [13:30 - 15:30]{.smaller}
 
@@ -64,62 +74,762 @@ source("chunk_options_and_themes.R")
 - Daily assessment
 
 :::
-::: column
-
-**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
-
-All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
-
-:::
 ::::
 
 ## Session 1 {.transition-slide .center style="text-align: center;"}
 
 ## Computing summaries
 
-::: {.info}
-*Content to come.*
-:::
+A **summary statistic** reduces many numbers to one. Different statistics describe different features:
+
+| Feature | Statistics | In R |
+|:--|:--|:--|
+| centre | mean, median | `mean()`, `median()` |
+| spread | standard deviation, interquartile range | `sd()`, `IQR()` |
+| position | minimum, maximum, quantiles | `min()`, `max()`, `quantile()` |
+| count | number of values, number missing | `n()`, `sum(is.na(x))` |
+| relationship | correlation | `cor()` |
+
+Remember `na.rm = TRUE` when there are missing values (Day 2).
+
+## Mean or median?
+
+Is Manu Samoa usually winning or losing against an opponent?
+
+:::: columns
+::: column
 
 ```{r}
-#| label: computing-summaries
-# example code
+#| label: mean-median
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+rugby |>
+  summarise(mean = mean(diff), median = median(diff))
+rugby |>
+  arrange(diff) |>
+  select(opponent, played, won, diff) |>
+  head(3)
 ```
 
-## Simulation, permutation, bootstrapping
-
-::: {.info}
-*Content to come.*
 :::
+::: column
 
 ```{r}
-#| label: simulation-permutation-bootstrapping
-# example code
+#| label: mean-median-2
+#| fig-width: 6
+#| fig-height: 3.5
+ggplot(rugby, aes(x = diff)) +
+  geom_dotplot(binwidth = 15, fill = "#027EB6") +
+  geom_vline(xintercept = c(mean(rugby$diff),
+                            median(rugby$diff)),
+             linetype = c(2, 1)) +
+  labs(x = "Points difference (for - against)", y = NULL) +
+  theme(axis.text.y = element_blank())
 ```
+
+[The mean (dashed) is pulled below zero by two very large losses. The median (solid) says Samoa usually comes out ahead.]{.monash-blue2}
+
+:::
+::::
+
+## Summaries for groups
+
+`summarise()` with `.by` computes the same summaries for each group (Day 1):
+
+```{r}
+#| label: summaries-groups
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
+  select(country = `Pacific Island Countries and territories`,
+         year = TIME_PERIOD, yield = OBS_VALUE)
+crop_yield |>
+  summarise(n = n(), mean = mean(yield), median = median(yield),
+            sd = sd(yield), iqr = IQR(yield), .by = country) |>
+  arrange(desc(median)) |>
+  head(5)
+```
+
+[Why is Fiji's standard deviation so large? Look back at the Day 3 plots.]{.monash-orange2}
+
+## Averages of averages
+
+What percentage of its matches has Manu Samoa won?
+
+:::: columns
+::: column
+
+```{r}
+#| label: averages-averages
+rugby |>
+  summarise(
+    mean_of_pct = mean(win_pct),
+    overall_pct = 100 * sum(won) / sum(played),
+    weighted = weighted.mean(win_pct, played))
+```
+
+:::
+::: column
+
+- The mean of `win_pct` gives every opponent the same weight: one match against Belgium counts as much as 57 against Fiji
+- The overall percentage counts every **match** once
+- They answer different questions. Ask students which one the question needs
+
+:::
+::::
+
+::: {.info}
+**Teaching tip:** summary statistics hide the data. Show a plot of the data with the summary, and ask what the summary misses.
+:::
+
+## Simulation: why?
+
+**Simulation** generates data from a model we choose, to see what results that model gives:
+
+- answer probability questions when the maths is hard
+- see how much a statistic varies from sample to sample
+- check that a method works, on data where we know the truth
+- learn by experiment: change the assumptions, and see what happens
+
+R has functions for random numbers from many distributions:
+
+```{r}
+#| label: simulation-why
+#| code-fold: false
+set.seed(2027)
+rnorm(5, mean = 0, sd = 1)
+rbinom(5, size = 10, prob = 0.45)
+sample(c("win", "lose"), size = 5, replace = TRUE)
+```
+
+[`set.seed()` makes random numbers reproducible: the same seed gives the same numbers.]{.monash-blue2}
+
+## Simulating a season
+
+Manu Samoa has won 45% of its matches. If each match is won with probability 0.45, how likely are 7 or more wins in a 10-match season?
+
+:::: columns
+::: column
+
+```{r}
+#| label: simulating-season
+#| fig-width: 6
+#| fig-height: 3.5
+set.seed(2)
+seasons <- tibble(
+  wins = rbinom(10000, size = 10, prob = 0.45))
+ggplot(seasons, aes(x = wins)) +
+  geom_bar(fill = "#027EB6") +
+  scale_x_continuous(breaks = 0:10) +
+  labs(x = "Wins in a 10-match season",
+       y = "Number of seasons")
+```
+
+:::
+::: column
+
+```{r}
+#| label: simulating-season-2
+#| code-fold: false
+mean(seasons$wins >= 7)
+1 - pbinom(6, size = 10, prob = 0.45)
+```
+
+The simulation gives almost the same answer as the binomial formula.
+
+[What assumptions does this model make? Are they realistic for rugby?]{.monash-orange2}
+
+:::
+::::
+
+## Simulating a sampling distribution
+
+Crop yields are skewed. What does the **mean** of a random sample of yields look like, for different sample sizes?
+
+```{r}
+#| label: simulating-sampling-distribution
+#| fig-width: 12
+#| fig-height: 4
+#| out-width: 85%
+set.seed(15)
+sample_means <- expand_grid(n = c(2, 5, 30), rep = 1:2000) |>
+  mutate(mean = map_dbl(n, \(k) mean(sample(crop_yield$yield, k))))
+ggplot(sample_means, aes(x = mean)) +
+  geom_histogram(bins = 50, fill = "#027EB6") +
+  facet_wrap(~n, scales = "free_y",
+             labeller = label_both) +
+  labs(x = "Sample mean yield", y = NULL)
+```
+
+[As the sample size grows, the distribution of the mean becomes narrower and more symmetric: the central limit theorem, seen by simulation.]{.monash-blue2}
+
+::: {.info}
+**Teaching tip:** students can discover the central limit theorem themselves, by changing `n` and re-running the code.
+:::
+
+## Re-sampling methods
+
+Re-use the data you have, to learn how much a result might change with new data:
+
+- **Bootstrap**: sample the rows **with replacement**, to get the uncertainty of an estimate, such as a confidence interval
+- **Cross-validation**: split the data into parts, fit on some and check on the rest, to see how well a model predicts new data (Session 2)
+- **Permutation**: shuffle one variable, to see what "no relationship" looks like (after the bootstrap)
+
+## Bootstrap: the idea
+
+A **bootstrap sample** is the same size as the data, made by sampling the rows **with replacement**:
+
+:::: columns
+::: column
+
+Imagine a bag of balls, numbered 1 to $n$:
+
+1. Pick a ball, and write down its number
+2. **Put it back**, and pick again
+3. Repeat $n$ times
+
+Some rows appear more than once, and some not at all. The rows left out are the **out-of-bag** sample.
+
+:::
+::: column
+
+```{r}
+#| label: bootstrap-idea
+#| code-fold: false
+library(rsample)
+set.seed(115)
+tiny <- tibble(id = 1:10)
+tiny_boot <- bootstraps(tiny, times = 3)
+analysis(tiny_boot$splits[[1]])$id |> sort()
+assessment(tiny_boot$splits[[1]])$id
+```
+
+[Which rows were chosen twice? Which are out-of-bag?]{.monash-orange2}
+
+:::
+::::
+
+## Bootstrap: a confidence interval for the median
+
+What is Manu Samoa's typical points difference against an opponent? The median is 22, but how sure are we, with only 37 opponents?
+
+:::: columns
+::: column
+
+```{r}
+#| label: bootstrap-confidence-interval
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+median(rugby$diff)
+set.seed(2027)
+rugby_boot <- bootstraps(rugby, times = 1000)
+boot_medians <- map_dbl(rugby_boot$splits,
+  \(s) median(analysis(s)$diff))
+quantile(boot_medians, c(0.025, 0.975))
+```
+
+The middle 95% of the 1000 bootstrap medians gives a 95% confidence interval.
+
+:::
+::: column
+
+```{r}
+#| label: bootstrap-confidence-interval-2
+#| fig-width: 6
+#| fig-height: 4
+tibble(median = boot_medians) |>
+  ggplot(aes(x = median)) +
+  geom_histogram(binwidth = 2, fill = "#027EB6") +
+  geom_vline(xintercept = quantile(boot_medians,
+               c(0.025, 0.975)), linetype = 2) +
+  labs(x = "Bootstrap median points difference")
+```
+
+:::
+::::
+
+## When to use the bootstrap
+
+- When there is no simple formula for the standard error: a median, a ratio, a correlation, the coefficients of a complicated model
+- When the sample is small, or the data are not normal
+- It assumes the rows are **independent**. Values in a time series, such as a country's yield each year, are not: resampling them would break the pattern over time
+
+::: {.info}
+**Teaching tip:** students can build the idea by hand first, with a small data set and a for loop, before using `bootstraps()`.
+:::
+
+## Permutation: the idea
+
+To test whether two variables are related, **shuffle** (permute) one of them. This breaks any relationship, and shows what the statistic looks like by chance alone:
+
+1. Compute the statistic for the real data, such as a correlation
+2. Shuffle one variable, and compute it again. Repeat many times
+3. Compare: if the real value is unusual among the shuffled ones, the relationship is unlikely to be chance
+
+The shuffled values are the **null distribution**. Day 8's lineups use the same idea, with plots instead of numbers.
+
+## A permutation test
+
+Does Manu Samoa win less often against teams it plays more often?
+
+:::: columns
+::: column
+
+```{r}
+#| label: permutation-test
+#| code-fold: false
+observed <- cor(log(rugby$played), rugby$win_pct)
+observed
+set.seed(1)
+shuffled <- map_dbl(1:1000, \(i)
+  cor(log(rugby$played), sample(rugby$win_pct)))
+mean(abs(shuffled) >= abs(observed))
+```
+
+The last line is the **p-value**: the share of shuffles at least as extreme as the real data. None of the 1000 shuffles was as extreme, so p < 0.001.
+
+:::
+::: column
+
+```{r}
+#| label: permutation-test-2
+#| fig-width: 6
+#| fig-height: 4
+tibble(correlation = shuffled) |>
+  ggplot(aes(x = correlation)) +
+  geom_histogram(binwidth = 0.05, fill = "grey70") +
+  geom_vline(xintercept = observed,
+             colour = "#D93F00", linewidth = 1) +
+  labs(x = "Correlation, after shuffling win %")
+```
+
+[The real correlation (orange) is far outside the shuffled ones.]{.monash-blue2}
+
+:::
+::::
+
+## When to use permutation
+
+- Testing a relationship without assuming a distribution, such as normality
+- Any statistic can be used: a difference in medians, a correlation, a model's accuracy
+- The rows must be **exchangeable**: shuffling must make sense, so not for values in a time series
+- The `infer` package, from tidymodels, writes permutation tests and bootstrap intervals in the same steps: `specify()`, `hypothesise()`, `generate()`, `calculate()`
+
+::: {.info}
+**Teaching tip:** do it by hand first. Write the values on cards, shuffle them, and compute the statistic a few times as a class, before using the computer.
+:::
 
 ## Session 2 {.transition-slide .center style="text-align: center;"}
 
-## Fitting linear models
+## Fitting a linear model
 
-::: {.info}
-*Content to come.*
-:::
+Has crop yield in Samoa changed over time? `lm()` fits a straight line, `yield = β₀ + β₁ year`:
 
-```{r}
-#| label: fitting-linear-models
-# example code
-```
-
-## Model diagnostics
-
-::: {.info}
-*Content to come.*
-:::
+:::: columns
+::: column
 
 ```{r}
-#| label: model-diagnostics
-# example code
+#| label: fitting-linear-model
+#| code-fold: false
+crop_yield <- read_csv(
+  here::here("data", "spc-climate-change.csv")) |>
+  select(country = `Pacific Island Countries and territories`,
+         year = TIME_PERIOD, yield = OBS_VALUE)
+samoa <- crop_yield |> filter(country == "Samoa")
+samoa_lm <- lm(yield ~ year, data = samoa)
+samoa_lm
 ```
+
+:::
+::: column
+
+```{r}
+#| label: fitting-linear-model-2
+#| fig-width: 6
+#| fig-height: 4
+ggplot(samoa, aes(x = year, y = yield)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE,
+              colour = "#027EB6") +
+  labs(x = NULL, y = "Yield (kg per hectare)")
+```
+
+:::
+::::
+
+## `broom`: tidy model results
+
+`summary(samoa_lm)` prints a lot, but it is hard to use the numbers. `broom` turns model output into data frames:
+
+| Function | Gives | One row per |
+|:--|:--|:--|
+| `tidy()` | coefficients, standard errors, tests, confidence intervals | term |
+| `glance()` | fit statistics: R², σ, AIC, ... | model |
+| `augment()` | the data, with fitted values, residuals and diagnostics | observation |
+
+```{r}
+#| label: broom-tidy-model
+#| code-fold: false
+library(broom)
+```
+
+The same three functions work for `lm()`, `glm()` (Day 6), and many other models.
+
+## `tidy()`: the coefficients
+
+```{r}
+#| label: tidy-coefficients
+#| code-fold: false
+tidy(samoa_lm, conf.int = TRUE) |>
+  select(term, estimate, std.error, conf.low, conf.high)
+```
+
+- The `year` estimate: yield has risen by about 20 kg per hectare each year, on average
+- The 95% confidence interval, 9 to 31, doesn't include 0
+- Because the result is a data frame, it can be filtered, joined, and plotted
+
+[What does the intercept mean here? Why is it so strange?]{.monash-orange2}
+
+## `glance()`: how well does it fit?
+
+:::: columns
+::: column
+
+```{r}
+#| label: glance-fit
+#| code-fold: false
+glance(samoa_lm) |>
+  select(r.squared, sigma, AIC, nobs)
+```
+
+- **R²**: the share of the variation in yield explained by the model. Only 17% here
+- **σ** (`sigma`): the typical size of a residual, in kg per hectare
+- **AIC**: for comparing models; smaller is better
+
+:::
+::: column
+
+Compare a straight line with a cubic curve:
+
+```{r}
+#| label: glance-fit-2
+#| code-fold: false
+samoa_cubic <- lm(yield ~ poly(year, 3),
+                  data = samoa)
+bind_rows(linear = glance(samoa_lm),
+          cubic = glance(samoa_cubic),
+          .id = "model") |>
+  select(model, r.squared, adj.r.squared,
+         sigma, AIC)
+```
+
+[Session 2 uses cross-validation to choose how curved the trend should be.]{.monash-blue2}
+
+:::
+::::
+
+## Several predictors, and categories
+
+All 15 countries at once: log yield depends on year, with a different level for each country:
+
+```{r}
+#| label: several-predictors-categories
+#| code-fold: false
+all_lm <- lm(log10(yield) ~ year + country, data = crop_yield)
+tidy(all_lm) |> head(4)
+glance(all_lm) |> select(r.squared, sigma)
+```
+
+- `country` is a category, so R makes one coefficient for each country, compared with the first (Cook Islands)
+- On the log scale, the `year` coefficient is a percentage change: 10^0.00169 = 1.0039, so yields rise about 0.4% a year
+
+## `augment()`: fitted values and residuals
+
+`augment()` adds columns to the data, one row per observation:
+
+```{r}
+#| label: augment-fitted-values
+#| code-fold: false
+samoa_aug <- augment(samoa_lm)
+samoa_aug |> select(year, yield, .fitted, .resid, .hat, .cooksd) |> head(4)
+```
+
+| Column | Meaning |
+|:--|:--|
+| `.fitted` | the value the model predicts |
+| `.resid` | observed minus fitted |
+| `.hat` | **leverage**: how unusual the predictor values are |
+| `.cooksd` | **influence**: how much the fit would change without this point |
+
+## Model diagnostics: residuals against fitted values
+
+A good model leaves residuals with **no pattern**: centred on zero, with the same spread everywhere:
+
+:::: columns
+::: column
+
+```{r}
+#| label: model-diagnostics-residuals
+#| fig-width: 6
+#| fig-height: 4
+ggplot(samoa_aug, aes(x = .fitted, y = .resid)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point() +
+  geom_smooth(se = FALSE, colour = "#D93F00",
+              method = "loess") +
+  labs(x = "Fitted yield", y = "Residual")
+```
+
+:::
+::: column
+
+- The smooth curve shows a clear pattern: the straight line misses the rise and fall in yield
+- A curved trend is needed, such as the cubic, which raised R² from 0.17 to 0.72
+
+::: {.info}
+**Teaching tip:** because `augment()` returns a data frame, every diagnostic plot is just a ggplot (Day 3). `plot(samoa_lm)` gives quick base-R versions of the standard plots.
+:::
+
+:::
+::::
+
+## Are the residuals normal? Are they independent?
+
+:::: columns
+::: column
+
+A **normal Q-Q plot**: points near the line mean the residuals are close to normal
+
+```{r}
+#| label: residuals-normal-independent
+#| fig-width: 5
+#| fig-height: 4
+#| out-width: 85%
+ggplot(samoa_aug, aes(sample = .resid)) +
+  stat_qq() + stat_qq_line(colour = "#027EB6")
+```
+
+:::
+::: column
+
+**Residuals over time**: neighbouring years have similar residuals
+
+```{r}
+#| label: residuals-normal-independent-2
+#| fig-width: 5
+#| fig-height: 4
+#| out-width: 85%
+ggplot(samoa_aug, aes(x = year, y = .resid)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line() + geom_point()
+```
+
+:::
+::::
+
+[The residuals in neighbouring years are strongly related, so they aren't independent. This is why time series need their own models (later today).]{.monash-blue2}
+
+## Unusual and influential points
+
+:::: columns
+::: column
+
+```{r}
+#| label: unusual-influential-points
+#| fig-width: 6
+#| fig-height: 4
+ggplot(samoa_aug, aes(x = .hat, y = .resid,
+                      size = .cooksd)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point(alpha = 0.6) +
+  ggrepel::geom_text_repel(
+    data = slice_max(samoa_aug, .cooksd, n = 4),
+    aes(label = year), size = 3.5, show.legend = FALSE) +
+  labs(x = "Leverage", y = "Residual",
+       size = "Cook's distance")
+```
+
+:::
+::: column
+
+- **Leverage** (`.hat`): points at the ends of the range of `year` have more pull on the line
+- **Influence** (`.cooksd`): a point with both high leverage and a large residual changes the fit the most
+- The most influential years are 2021-2024: recent yields well below the line
+
+::: {.info}
+**Teaching tip:** ask students to refit without the most influential points, and compare the coefficients with `tidy()`.
+:::
+
+:::
+::::
+
+## How well will a model predict new data?
+
+A model always fits the data it was made from better than it fits new data. To check, hold some data back:
+
+- **Training/test split**: keep a part of the data aside, used only once, at the end, to check the final model. **Always do this**
+- Then, on the training data only:
+  - **$k$-fold cross-validation**: break the data into $k$ parts. Fit the model $k$ times, each time leaving out one part, and measure the error on that part
+  - **Leave-one-out**: the special case $k = n$, for very small data sets
+
+## A training/test split
+
+Hold back a quarter of Samoa's years as a test set, and fit a loess curve to the rest:
+
+:::: columns
+::: column
+
+```{r}
+#| label: training-test-split
+#| code-fold: false
+set.seed(1215)
+samoa_split <- initial_split(samoa, prop = 0.75)
+samoa_train <- training(samoa_split)
+samoa_test <- testing(samoa_split)
+samoa_split
+samoa_loess <- loess(yield ~ year, data = samoa_train,
+  span = 0.3,
+  control = loess.control(surface = "direct"))
+```
+
+`span` controls how wiggly the curve is: smaller is wigglier.
+
+:::
+::: column
+
+```{r}
+#| label: training-test-split-2
+#| fig-width: 6
+#| fig-height: 4.5
+loess_curve <- tibble(year = 1961:2024) |>
+  mutate(.fitted = predict(samoa_loess, pick(year)))
+bind_rows(training = samoa_train, test = samoa_test,
+          .id = "set") |>
+  ggplot(aes(x = year, y = yield)) +
+  geom_point(aes(colour = set), size = 2) +
+  geom_line(data = loess_curve, aes(y = .fitted)) +
+  labs(x = NULL, y = "Yield (kg per hectare)", colour = NULL)
+```
+
+:::
+::::
+
+## Training error versus test error
+
+How well does each span predict the years it hasn't seen?
+
+:::: columns
+::: column
+
+```{r}
+#| label: training-error-test
+rmse <- function(obs, pred) sqrt(mean((obs - pred)^2))
+tibble(span = c(0.1, 0.2, 0.5, 1)) |>
+  mutate(
+    fit = map(span, \(s) loess(yield ~ year,
+      data = samoa_train, span = s,
+      control = loess.control(surface = "direct"))),
+    training = map_dbl(fit, \(f)
+      rmse(samoa_train$yield, predict(f, samoa_train))),
+    test = map_dbl(fit, \(f)
+      rmse(samoa_test$yield, predict(f, samoa_test)))) |>
+  select(-fit) |>
+  mutate(across(c(training, test), round))
+```
+
+:::
+::: column
+
+- With `span = 0.1` the curve passes through every training point, so the training error is 0, but it predicts the test years badly: **overfitting**
+- The test error is lowest for a moderate span
+- One split is a single, noisy estimate. **Cross-validation** (next) averages over many splits
+
+[A random split tests filling in missing years. To test **forecasting**, hold out the last few years instead.]{.monash-blue2}
+
+:::
+::::
+
+## $k$-fold cross-validation
+
+How wiggly should the trend in Samoa's crop yield be? Fit polynomials of degree 1 to 10, and compare their errors with 10-fold cross-validation:
+
+:::: columns
+::: column
+
+```{r}
+#| label: k-fold-cross-validation
+samoa <- read_csv(here::here("data", "spc-climate-change.csv")) |>
+  select(country = `Pacific Island Countries and territories`,
+         year = TIME_PERIOD, yield = OBS_VALUE) |>
+  filter(country == "Samoa")
+set.seed(1028)
+samoa_folds <- vfold_cv(samoa, v = 10)
+samoa_folds |> head(3)
+```
+
+:::
+::: column
+
+Each fold fits the model to 90% of the years, and predicts the other 10%:
+
+```{r}
+#| label: k-fold-cross-validation-2
+cv_rmse <- function(degree) {
+  map_dbl(samoa_folds$splits, \(s) {
+    fit <- lm(yield ~ poly(year, degree),
+              data = analysis(s))
+    held_out <- assessment(s)
+    sqrt(mean((held_out$yield -
+               predict(fit, held_out))^2))
+  }) |> mean()
+}
+cv_rmse(1)
+cv_rmse(3)
+```
+
+:::
+::::
+
+## Training error versus cross-validation error
+
+:::: columns
+::: column
+
+```{r}
+#| label: training-error-versus
+#| fig-width: 6
+#| fig-height: 4.5
+train_rmse <- function(degree) {
+  fit <- lm(yield ~ poly(year, degree), data = samoa)
+  sqrt(mean(residuals(fit)^2))
+}
+errors <- tibble(degree = 1:10) |>
+  mutate(training = map_dbl(degree, train_rmse),
+         `cross-validation` = map_dbl(degree, cv_rmse)) |>
+  pivot_longer(-degree, names_to = "error",
+               values_to = "rmse")
+ggplot(errors, aes(x = degree, y = rmse, colour = error)) +
+  geom_point() + geom_line() +
+  scale_x_continuous(breaks = 1:10)
+```
+
+:::
+::: column
+
+- Training error keeps falling as the model gets more flexible
+- Cross-validation error falls, then levels off, then rises: the flexible models start to fit noise
+- Choose the **simplest** model with close to the lowest cross-validation error: degree 3
+
+::: {.info}
+**Teaching tip:** students often choose the model with the smallest training error. This plot shows why that doesn't work.
+:::
+
+:::
+::::
+
+## Where is cross-validation used?
+
+- **Choosing a model**: which predictors, or which type of model, predicts best (Day 6)
+- **Tuning**: choosing a setting, such as a polynomial degree, the depth of a tree, or how smooth a curve is
+- **Estimating the error on new data**, by averaging over many splits rather than relying on one
+
+After choosing, refit the final model to **all** of the training data, and check it once on the test set.
 
 ## Time series models
 
@@ -165,6 +875,10 @@ Where do students get stuck? How would you explain it?
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
 - [Quarto](https://quarto.org)
+- [infer: tidy statistical inference](https://infer.tidymodels.org), and [Introduction to Modern Statistics](https://openintro-ims.netlify.app): simulation, bootstrap and permutation
+- [broom](https://broom.tidymodels.org), and [R for Data Science: model basics](https://r4ds.had.co.nz/model-basics.html)
+- [Tidy Modeling with R: resampling](https://www.tmwr.org/resampling) and [rsample](https://rsample.tidymodels.org)
+- [Introduction to Machine Learning (ETC3250/5250), week 3](https://iml.numbat.space/)
 
 :::
 

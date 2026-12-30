@@ -31,15 +31,19 @@ source("libraries.R")
 source("chunk_options_and_themes.R")
 ```
 
-## Got a question, or a comment?
+## A reminder
 
 <br><br>
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+✋ Questions and comments are welcome [any time]{.monash-blue2}: just raise your hand.
+
+<br>
+
+🛠️ We'll keep [breaking things and fixing things]{.monash-orange2}. Don't be afraid of error messages.
 
 <br><br>
 
-[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+👣 **Everything that you see in these slides can be reproduced using the code embedded in the slides.** All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 ## Today
 
@@ -48,13 +52,17 @@ source("chunk_options_and_themes.R")
 
 **Session 1** [9:00 - 10:30]{.smaller}
 
-- Writing reproducible reports (`quarto`)
-- Making slides that contain the code (`quarto`)
-- Writing academic articles reproducibly (`quarto`, and academic templates)
+- Project organisation and file structure conventions
+- Writing reproducible reports (`quarto`): markdown, code chunks, inline code, figures and tables
 
 **Session 2** [11:00 - 12:30]{.smaller}
 
-- Project organisation and file structure conventions
+- More `quarto`: document options, callouts, equations, citations, parameterised reports
+- Making slides that contain the code (`quarto`)
+
+:::
+::: column
+
 - Managing package versions (`renv`)
 - Basic version control (commit, push and pull, with GitHub Desktop)
 
@@ -65,286 +73,9 @@ source("chunk_options_and_themes.R")
 - Daily assessment
 
 :::
-::: column
-
-**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
-
-All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
-
-:::
 ::::
 
 ## Session 1 {.transition-slide .center style="text-align: center;"}
-
-## The toolbox
-
-![](images/workflow/r_quarto_github_reproducible_workflow.svg){width="75%" fig-align="center" fig-alt="Diagram of the workflow. On your laptop, raw data files are analysed and plotted in R, then written up and rendered with Quarto into outputs such as a paper and slides. Work is committed and pushed to GitHub, and changes are pulled back. GitHub stores, shares and tracks everything, keeps a history so any change can be undone, and supports collaboration through issues and reviews."}
-
-## One source, many outputs
-
-A Quarto file (`.qmd`) holds your **text**, your **code** and your **settings**. Render it to whatever you need:
-
-```text
-data/ --> scripts/ --> paper.qmd  --> paper.pdf, paper.html, paper.docx
-                       slides.qmd --> slides.html
-```
-
-Change the data or the analysis, render again, and every figure, number and table updates.
-
-::: {.info}
-**Teaching tip:** every slide deck in this workshop is a Quarto file, and the code on each slide made the output beside it. Students can download the `.qmd` and run it themselves.
-:::
-
-## Anatomy of a Quarto document
-
-:::: columns
-::: {.column width="60%"}
-
-````markdown
----
-title: "Crop yield in Samoa"
-author: "Your Name"
-format: html
-bibliography: references.bib
----
-
-## Results
-
-Crop yield has been measured since 1961 [@spc2025].
-
-```{{r}}
-#| label: fig-yield
-#| fig-cap: "Crop yield in Samoa, 1961-2024."
-library(ggplot2)
-ggplot(samoa, aes(x = year, y = yield)) + geom_line()
-```
-
-The average yield was `r knitr::inline_expr("round(mean(samoa$yield))")` kg per hectare
-(@fig-yield).
-````
-
-:::
-::: {.column width="40%"}
-
-Three parts:
-
-1. **YAML** settings at the top, between the `---` lines
-2. **Markdown** text: headings, lists, links, citations
-3. **R code chunks**, with options on `#|` lines
-
-Inline code, `` `r knitr::inline_expr("...")` ``, puts a computed number straight into a sentence.
-
-:::
-::::
-
-## Linking results to code
-
-| You write | You get |
-|:----------|:--------|
-| `#| label: fig-yield` in a chunk | a figure you can refer to |
-| `@fig-yield` | "Figure 1", with a link |
-| <code>&#96;r round(x, 1)&#96;</code> | the computed value in your sentence |
-| `[@spc2025]` | a formatted citation, and a reference list |
-
-No copying numbers from output into Word, so no transcription errors.
-
-::: {.fragment}
-[The label must start with `fig-`, or the cross-reference won't work. Tables use `tbl-`.]{.monash-orange2}
-:::
-
-## This slide is a Quarto document too
-
-:::: columns
-::: column
-
-```{r}
-#| label: fig-samoa-yield
-#| fig-cap: "Crop yield in Samoa, 1961-2024."
-#| fig-width: 6
-#| fig-height: 3.5
-samoa <- read_csv("data/spc-climate-change.csv") |>
-  select(country = `Pacific Island Countries and territories`,
-         year = TIME_PERIOD, yield = OBS_VALUE) |>
-  filter(country == "Samoa")
-ggplot(samoa, aes(x = year, y = yield)) +
-  geom_line(colour = "#027EB6")
-```
-
-:::
-::: column
-
-The average yield was `r round(mean(samoa$yield))` kg per hectare, and the highest was `r round(max(samoa$yield))`, in `r samoa$year[which.max(samoa$yield)]` (@fig-samoa-yield).
-
-<br>
-
-These numbers were computed when the slides were rendered. If the data changes, so does the sentence.
-
-:::
-::::
-
-## Render a report {.activity-slide}
-
-::: {.callout-tip}
-## Steps
-
-1. In RStudio or Positron, **File > New File > Quarto Document**, with HTML output. Save it as `report.qmd` in a folder with a copy of one of the workshop data files
-2. Replace the example with a short report on the data: a heading, a sentence, and a code chunk that makes a plot
-3. Give the plot a `fig-` label and a caption, and refer to it in the text
-4. Add an inline calculation, such as a mean, and click **Render**
-5. Change the calculation to the **median**, render again, and watch the number change
-:::
-
-::: {.small}
-Common problems: a package isn't installed, the data file is in another folder, or a blank line is missing around a chunk.
-:::
-
-## Choosing the output format
-
-:::: columns
-::: column
-
-**Formats are set in the YAML**
-
-```yaml
-format:
-  html: default
-  pdf: default
-  docx: default
-```
-
-Render all three with one click, or choose one from the **Render** menu. PDF needs LaTeX (TinyTeX, from the setup page).
-
-:::
-::: column
-
-**Hide the code in a report, keep it in the source**
-
-```yaml
-execute:
-  echo: false
-```
-
-in the YAML for the whole document, or `#| echo: false` in one chunk.
-
-`#| eval: false` shows code without running it, and `#| include: false` runs it without showing anything.
-
-:::
-::::
-
-## Making slides that contain the code
-
-Slides are another format: `format: revealjs`. Each `##` heading starts a new slide. Some chunk options that help when teaching:
-
-| Option | What it does |
-|:--|:--|
-| `#| code-fold: true` | hides the code behind a "Code" button, as in these slides |
-| `#| output-location: column` | puts the output beside the code |
-| `#| code-line-numbers: "2,3"` | highlights lines 2 and 3 |
-| `#| error: true` | shows an error message without stopping the render |
-| `#| fig-alt: "..."` | alt text for the figure (Day 8) |
-
-::: {.info}
-**Teaching tip:** `error: true` lets you show students real error messages, and what they mean, inside your slides.
-:::
-
-## Code beside its output
-
-```{r}
-#| label: code-beside-output
-#| output-location: column
-#| code-fold: false
-#| code-line-numbers: "3"
-#| fig-width: 6
-#| fig-height: 4
-ggplot(samoa, aes(x = year, y = yield)) +
-  geom_point(colour = "grey50") +
-  geom_smooth(se = FALSE, colour = "#027EB6")
-```
-
-[This slide uses `output-location: column`, and highlights line 3, the new layer.]{.monash-blue2}
-
-## Make slides {.activity-slide}
-
-::: {.callout-tip}
-## Steps
-
-1. Copy your `report.qmd` to `slides.qmd`, and change the format to `revealjs`
-2. Render it. Each `##` heading is now a slide
-3. Add `#| output-location: column` to your plot chunk, and render again
-4. Add a slide with code that makes an error, and use `#| error: true` so that it still renders
-:::
-
-## Citations
-
-- Keep references in a **`.bib` file**, exported from Zotero, EndNote or Mendeley, and name it in the YAML: `bibliography: references.bib`
-- `[@key]` cites in brackets, `@key` cites in the sentence
-- Change the citation style with a **CSL file**: `csl: journal.csl` ([Zotero style repository](https://www.zotero.org/styles))
-
-**Always cite the software you used.** R gives the citation for itself, and for each package:
-
-```{r}
-#| label: citations
-#| code-fold: false
-toBibtex(citation("ggplot2"))
-```
-
-## Writing academic articles: journal templates
-
-Many journals have a ready-made Quarto format. One command, in the **Terminal**, gives a starter article:
-
-```bash
-quarto use template quarto-journals/jasa
-```
-
-::: {.small}
-
-- Quarto asks whether you trust the template's authors: say yes for `quarto-journals`
-- Authors and affiliations are written **once**, in the YAML
-- Change journal by changing the format, for example to `jss-pdf`
-- More templates at [github.com/quarto-journals](https://github.com/quarto-journals), and the [Monash Quarto templates](https://github.com/quarto-monash) (thesis, slides, unit website, letter, report), which can be adapted for other institutions
-- Templates approximate the journal's style, so always check its author guidelines before submitting
-
-:::
-
-## Slow code chunks
-
-:::: columns
-::: column
-
-Save a slow result to a file, and only run the code if the file is missing:
-
-```r
-model_file <- here::here("data", "model.rds")
-
-if (!file.exists(model_file)) {
-  model <- fit_slow_model(dat)   # 20 minutes
-  saveRDS(model, model_file)
-} else {
-  model <- readRDS(model_file)
-}
-```
-
-The first render is slow; every render after is instant. Delete the file to rerun on purpose.
-
-:::
-::: column
-
-::: {.small}
-
-Other ways:
-
-| Approach | How | Watch out for |
-|:--|:--|:--|
-| Chunk cache | `#| cache: true` | reruns when the chunk changes, but not when an input file changes |
-| Freeze | `execute: freeze: auto` in `_quarto.yml` | only for Quarto projects, such as websites |
-| Pipeline | the `targets` package | more to learn, but it tracks what is out of date |
-
-:::
-
-:::
-::::
-
-## Session 2 {.transition-slide .center style="text-align: center;"}
 
 ## A project is a folder others can open
 
@@ -403,7 +134,7 @@ workshop-teaching-with-R/
 ::: column
 
 - Every day's slides start by sourcing the same two files, so the packages and plot theme are the same everywhere
-- `data-raw-scripts/` records how each data file was downloaded and cleaned, so it can be made again
+- `data-raw-scripts/` records how each data file was downloaded and cleaned, so it can be made again or updated
 - The rendered website goes in `docs/`, which GitHub publishes (Day 9)
 
 ::: {.info}
@@ -435,6 +166,787 @@ here::here("data", "samoa-rugby.csv")
 ```
 
 :::
+
+## The toolbox
+
+![](images/workflow/r_quarto_github_reproducible_workflow.svg){width="75%" fig-align="center" fig-alt="Diagram of the workflow. On your laptop, raw data files are analysed and plotted in R, then written up and rendered with Quarto into outputs such as a paper and slides. Work is committed and pushed to GitHub, and changes are pulled back. GitHub stores, shares and tracks everything, keeps a history so any change can be undone, and supports collaboration through issues and reviews."}
+
+## Writing reproducible reports with Quarto {.transition-slide .center style="text-align: center;"}
+
+
+
+## One source, many outputs
+
+A Quarto file (`.qmd`) holds your **text**, your **code** and your **settings**. Render it to whatever you need:
+
+```text
+data/ --> scripts/ --> paper.qmd  --> paper.pdf, paper.html, paper.docx
+                       slides.qmd --> slides.html
+```
+
+Change the data or the analysis, render again, and every figure, number and table updates.
+
+::: {.info}
+**Teaching tip:** every slide deck in this workshop is a Quarto file, and the code on each slide made the output beside it. Students can download the `.qmd` and run it themselves.
+:::
+
+## Anatomy of a Quarto document
+
+:::: columns
+::: {.column width="60%"}
+
+````markdown
+---
+title: "Crop yield in Samoa"
+author: "Your Name"
+format: html
+bibliography: references.bib
+---
+
+## Results
+
+Crop yield has been measured since 1961 [@spc2025].
+
+```{{r}}
+#| label: fig-yield
+#| fig-cap: "Crop yield in Samoa, 1961-2024."
+library(ggplot2)
+ggplot(samoa, aes(x = year, y = yield)) + geom_line()
+```
+
+The average yield was `r knitr::inline_expr("round(mean(samoa$yield))")` kg per hectare
+(@fig-yield).
+````
+
+:::
+::: {.column width="40%"}
+
+Three parts:
+
+1. **YAML** settings at the top, between the `---` lines
+2. **Markdown** text: headings, lists, links, citations
+3. **R code chunks**, with options on `#|` lines
+
+Inline code, `` `r knitr::inline_expr("...")` ``, puts a computed number straight into a sentence.
+
+:::
+::::
+
+## Markdown: formatting text
+
+:::: columns
+::: column
+
+**You write**
+
+```markdown
+## A heading
+
+Text in **bold**, *italic*, and `code`.
+
+- a bullet list
+- with two items
+
+1. a numbered list
+2. with two items
+
+A [link](https://quarto.org), and an image:
+
+![Manu Samoa](images/rugby.png)
+```
+
+:::
+::: column
+
+**You get**
+
+A heading, then text in **bold**, *italic*, and `code`.
+
+- a bullet list
+- with two items
+
+1. a numbered list
+2. with two items
+
+A [link](https://quarto.org), and an image.
+
+::: {.info}
+**Teaching tip:** markdown is plain text, so it works well with version control, and students can learn it in ten minutes.
+:::
+
+:::
+::::
+
+## Visual or source editing
+
+:::: columns
+::: column
+
+**Source mode** shows the plain text: the markdown, the YAML and the code.
+
+**Visual mode** looks like a word processor: bold text looks bold, and tables can be edited as tables. It writes the same markdown underneath.
+
+- **RStudio**: the **Source** and **Visual** buttons at the top of the editor
+- **Positron**: right-click in the file, and choose **Edit in Visual Mode**
+
+:::
+::: column
+
+Visual mode also helps with:
+
+- inserting citations from Zotero, or by DOI
+- inserting cross-references, tables and images from a menu
+- spell checking
+
+::: {.info}
+**Teaching tip:** students who are new to code often start more confidently in visual mode, and move to source mode as they learn the markdown.
+:::
+
+:::
+::::
+
+## Code chunks
+
+A chunk starts with ```` ```{r} ```` and ends with ```` ``` ````. Options go at the top, on lines starting `#|`:
+
+:::: columns
+::: column
+
+````markdown
+```{{r}}
+#| label: fig-samoa
+#| fig-cap: "Crop yield in Samoa."
+#| echo: false
+#| warning: false
+ggplot(samoa, aes(x = year, y = yield)) +
+  geom_line()
+```
+````
+
+Insert a chunk with **Ctrl+Alt+I** (Windows) or **Cmd+Option+I** (Mac). Run it with the green arrow, or **Ctrl/Cmd+Shift+Enter**.
+
+:::
+::: column
+
+| Option | Effect |
+|:--|:--|
+| `label` | names the chunk, for cross-references and errors |
+| `echo: false` | hides the code, shows the output |
+| `eval: false` | shows the code, doesn't run it |
+| `include: false` | runs the code, shows nothing |
+| `warning: false` | hides warnings |
+| `message: false` | hides messages, such as from `read_csv()` |
+| `error: true` | shows an error, and keeps rendering |
+
+:::
+::::
+
+## Chunk options in action
+
+:::: columns
+::: column
+
+`message: true`: the messages from `read_csv()` appear
+
+```{r}
+#| label: chunk-options-action
+#| message: true
+#| code-fold: false
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+```
+
+:::
+::: column
+
+`message: false`, the default in these slides
+
+```{r}
+#| label: chunk-options-action-2
+#| message: false
+#| code-fold: false
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+```
+
+:::
+::::
+
+::: {.info}
+**Teaching tip:** set options for a whole document in the YAML, under `execute:`, rather than repeating them in each chunk. These slides set them once, in `chunk_options_and_themes.R`.
+:::
+
+## Linking results to code
+
+| You write | You get |
+|:----------|:--------|
+| `#| label: fig-yield` in a chunk | a figure you can refer to |
+| `@fig-yield` | "Figure 1", with a link |
+| <code>&#96;r round(x, 1)&#96;</code> | the computed value in your sentence |
+| `[@spc2025]` | a formatted citation, and a reference list |
+
+No copying numbers from output into Word, so no transcription errors.
+
+::: {.fragment}
+[The label must start with `fig-`, or the cross-reference won't work. Tables use `tbl-`.]{.monash-orange2}
+:::
+
+## This slide is a Quarto document too
+
+:::: columns
+::: column
+
+```{r}
+#| label: fig-samoa-yield
+#| fig-cap: "Crop yield in Samoa, 1961-2024."
+#| fig-width: 6
+#| fig-height: 3.5
+samoa <- read_csv(here::here("data", "spc-climate-change.csv")) |>
+  select(country = `Pacific Island Countries and territories`,
+         year = TIME_PERIOD, yield = OBS_VALUE) |>
+  filter(country == "Samoa")
+ggplot(samoa, aes(x = year, y = yield)) +
+  geom_line(colour = "#027EB6")
+```
+
+:::
+::: column
+
+The average yield was `r round(mean(samoa$yield))` kg per hectare, and the highest was `r round(max(samoa$yield))`, in `r samoa$year[which.max(samoa$yield)]` (@fig-samoa-yield).
+
+<br>
+
+These numbers were computed when the slides were rendered. If the data changes, so does the sentence.
+
+:::
+::::
+
+## Formatting numbers in inline code
+
+Inline code gives the raw number, which may have too many digits, or no commas:
+
+:::: columns
+::: column
+
+```{r}
+#| label: formatting-numbers-inline
+#| code-fold: false
+total_games <- sum(rugby$played)
+win_rate <- sum(rugby$won) / total_games
+win_rate
+```
+
+:::
+::: column
+
+| You write | You get |
+|:--|:--|
+| <code>&#96;r win_rate&#96;</code> | `r win_rate` |
+| <code>&#96;r round(100 * win_rate)&#96;%</code> | `r round(100 * win_rate)`% |
+| <code>&#96;r scales::label_percent()(win_rate)&#96;</code> | `r scales::label_percent()(win_rate)` |
+| <code>&#96;r scales::label_comma()(40000)&#96;</code> | `r scales::label_comma()(40000)` |
+
+:::
+::::
+
+[Manu Samoa has won `r scales::label_percent()(win_rate)` of its `r total_games` test matches.]{.monash-blue2}
+
+## Figures
+
+:::: columns
+::: {.column width="40%"}
+
+| Option | Effect |
+|:--|:--|
+| `fig-cap` | a caption, numbered if the label starts with `fig-` |
+| `fig-width`, `fig-height` | size of the plot, in inches |
+| `out-width` | size on the page, such as `"80%"` |
+| `fig-alt` | alt text for screen readers (Day 8) |
+| `layout-ncol` | several plots side by side |
+
+:::
+::: {.column width="60%"}
+
+```{r}
+#| label: fig-rugby-two
+#| fig-cap: "Manu Samoa's test record."
+#| fig-subcap:
+#|   - "Games played"
+#|   - "Percentage won"
+#| layout-ncol: 2
+#| fig-width: 4
+#| fig-height: 4
+ggplot(rugby, aes(x = played)) +
+  geom_histogram(binwidth = 5)
+ggplot(rugby, aes(x = win_pct)) +
+  geom_histogram(binwidth = 10)
+```
+
+:::
+::::
+
+## Tables
+
+A table made in a chunk, with a `tbl-` label and a caption, can be cross-referenced like a figure: see @tbl-top-opponents.
+
+:::: columns
+::: column
+
+```{r}
+#| label: tbl-top-opponents
+#| tbl-cap: "Manu Samoa's most frequent opponents."
+rugby |>
+  arrange(desc(played)) |>
+  select(opponent, played, won, win_pct) |>
+  head(5) |>
+  knitr::kable(digits = 0)
+```
+
+:::
+::: column
+
+- `knitr::kable()` makes a simple table that works in every format
+- `gt` makes more polished tables (Day 3)
+- Markdown tables, like those on these slides, are for text you type yourself
+
+:::
+::::
+
+## Render a report {.activity-slide}
+
+::: {.callout-tip}
+## Steps
+
+1. In RStudio or Positron, **File > New File > Quarto Document**, with HTML output. Save it as `report.qmd` in a folder with a copy of one of the workshop data files
+2. Replace the example with a short report on the data: a heading, a sentence, and a code chunk that makes a plot
+3. Give the plot a `fig-` label and a caption, and refer to it in the text
+4. Add an inline calculation, such as a mean, and click **Render**
+5. Change the calculation to the **median**, render again, and watch the number change
+:::
+
+::: {.small}
+Common problems: a package isn't installed, the data file is in another folder, or a blank line is missing around a chunk.
+:::
+
+## Session 2 {.transition-slide .center style="text-align: center;"}
+
+## Choosing the output format
+
+:::: columns
+::: column
+
+**Formats are set in the YAML**
+
+```yaml
+format:
+  html: default
+  pdf: default
+  docx: default
+```
+
+Render all three with one click, or choose one from the **Render** menu. PDF needs LaTeX (TinyTeX, from the setup page).
+
+:::
+::: column
+
+**Hide the code in a report, keep it in the source**
+
+```yaml
+execute:
+  echo: false
+```
+
+in the YAML for the whole document, or `#| echo: false` in one chunk.
+
+`#| eval: false` shows code without running it, and `#| include: false` runs it without showing anything.
+
+:::
+::::
+
+## Useful document options
+
+These go in the YAML at the top of the document:
+
+:::: columns
+::: column
+
+```yaml
+---
+title: "Crop yield in the Pacific"
+author: "Your Name"
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    embed-resources: true
+    theme: cosmo
+---
+```
+
+:::
+::: column
+
+| Option | Effect |
+|:--|:--|
+| `toc: true` | a table of contents |
+| `number-sections: true` | numbered headings |
+| `code-fold: true` | code hidden behind a button |
+| `embed-resources: true` | one HTML file, with the images inside, to email or upload |
+| `theme` | the look: `cosmo`, `flatly`, `journal`, ... |
+| `date: today` | today's date, when rendered |
+
+:::
+::::
+
+## Callouts
+
+Callouts draw attention to a note, a tip or a warning:
+
+:::: columns
+::: column
+
+```markdown
+::: {.callout-tip}
+## Check your answer
+The mean should be about 5,000.
+:::
+
+::: {.callout-warning}
+Don't use `setwd()`!
+:::
+```
+
+The types are `note`, `tip`, `important`, `warning` and `caution`.
+
+:::
+::: column
+
+::: {.callout-tip}
+## Check your answer
+The mean should be about 5,000.
+:::
+
+::: {.callout-warning}
+Don't use `setwd()`!
+:::
+
+:::
+::::
+
+## Divs and spans: layout and style
+
+`:::` makes a **div**, a block with a class. `[text]{.class}` makes a **span**, for part of a line:
+
+:::: columns
+::: column
+
+```markdown
+:::: columns
+::: column
+Left column
+:::
+::: column
+Right column
+:::
+::::
+
+Some [important words]{.monash-orange2}.
+```
+
+:::
+::: column
+
+- `columns` and `column` put content side by side, as on this slide
+- the number of colons must match at the start and end of a div, and an outer div needs more colons than the divs inside it
+- the classes, such as `.monash-orange2`, come from the theme: these slides use `assets/monash.scss`
+
+:::
+::::
+
+## Equations
+
+Quarto writes mathematics with LaTeX: `$...$` in a line, and `$$...$$` on its own line.
+
+:::: columns
+::: column
+
+```markdown
+The sample mean is $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$.
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y
+$$
+```
+
+:::
+::: column
+
+The sample mean is $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$.
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y
+$$
+
+:::
+::::
+
+::: {.info}
+**Equations not showing properly in the browser?** HTML output uses MathJax to draw the maths. Right-click on an equation, choose **Math Settings > Math Renderer**, and pick **Common HTML** or **Preview HTML**. In Chrome this is often needed.
+:::
+
+**Teaching tip:** equations, code and output in one document means lecture notes, slides and exams stay consistent with each other.
+
+## Citations
+
+- Keep references in a **`.bib` file**, exported from Zotero, EndNote or Mendeley, and name it in the YAML: `bibliography: references.bib`
+- `[@key]` cites in brackets, `@key` cites in the sentence
+- Change the citation style with a **CSL file**: `csl: journal.csl` ([Zotero style repository](https://www.zotero.org/styles))
+
+**Always cite the software you used.** R gives the citation for itself, and for each package:
+
+```{r}
+#| label: citations
+#| code-fold: false
+toBibtex(citation("ggplot2"))
+```
+
+## Parameterised reports
+
+A **parameter** is a value that can change each time the document is rendered, such as the country:
+
+:::: columns
+::: column
+
+````markdown
+---
+title: "Crop yield report"
+params:
+  country: "Samoa"
+---
+
+```{{r}}
+country_yield <- crop_yield |>
+  filter(country == params$country)
+```
+
+# `r knitr::inline_expr("params$country")`
+
+The average yield was
+`r knitr::inline_expr("round(mean(country_yield$yield))")` kg per hectare.
+````
+
+:::
+::: column
+
+Render the same report for another country, without editing it:
+
+```bash
+quarto render report.qmd -P country:Tonga
+```
+
+or from R, with the `quarto` package:
+
+```r
+quarto::quarto_render("report.qmd",
+  execute_params = list(country = "Tonga"),
+  output_file = "report-tonga.html")
+```
+
+:::
+::::
+
+## One report for every country
+
+A loop renders a report for each of the 15 countries:
+
+```r
+countries <- unique(crop_yield$country)
+for (cntry in countries) {
+  quarto::quarto_render("report.qmd",
+    execute_params = list(country = cntry),
+    output_file = paste0("report-", cntry, ".html"))
+}
+```
+
+::: {.info}
+**Teaching tip:** parameters can give each student their own version of an assignment, such as a different country, a different subset of the data, or a different random seed, all from one file.
+:::
+
+## A parameterised report {.activity-slide}
+
+::: {.callout-tip}
+## Steps
+
+1. Add `params:` to the YAML of your `report.qmd`, with one parameter, such as `country: "Samoa"`
+2. Use `params$country` to filter the crop yield data, and in the title or a heading
+3. Render it, then render it again for another country with `quarto render report.qmd -P country:Fiji` in the Terminal
+4. Write a loop that makes a report for three countries
+:::
+
+::: {.small}
+Country names with spaces, such as `"Papua New Guinea"`, need quotes: `-P "country:Papua New Guinea"`.
+:::
+
+## Making slides that contain the code
+
+Slides are another format: `format: revealjs`. Each `##` heading starts a new slide. Some chunk options that help when teaching:
+
+| Option | What it does |
+|:--|:--|
+| `#| code-fold: true` | hides the code behind a "Code" button, as in these slides |
+| `#| output-location: column` | puts the output beside the code |
+| `#| code-line-numbers: "2,3"` | highlights lines 2 and 3 |
+| `#| error: true` | shows an error message without stopping the render |
+| `#| fig-alt: "..."` | alt text for the figure (Day 8) |
+
+::: {.info}
+**Presenting:** open the rendered `.html` file in a web browser, and press **F** for full screen. Press **Esc** to leave full screen. The arrow keys move between slides.
+:::
+
+**Teaching tip:** `error: true` lets you show students real error messages, and what they mean, inside your slides.
+
+## Code beside its output
+
+```{r}
+#| label: code-beside-output
+#| output-location: column
+#| code-fold: false
+#| code-line-numbers: "3"
+#| fig-width: 6
+#| fig-height: 4
+ggplot(samoa, aes(x = year, y = yield)) +
+  geom_point(colour = "grey50") +
+  geom_smooth(se = FALSE, colour = "#027EB6")
+```
+
+[This slide uses `output-location: column`, and highlights line 3, the new layer.]{.monash-blue2}
+
+## Slides: more features
+
+:::: columns
+::: column
+
+**Reveal items one at a time**
+
+```markdown
+::: {.incremental}
+- first point
+- second point
+:::
+
+::: {.fragment}
+This appears on the next click.
+:::
+```
+
+Or reveal every list in a deck: `incremental: true` under `revealjs:` in the YAML.
+
+:::
+::: column
+
+**Speaker notes**
+
+```markdown
+::: {.notes}
+Remind students about Day 1.
+:::
+```
+
+Press **S** during the talk to open the speaker view, with the notes and a timer.
+
+**Other keys:** **F** for full screen, **O** for an overview of all the slides, **E** to print to PDF.
+
+:::
+::::
+
+## Make slides {.activity-slide}
+
+::: {.callout-tip}
+## Steps
+
+1. Copy your `report.qmd` to `slides.qmd`, and change the format to `revealjs`
+2. Render it. Each `##` heading is now a slide
+3. Add `#| output-location: column` to your plot chunk, and render again
+4. Add a slide with code that makes an error, and use `#| error: true` so that it still renders
+5. Open `slides.html` in your web browser (in RStudio, click **Show in new window** in the Viewer), press **F** for full screen, and step through your slides. Press **Esc** to finish
+:::
+
+## Assignments and solutions from one file
+
+Write the questions and the solutions together, and choose what each version shows:
+
+:::: columns
+::: column
+
+````markdown
+1. Plot crop yield for Samoa.
+
+::: {.content-visible when-profile="solutions"}
+```{{r}}
+ggplot(samoa, aes(x = year, y = yield)) +
+  geom_line()
+```
+:::
+````
+
+:::
+::: column
+
+In a Quarto project, such as a course website (Day 9):
+
+```bash
+quarto render assignment.qmd
+quarto render assignment.qmd --profile solutions
+```
+
+The first command makes the version for students. The second also includes the solutions.
+
+::: {.info}
+**Teaching tip:** one file means the questions and solutions never get out of step when you fix a typo.
+:::
+
+:::
+::::
+
+## Slow code chunks
+
+:::: columns
+::: column
+
+Save a slow result to a file, and only run the code if the file is missing:
+
+```r
+model_file <- here::here("data", "model.rds")
+
+if (!file.exists(model_file)) {
+  model <- fit_slow_model(dat)   # 20 minutes
+  saveRDS(model, model_file)
+} else {
+  model <- readRDS(model_file)
+}
+```
+
+The first render is slow; every render after is instant. Delete the file to rerun on purpose.
+
+:::
+::: column
+
+::: {.small}
+
+Other ways:
+
+| Approach | How | Watch out for |
+|:--|:--|:--|
+| Chunk cache | `#| cache: true` | reruns when the chunk changes, but not when an input file changes |
+| Freeze | `execute: freeze: auto` in `_quarto.yml` | only for Quarto projects, such as websites |
+| Pipeline | the `targets` package | more to learn, but it tracks what is out of date |
+
+:::
+
+:::
+::::
+
+## Reproducible projects {.transition-slide .center style="text-align: center;"}
 
 ## Managing package versions with `renv`
 
@@ -738,7 +1250,7 @@ Work in the `shared-project` folder from this morning, with a partner if you lik
 
 1. **A reproducible report.** Write `report.qmd` about the rugby data. It should have a plot with a `fig-` label and caption, a cross-reference to it, an inline number (such as Manu Samoa's overall win percentage), and a citation of `ggplot2` from a `references.bib` file. Render it to HTML and to Word.
 2. **Slides from the same work.** Make `slides.qmd` with three slides from your report. Use `output-location: column` on one, and `error: true` to show one error message.
-3. **A journal template.** Run `quarto use template quarto-journals/jasa` in the Terminal, render the example, and replace a paragraph with your own text and a citation.
+3. **A parameterised report.** Add a `country` parameter to a crop yield report, and use a loop to render it for three countries.
 4. **Package versions.** Run `renv::init()` in your project. Open `renv.lock`: which version of `ggplot2` is recorded? Install or update a package, run `renv::status()`, then `renv::snapshot()`.
 5. **Version control.** Commit after each exercise, with a message that says what changed. Then look at the **History** tab in GitHub Desktop: can you see each change, line by line?
 6. **Undo.** Delete a line from your report, commit it, then use **Revert** in GitHub Desktop to bring it back.
@@ -821,7 +1333,7 @@ Where do students get stuck? How would you explain it?
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
 - [Quarto](https://quarto.org)
-- [Quarto gallery](https://quarto.org/docs/gallery/), [journal templates](https://quarto.org/docs/journals/) and [Monash Quarto templates](https://github.com/quarto-monash)
+- [Quarto gallery](https://quarto.org/docs/gallery/), and the Quarto guides to [parameters](https://quarto.org/docs/computations/parameters.html), [callouts](https://quarto.org/docs/authoring/callouts.html) and [presentations](https://quarto.org/docs/presentations/revealjs/)
 - [renv](https://rstudio.github.io/renv/) and [here](https://here.r-lib.org)
 - [Happy Git with R](https://happygitwithr.com) and [GitHub Skills](https://learn.github.com/skills)
 - [The Turing Way](https://book.the-turing-way.org): guidance on reproducible research

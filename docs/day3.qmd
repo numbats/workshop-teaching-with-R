@@ -31,15 +31,19 @@ source("libraries.R")
 source("chunk_options_and_themes.R")
 ```
 
-## Got a question, or a comment?
+## A reminder
 
 <br><br>
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+✋ Questions and comments are welcome [any time]{.monash-blue2}: just raise your hand.
+
+<br>
+
+🛠️ We'll keep [breaking things and fixing things]{.monash-orange2}. Don't be afraid of error messages.
 
 <br><br>
 
-[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+👣 **Everything that you see in these slides can be reproduced using the code embedded in the slides.** All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 ## Today
 
@@ -55,6 +59,10 @@ source("chunk_options_and_themes.R")
 **Session 2** [11:00 - 12:30]{.smaller}
 
 - Design principles: proximity, colour, ordering, doing the calculation, aspect ratio
+
+:::
+::: column
+
 - Time series and maps (`tsibble`, `sf`)
 - Styling and theming (`colorspace`, `patchwork`)
 - Making tables for presentation (`gt`)
@@ -64,13 +72,6 @@ source("chunk_options_and_themes.R")
 - Hands-on exercises: identify and fix poor plots
 - Teaching it: discussion
 - Daily assessment
-
-:::
-::: column
-
-**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
-
-All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 :::
 ::::
@@ -84,12 +85,13 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 
 ```{r}
 #| label: todays-data
-crop_yield <- read_csv("data/spc-climate-change.csv") |>
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
   select(country = `Pacific Island Countries and territories`,
          year = TIME_PERIOD, yield = OBS_VALUE)
-inat <- read_csv("data/samoa-inat.csv")
-rugby <- read_csv("data/samoa-rugby.csv")
-economy_jobs <- read_csv("data/SBS-employment-industry-n.csv") |>
+inat <- read_csv(here::here("data", "samoa-inat.csv"))
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+economy_jobs <- read_csv(
+  here::here("data", "SBS-employment-industry-n.csv")) |>
   select(freq = FREQ, industry = INDUSTRY,
          period = TIME_PERIOD, employed = OBS_VALUE)
 ```
@@ -110,7 +112,7 @@ Four of the data sets from Day 1, and one new one:
 
 ```{r}
 #| label: new-data-set-tb
-tb <- read_csv("data/who-tb-pacific.csv")
+tb <- read_csv(here::here("data", "who-tb-pacific.csv"))
 tb_sexage <- tb |>
   filter(year >= 2013) |>
   select(country, year, starts_with("newrel")) |>
@@ -1071,7 +1073,8 @@ The summary table from Day 1 (incidence per 100,000), ready for a report:
 ```{r}
 #| label: making-tables-presentation
 #| echo: false
-disease_10yr <- read_csv("data/dengue-zika-typhoid.csv") |>
+disease_10yr <- read_csv(
+  here::here("data", "dengue-zika-typhoid.csv")) |>
   filter(measure_name == "Incidence", year >= 2014) |>
   mutate(disease = case_when(
     cause_name == "Typhoid and paratyphoid" ~ "Typhoid",

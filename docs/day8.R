@@ -11,16 +11,16 @@ source("chunk_options_and_themes.R")
 #| label: todays-data
 library(ggdibbler)
 library(distributional)
-disease <- read_csv("data/dengue-zika-typhoid.csv") |>
+disease <- read_csv(here::here("data", "dengue-zika-typhoid.csv")) |>
   filter(measure_name == "Incidence") |>
   select(country = location_name, sex = sex_name, age = age_name,
          disease = cause_name, year, rate = val, lower, upper) |>
   mutate(rate_dist = dist_lognormal(log(rate),
            (log(upper) - log(lower)) / (2 * 1.96)))
-crop_yield <- read_csv("data/spc-climate-change.csv") |>
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
   select(country = `Pacific Island Countries and territories`,
          year = TIME_PERIOD, yield = OBS_VALUE)
-tb <- read_csv("data/who-tb-pacific.csv")
+tb <- read_csv(here::here("data", "who-tb-pacific.csv"))
 tb_pacific <- tb |>
   filter(year >= 2013) |>
   select(country, year, starts_with("newrel")) |>

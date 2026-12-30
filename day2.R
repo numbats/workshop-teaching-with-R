@@ -9,12 +9,13 @@ source("chunk_options_and_themes.R")
 
 ## -----------------------------------------------------------------------------
 #| label: todays-data
-rugby <- read_csv("data/samoa-rugby.csv")
-crop_yield <- read_csv("data/spc-climate-change.csv") |>
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
   select(country = `Pacific Island Countries and territories`,
          year = TIME_PERIOD, yield = OBS_VALUE)
-inat <- read_csv("data/samoa-inat.csv")
-economy_jobs <- read_csv("data/SBS-employment-industry-n.csv") |>
+inat <- read_csv(here::here("data", "samoa-inat.csv"))
+economy_jobs <- read_csv(
+  here::here("data", "SBS-employment-industry-n.csv")) |>
   select(freq = FREQ, industry = INDUSTRY,
          period = TIME_PERIOD, employed = OBS_VALUE)
 
@@ -263,7 +264,8 @@ crop_yield |>
 
 ## -----------------------------------------------------------------------------
 #| label: loops-doing-same
-files <- list.files("data", pattern = "\\.csv$", full.names = TRUE)
+files <- list.files(here::here("data"), pattern = "\\.csv$",
+                    full.names = TRUE)
 rows <- integer(length(files))        # make space for the answers
 for (i in seq_along(files)) {
   rows[i] <- nrow(read_csv(files[i]))
@@ -279,7 +281,7 @@ map_int(files, \(f) nrow(read_csv(f)))
 ## -----------------------------------------------------------------------------
 #| label: writing-functions
 #| eval: false
-# crop_yield <- read_csv("data/spc-climate-change.csv") |>
+# crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
 #   select(country = `Pacific Island Countries and territories`,
 #          year = TIME_PERIOD, yield = OBS_VALUE)
 
@@ -299,7 +301,7 @@ read_spc <- function(file) {
     select(country = `Pacific Island Countries and territories`,
            year = TIME_PERIOD, value = OBS_VALUE)
 }
-read_spc("data/spc-climate-change.csv")
+read_spc(here::here("data", "spc-climate-change.csv"))
 
 
 ## -----------------------------------------------------------------------------
@@ -314,7 +316,7 @@ read_spc <- function(file) {
     select(country = `Pacific Island Countries and territories`,
            year = TIME_PERIOD, value = OBS_VALUE)
 }
-read_spc("data/spc.csv")
+read_spc(here::here("data", "spc.csv"))
 })
 
 

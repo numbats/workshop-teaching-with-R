@@ -1073,8 +1073,10 @@ Di Cook, Mitchell O’Hara-Wild and Jack Jewson
 <h2>A reminder</h2>
 <p><br><br></p>
 <p>✋ Questions and comments are welcome <span class="monash-blue2">any time</span>: just raise your hand.</p>
-<p><br><br></p>
+<p><br></p>
 <p>🛠️ We’ll keep <span class="monash-orange2">breaking things and fixing things</span>. Don’t be afraid of error messages.</p>
+<p><br><br></p>
+<p>👣 <strong>Everything that you see in these slides can be reproduced using the code embedded in the slides.</strong> All materials are at <a href="https://numbats.github.io/workshop-teaching-with-R/">https://numbats.github.io/workshop-teaching-with-R/</a></p>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
@@ -1099,8 +1101,6 @@ Di Cook, Mitchell O’Hara-Wild and Jack Jewson
 <li>Teaching it: discussion</li>
 <li>Daily assessment</li>
 </ul>
-<p><strong>Everything that you see in these slides can be reproduced using the code embedded in the slides.</strong></p>
-<p>All materials are at <a href="https://numbats.github.io/workshop-teaching-with-R/">https://numbats.github.io/workshop-teaching-with-R/</a></p>
 </div></div>
 </section>
 <section id="session-1" class="slide level2 transition-slide center" style="text-align: center;">
@@ -1112,14 +1112,15 @@ Di Cook, Mitchell O’Hara-Wild and Jack Jewson
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a>rugby <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/samoa-rugby.csv&quot;</span>)</span>
-<span id="cb1-2"><a></a>crop_yield <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/spc-climate-change.csv&quot;</span>) <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a>rugby <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;samoa-rugby.csv&quot;</span>))</span>
+<span id="cb1-2"><a></a>crop_yield <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;spc-climate-change.csv&quot;</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb1-3"><a></a>  <span class="fu">select</span>(<span class="at">country =</span> <span class="st">`</span><span class="at">Pacific Island Countries and territories</span><span class="st">`</span>,</span>
 <span id="cb1-4"><a></a>         <span class="at">year =</span> TIME_PERIOD, <span class="at">yield =</span> OBS_VALUE)</span>
-<span id="cb1-5"><a></a>inat <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/samoa-inat.csv&quot;</span>)</span>
-<span id="cb1-6"><a></a>economy_jobs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/SBS-employment-industry-n.csv&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-7"><a></a>  <span class="fu">select</span>(<span class="at">freq =</span> FREQ, <span class="at">industry =</span> INDUSTRY,</span>
-<span id="cb1-8"><a></a>         <span class="at">period =</span> TIME_PERIOD, <span class="at">employed =</span> OBS_VALUE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a></a>inat <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;samoa-inat.csv&quot;</span>))</span>
+<span id="cb1-6"><a></a>economy_jobs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb1-7"><a></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;SBS-employment-industry-n.csv&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a></a>  <span class="fu">select</span>(<span class="at">freq =</span> FREQ, <span class="at">industry =</span> INDUSTRY,</span>
+<span id="cb1-9"><a></a>         <span class="at">period =</span> TIME_PERIOD, <span class="at">employed =</span> OBS_VALUE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Today is about what these objects are made of, and how to write code that works with them.</p>
@@ -1803,25 +1804,27 @@ Levels: Upolu Savai&#39;i</code></pre>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a></a>files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="st">&quot;data&quot;</span>, <span class="at">pattern =</span> <span class="st">&quot;</span><span class="sc">\\</span><span class="st">.csv$&quot;</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb93-2"><a></a>rows <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="fu">length</span>(files))        <span class="co"># make space for the answers</span></span>
-<span id="cb93-3"><a></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(files)) {</span>
-<span id="cb93-4"><a></a>  rows[i] <span class="ot">&lt;-</span> <span class="fu">nrow</span>(<span class="fu">read_csv</span>(files[i]))</span>
-<span id="cb93-5"><a></a>}</span>
-<span id="cb93-6"><a></a><span class="fu">tibble</span>(<span class="at">file =</span> <span class="fu">basename</span>(files), <span class="at">rows =</span> rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a></a>files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>), <span class="at">pattern =</span> <span class="st">&quot;</span><span class="sc">\\</span><span class="st">.csv$&quot;</span>,</span>
+<span id="cb93-2"><a></a>                    <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb93-3"><a></a>rows <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="fu">length</span>(files))        <span class="co"># make space for the answers</span></span>
+<span id="cb93-4"><a></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(files)) {</span>
+<span id="cb93-5"><a></a>  rows[i] <span class="ot">&lt;-</span> <span class="fu">nrow</span>(<span class="fu">read_csv</span>(files[i]))</span>
+<span id="cb93-6"><a></a>}</span>
+<span id="cb93-7"><a></a><span class="fu">tibble</span>(<span class="at">file =</span> <span class="fu">basename</span>(files), <span class="at">rows =</span> rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 8 × 2
+<pre><code># A tibble: 9 × 2
   file                               rows
   &lt;chr&gt;                             &lt;int&gt;
 1 dengue-zika-typhoid.csv            6120
-2 samoa-inat.csv                     3622
-3 samoa-rugby.csv                      37
-4 SBS-employment-industry-index.csv   780
-5 SBS-employment-industry-n.csv       780
-6 SBS-exports.csv                   92385
-7 spc-climate-change.csv              900
-8 who-tb-pacific.csv                  882</code></pre>
+2 hs-chapters.csv                      97
+3 samoa-inat.csv                     3622
+4 samoa-rugby.csv                      37
+5 SBS-employment-industry-index.csv   780
+6 SBS-employment-industry-n.csv       780
+7 SBS-exports.csv                   92385
+8 spc-climate-change.csv              900
+9 who-tb-pacific.csv                  882</code></pre>
 </div>
 </div>
 </section>
@@ -1834,7 +1837,7 @@ Levels: Upolu Savai&#39;i</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a></a><span class="fu">map_int</span>(files, \(f) <span class="fu">nrow</span>(<span class="fu">read_csv</span>(f)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  6120  3622    37   780   780 92385   900   882</code></pre>
+<pre><code>[1]  6120    97  3622    37   780   780 92385   900   882</code></pre>
 </div>
 </div>
 <ul>
@@ -1851,7 +1854,7 @@ Levels: Upolu Savai&#39;i</code></pre>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a></a>crop_yield <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/spc-climate-change.csv&quot;</span>) <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a></a>crop_yield <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;spc-climate-change.csv&quot;</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb97-2"><a></a>  <span class="fu">select</span>(<span class="at">country =</span> <span class="st">`</span><span class="at">Pacific Island Countries and territories</span><span class="st">`</span>,</span>
 <span id="cb97-3"><a></a>         <span class="at">year =</span> TIME_PERIOD, <span class="at">yield =</span> OBS_VALUE)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -1893,7 +1896,7 @@ Levels: Upolu Savai&#39;i</code></pre>
 <span id="cb100-3"><a></a>    <span class="fu">select</span>(<span class="at">country =</span> <span class="st">`</span><span class="at">Pacific Island Countries and territories</span><span class="st">`</span>,</span>
 <span id="cb100-4"><a></a>           <span class="at">year =</span> TIME_PERIOD, <span class="at">value =</span> OBS_VALUE)</span>
 <span id="cb100-5"><a></a>}</span>
-<span id="cb100-6"><a></a><span class="fu">read_spc</span>(<span class="st">&quot;data/spc-climate-change.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb100-6"><a></a><span class="fu">read_spc</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;spc-climate-change.csv&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 900 × 3
@@ -1928,11 +1931,11 @@ Levels: Upolu Savai&#39;i</code></pre>
 <span id="cb102-6"><a></a>    <span class="fu">select</span>(<span class="at">country =</span> <span class="st">`</span><span class="at">Pacific Island Countries and territories</span><span class="st">`</span>,</span>
 <span id="cb102-7"><a></a>           <span class="at">year =</span> TIME_PERIOD, <span class="at">value =</span> OBS_VALUE)</span>
 <span id="cb102-8"><a></a>}</span>
-<span id="cb102-9"><a></a><span class="fu">read_spc</span>(<span class="st">&quot;data/spc.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb102-9"><a></a><span class="fu">read_spc</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;spc.csv&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `read_spc()`:
-! Can&#39;t find the file data/spc.csv</code></pre>
+! Can&#39;t find the file /Users/cookd/talks/Samoa/workshop-teaching-with-R/data/spc.csv</code></pre>
 </div>
 </div>
 </section>
@@ -2082,9 +2085,9 @@ attr(,&quot;levels&quot;)
 
 function (object, ...) 
 standardGeneric(&quot;summary&quot;)
-&lt;environment: 0x96cc5b9d8&gt;
+&lt;environment: 0x776ec51f8&gt;
 Methods may be defined for arguments: object
-Use  showMethods(DBI:::summary)  for currently available ones where additionally to DBI, the &lt;pkg&gt; could also be &quot;validate&quot;.</code></pre>
+Use  showMethods(summary)  for currently available ones where additionally to validate, the &lt;pkg&gt; could also be &quot;DBI&quot;.</code></pre>
 </div>
 </div>
 <p><code>summary(islands_f)</code> runs <code>summary.factor()</code>, and <code>summary(rugby)</code> runs <code>summary.data.frame()</code>. Anything else runs <code>summary.default()</code>.</p>

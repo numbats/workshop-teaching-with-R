@@ -10,12 +10,12 @@ source("chunk_options_and_themes.R")
 ## -----------------------------------------------------------------------------
 #| label: reading-csv-file
 #| message: true
-disease <- read_csv("data/dengue-zika-typhoid.csv")
+disease <- read_csv(here::here("data", "dengue-zika-typhoid.csv"))
 
 
 ## -----------------------------------------------------------------------------
 #| label: reading-csv-file-2
-disease <- read_csv("data/dengue-zika-typhoid.csv",
+disease <- read_csv(here::here("data", "dengue-zika-typhoid.csv"),
                 col_types = cols(year = col_integer(),
                                  .default = col_guess()))
 class(disease$year)
@@ -23,7 +23,7 @@ class(disease$year)
 
 ## -----------------------------------------------------------------------------
 #| label: reading-only-what-you
-inat <- read_csv("data/samoa-inat.csv",
+inat <- read_csv(here::here("data", "samoa-inat.csv"),
                  col_select = c(class, species, eventDate,
                                 decimalLatitude, decimalLongitude))
 inat
@@ -32,8 +32,8 @@ inat
 ## -----------------------------------------------------------------------------
 #| label: several-files-compressed-files
 economy_emp <- read_csv(
-  c("data/SBS-employment-industry-n.csv",
-    "data/SBS-employment-industry-index.csv"),
+  c(here::here("data", "SBS-employment-industry-n.csv"),
+    here::here("data", "SBS-employment-industry-index.csv")),
   id = "file")
 economy_emp |> count(file, INDICATOR)
 
@@ -42,13 +42,13 @@ economy_emp |> count(file, INDICATOR)
 #| label: several-files-compressed-files-2
 #| message: true
 disease_zip <- read_csv(
-  "data/extra/IHME-GBD_2023_DATA-9d3cf922-1.zip")
+  here::here("data", "extra", "IHME-GBD_2023_DATA-9d3cf922-1.zip"))
 dim(disease_zip)
 
 
 ## -----------------------------------------------------------------------------
 #| label: other-text-formats-tsv
-rugby <- read_csv("data/samoa-rugby.csv")
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
 tsv_file <- tempfile(fileext = ".tsv")
 write_tsv(rugby, tsv_file)
 read_tsv(tsv_file) |> head(3)
@@ -108,7 +108,7 @@ class(read_rds(rds_file)$opponent)
 #   filter(country == "WS",   # Samoa
 #          datasetKey == "50c9509d-22c7-4a22-a47d-8c48425ef4a7") |>  # iNaturalist
 #   collect()
-# write_csv(inat, "data/samoa-inat.csv")
+# write_csv(inat, here::here("data", "samoa-inat.csv"))
 
 
 ## -----------------------------------------------------------------------------
@@ -127,7 +127,7 @@ class(read_rds(rds_file)$opponent)
 #| label: databases-dbi-duckdb
 con <- DBI::dbConnect(duckdb::duckdb())
 DBI::dbWriteTable(con, "inat",
-  read_csv("data/samoa-inat.csv"))
+  read_csv(here::here("data", "samoa-inat.csv")))
 
 DBI::dbGetQuery(con, "
   SELECT class, COUNT(*) AS n
@@ -149,7 +149,7 @@ DBI::dbDisconnect(con)
 
 ## -----------------------------------------------------------------------------
 #| label: example-data-global-burden
-disease <- read_csv("data/dengue-zika-typhoid.csv")
+disease <- read_csv(here::here("data", "dengue-zika-typhoid.csv"))
 glimpse(disease)
 
 
@@ -343,13 +343,15 @@ disease_clean |>
 
 ## -----------------------------------------------------------------------------
 #| label: joining-relational-data
-economy_wages <- read_csv("data/SBS-employment-industry-index.csv") |>
+economy_wages <- read_csv(
+  here::here("data", "SBS-employment-industry-index.csv")) |>
   select(freq = FREQ, industry = INDUSTRY,
          period = TIME_PERIOD, wage_index = OBS_VALUE)
-economy_jobs <- read_csv("data/SBS-employment-industry-n.csv") |>
+economy_jobs <- read_csv(
+  here::here("data", "SBS-employment-industry-n.csv")) |>
   select(freq = FREQ, industry = INDUSTRY,
          period = TIME_PERIOD, employed = OBS_VALUE)
-economy_exports <- read_csv("data/SBS-exports.csv") |>
+economy_exports <- read_csv(here::here("data", "SBS-exports.csv")) |>
   filter(FREQ == "A", TRANSFORMATION == "N") |>
   select(commodity = COMMODITY, year = TIME_PERIOD,
          value = OBS_VALUE)
@@ -529,7 +531,7 @@ disease_10yr |>
 #| fig-width: 7
 #| fig-height: 5.5
 #| fig-alt: "vis_miss plot of the 26 columns of the climate change data, with 12 columns shown as entirely missing, including Time, Observation value, OBS_STATUS, ERROR_TYPE and OBS_COMMENT."
-crop_yield_raw <- read_csv("data/spc-climate-change.csv")
+crop_yield_raw <- read_csv(here::here("data", "spc-climate-change.csv"))
 vis_miss(crop_yield_raw) +
   theme(plot.margin = margin(r = 50), 
         axis.text.x = element_text(angle = 90))
@@ -732,7 +734,7 @@ economy_jobs_mt |>
 ## -----------------------------------------------------------------------------
 #| label: exercise-1-read-check
 #| eval: false
-# inat <- read_csv("data/samoa-inat.csv")
+# inat <- read_csv(here::here("data", "samoa-inat.csv"))
 # dim(inat)
 # miss_var_summary(inat)
 # inat |> count(kingdom, sort = TRUE)
@@ -742,7 +744,7 @@ economy_jobs_mt |>
 ## -----------------------------------------------------------------------------
 #| label: exercise-2-dont-trust
 #| eval: false
-# rugby <- read_csv("data/samoa-rugby.csv")
+# rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
 # rugby |>
 #   mutate(games_ok = won + lost + drawn == played,
 #          pct_ok = abs(100 * won / played - win_pct) < 0.01,
@@ -754,7 +756,7 @@ economy_jobs_mt |>
 ## -----------------------------------------------------------------------------
 #| label: exercise-3-long-wide
 #| eval: false
-# crop_yield <- read_csv("data/spc-climate-change.csv") |>
+# crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
 #   select(country = `Pacific Island Countries and territories`,
 #          year = TIME_PERIOD, yield = OBS_VALUE)
 # crop_wide <- crop_yield |>
@@ -789,7 +791,7 @@ economy_jobs_mt |>
 ## -----------------------------------------------------------------------------
 #| label: exercise-5-join-two
 #| eval: false
-# disease <- read_csv("data/dengue-zika-typhoid.csv")
+# disease <- read_csv(here::here("data", "dengue-zika-typhoid.csv"))
 # dengue <- disease |>
 #   filter(cause_name == "Dengue",
 #          measure_name == "Incidence") |>

@@ -31,15 +31,19 @@ source("libraries.R")
 source("chunk_options_and_themes.R")
 ```
 
-## Got a question, or a comment?
+## A reminder
 
 <br><br>
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+✋ Questions and comments are welcome [any time]{.monash-blue2}: just raise your hand.
+
+<br>
+
+🛠️ We'll keep [breaking things and fixing things]{.monash-orange2}. Don't be afraid of error messages.
 
 <br><br>
 
-[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+👣 **Everything that you see in these slides can be reproduced using the code embedded in the slides.** All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 ## Today
 
@@ -57,18 +61,14 @@ source("chunk_options_and_themes.R")
 - Plotting longitudinal and repeated-measures data (`brolgar`)
 - Accessibility in plots (colourblind-safe palettes, alt text)
 
+:::
+::: column
+
 **Session 3** [13:30 - 15:30]{.smaller}
 
 - Hands-on exercises
 - Teaching it: discussion
 - Daily assessment
-
-:::
-::: column
-
-**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
-
-All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 :::
 ::::
@@ -81,16 +81,16 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 #| label: todays-data
 library(ggdibbler)
 library(distributional)
-disease <- read_csv("data/dengue-zika-typhoid.csv") |>
+disease <- read_csv(here::here("data", "dengue-zika-typhoid.csv")) |>
   filter(measure_name == "Incidence") |>
   select(country = location_name, sex = sex_name, age = age_name,
          disease = cause_name, year, rate = val, lower, upper) |>
   mutate(rate_dist = dist_lognormal(log(rate),
            (log(upper) - log(lower)) / (2 * 1.96)))
-crop_yield <- read_csv("data/spc-climate-change.csv") |>
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
   select(country = `Pacific Island Countries and territories`,
          year = TIME_PERIOD, yield = OBS_VALUE)
-tb <- read_csv("data/who-tb-pacific.csv")
+tb <- read_csv(here::here("data", "who-tb-pacific.csv"))
 tb_pacific <- tb |>
   filter(year >= 2013) |>
   select(country, year, starts_with("newrel")) |>

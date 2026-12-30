@@ -31,15 +31,19 @@ source("libraries.R")
 source("chunk_options_and_themes.R")
 ```
 
-## Got a question, or a comment?
+## A reminder
 
 <br><br>
 
-✋ 🔡 You can [ask]{.monash-blue2} directly by raising your hand. any time.
+✋ Questions and comments are welcome [any time]{.monash-blue2}: just raise your hand.
+
+<br>
+
+🛠️ We'll keep [breaking things and fixing things]{.monash-orange2}. Don't be afraid of error messages.
 
 <br><br>
 
-[I hope you have many questions!]{.monash-orange2}  🙋🏻👣
+👣 **Everything that you see in these slides can be reproduced using the code embedded in the slides.** All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 ## Today
 
@@ -50,6 +54,7 @@ source("chunk_options_and_themes.R")
 
 - Using version control (git/GitHub, including collaboration workflow)
 - Making class websites (`quarto`)
+- Writing academic articles reproducibly (`quarto`, journal templates)
 
 **Session 2** [11:00 - 12:30]{.smaller}
 
@@ -60,18 +65,14 @@ source("chunk_options_and_themes.R")
 - Connecting to an LMS (e.g. Canvas API) for grade upload
 - Building simple Shiny apps as teaching demos
 
+:::
+::: column
+
 **Session 3** [13:30 - 15:30]{.smaller}
 
 - Hands-on exercises
 - Teaching it: discussion
 - Daily assessment
-
-:::
-::: column
-
-**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
-
-All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 :::
 ::::
@@ -99,6 +100,72 @@ All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https
 #| label: making-class-websites
 # example code
 ```
+
+## Writing academic articles reproducibly
+
+An article is a Quarto document, with a journal's format. Everything from Day 4 still works: code chunks, cross-references, inline numbers and citations.
+
+:::: columns
+::: column
+
+```yaml
+---
+title: "Crop yield in the Pacific"
+author:
+  - name: Your Name
+    affiliations:
+      - name: National University of Samoa
+format:
+  jasa-pdf: default
+  jasa-html: default
+bibliography: references.bib
+---
+```
+
+:::
+::: column
+
+- Authors and affiliations are written **once**, in the YAML
+- Change journal by changing the format, for example to `jss-pdf`
+- PDF output needs LaTeX: TinyTeX, from the setup page
+- The same source can also make an HTML version, to share online
+
+:::
+::::
+
+## Journal templates
+
+Many journals have a ready-made Quarto format. One command, in the **Terminal**, gives a starter article:
+
+```bash
+quarto use template quarto-journals/jasa
+```
+
+::: {.small}
+
+- Quarto asks whether you trust the template's authors: say yes for `quarto-journals`
+- The format is stored in an `_extensions` folder in your project
+- More templates at [github.com/quarto-journals](https://github.com/quarto-journals), and in the [Quarto journals guide](https://quarto.org/docs/journals/)
+- The [Monash Quarto templates](https://github.com/quarto-monash) include a thesis, slides, a unit website, a letter and a report, and can be adapted for other institutions
+- Templates approximate the journal's style, so always check its author guidelines before submitting
+
+:::
+
+## Try a journal template {.activity-slide}
+
+::: {.callout-tip}
+## Steps
+
+1. Open a **Terminal** in your `shared-project` folder (RStudio: **Tools > Terminal > New Terminal**)
+2. Run `quarto use template quarto-journals/jasa`. Answer **Y** to trust the authors, and name the folder `jasa-paper`
+3. Open the `.qmd` file in the new folder, and click **Render**
+4. Replace a paragraph with your own text, and a citation from your `references.bib` (Day 4)
+5. Commit and push your article
+:::
+
+::: {.small}
+If PDF rendering fails, check that TinyTeX is installed: `tinytex::is_tinytex()` should give `TRUE`.
+:::
 
 ## Session 2 {.transition-slide .center style="text-align: center;"}
 
@@ -201,6 +268,7 @@ Where do students get stuck? How would you explain it?
 - [R for Data Science (2e)](https://r4ds.hadley.nz)
 - [Posit cheatsheets](https://posit.co/resources/cheatsheets/)
 - [Quarto](https://quarto.org)
+- [Quarto journal templates](https://quarto.org/docs/journals/), [quarto-journals](https://github.com/quarto-journals) and [Monash Quarto templates](https://github.com/quarto-monash)
 
 :::
 

@@ -37,9 +37,13 @@ source("chunk_options_and_themes.R")
 
 ✋ Questions and comments are welcome [any time]{.monash-blue2}: just raise your hand.
 
-<br><br>
+<br>
 
 🛠️ We'll keep [breaking things and fixing things]{.monash-orange2}. Don't be afraid of error messages.
+
+<br><br>
+
+👣 **Everything that you see in these slides can be reproduced using the code embedded in the slides.** All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 ## Today
 
@@ -58,7 +62,6 @@ source("chunk_options_and_themes.R")
 - Writing functions
 - R's object systems: S3, S4 and S7
 
-
 :::
 ::: column
 
@@ -67,10 +70,6 @@ source("chunk_options_and_themes.R")
 - Hands-on exercises
 - Teaching it: discussion
 - Daily assessment
-
-**Everything that you see in these slides can be reproduced using the code embedded in the slides.**
-
-All materials are at [https://numbats.github.io/workshop-teaching-with-R/](https://numbats.github.io/workshop-teaching-with-R/)
 
 :::
 ::::
@@ -83,12 +82,13 @@ The same data sets as Day 1, using their short names:
 
 ```{r}
 #| label: todays-data
-rugby <- read_csv("data/samoa-rugby.csv")
-crop_yield <- read_csv("data/spc-climate-change.csv") |>
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
   select(country = `Pacific Island Countries and territories`,
          year = TIME_PERIOD, yield = OBS_VALUE)
-inat <- read_csv("data/samoa-inat.csv")
-economy_jobs <- read_csv("data/SBS-employment-industry-n.csv") |>
+inat <- read_csv(here::here("data", "samoa-inat.csv"))
+economy_jobs <- read_csv(
+  here::here("data", "SBS-employment-industry-n.csv")) |>
   select(freq = FREQ, industry = INDUSTRY,
          period = TIME_PERIOD, employed = OBS_VALUE)
 ```
@@ -574,7 +574,8 @@ How many rows are in each data file? A `for` loop repeats the same code for each
 
 ```{r}
 #| label: loops-doing-same
-files <- list.files("data", pattern = "\\.csv$", full.names = TRUE)
+files <- list.files(here::here("data"), pattern = "\\.csv$",
+                    full.names = TRUE)
 rows <- integer(length(files))        # make space for the answers
 for (i in seq_along(files)) {
   rows[i] <- nrow(read_csv(files[i]))
@@ -605,7 +606,7 @@ The same few lines of code, written again for every Pacific Data Hub file:
 ```{r}
 #| label: writing-functions
 #| eval: false
-crop_yield <- read_csv("data/spc-climate-change.csv") |>
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
   select(country = `Pacific Island Countries and territories`,
          year = TIME_PERIOD, yield = OBS_VALUE)
 ```
@@ -645,7 +646,7 @@ read_spc <- function(file) {
     select(country = `Pacific Island Countries and territories`,
            year = TIME_PERIOD, value = OBS_VALUE)
 }
-read_spc("data/spc-climate-change.csv")
+read_spc(here::here("data", "spc-climate-change.csv"))
 ```
 
 [What else would make this function more useful? Hint: the indicator is in another column.]{.monash-orange2}
@@ -665,7 +666,7 @@ read_spc <- function(file) {
     select(country = `Pacific Island Countries and territories`,
            year = TIME_PERIOD, value = OBS_VALUE)
 }
-read_spc("data/spc.csv")
+read_spc(here::here("data", "spc.csv"))
 ```
 
 ## Default arguments, and column names with `{{ }}`

@@ -9,19 +9,20 @@ source("chunk_options_and_themes.R")
 
 ## -----------------------------------------------------------------------------
 #| label: todays-data
-crop_yield <- read_csv("data/spc-climate-change.csv") |>
+crop_yield <- read_csv(here::here("data", "spc-climate-change.csv")) |>
   select(country = `Pacific Island Countries and territories`,
          year = TIME_PERIOD, yield = OBS_VALUE)
-inat <- read_csv("data/samoa-inat.csv")
-rugby <- read_csv("data/samoa-rugby.csv")
-economy_jobs <- read_csv("data/SBS-employment-industry-n.csv") |>
+inat <- read_csv(here::here("data", "samoa-inat.csv"))
+rugby <- read_csv(here::here("data", "samoa-rugby.csv"))
+economy_jobs <- read_csv(
+  here::here("data", "SBS-employment-industry-n.csv")) |>
   select(freq = FREQ, industry = INDUSTRY,
          period = TIME_PERIOD, employed = OBS_VALUE)
 
 
 ## -----------------------------------------------------------------------------
 #| label: new-data-set-tb
-tb <- read_csv("data/who-tb-pacific.csv")
+tb <- read_csv(here::here("data", "who-tb-pacific.csv"))
 tb_sexage <- tb |>
   filter(year >= 2013) |>
   select(country, year, starts_with("newrel")) |>
@@ -570,7 +571,8 @@ overview + (by_sex / by_age) + plot_layout(widths = c(2, 1))
 ## -----------------------------------------------------------------------------
 #| label: making-tables-presentation
 #| echo: false
-disease_10yr <- read_csv("data/dengue-zika-typhoid.csv") |>
+disease_10yr <- read_csv(
+  here::here("data", "dengue-zika-typhoid.csv")) |>
   filter(measure_name == "Incidence", year >= 2014) |>
   mutate(disease = case_when(
     cause_name == "Typhoid and paratyphoid" ~ "Typhoid",
